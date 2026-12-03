@@ -71,10 +71,11 @@ def test_the_two_phases_plus_the_draft_shortcut_are_the_commands(parser, subpars
         "publish_primary",
         "syndicate_secondary",
         "draft_substack",
+        "substack_auth",
     ]
-    assert tuple(subparsers) == (*COMMANDS, "draft-substack")
-    assert parser.format_usage() == (
-        "usage: article [-h] {publish-primary,syndicate-secondary,draft-substack} ...\n"
+    assert tuple(subparsers) == (*COMMANDS, "draft-substack", "substack-auth")
+    assert " ".join(parser.format_usage().split()) + "\n" == (
+        "usage: article [-h] {publish-primary,syndicate-secondary,draft-substack,substack-auth} ...\n"
     )
 
 

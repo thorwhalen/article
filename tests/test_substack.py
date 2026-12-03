@@ -458,3 +458,112 @@ def test_an_edited_draft_is_refused_with_a_hint(essay_dir, fake_api):
     art = load_article(str(essay_dir / "essay.md"))
     with pytest.raises(AdapterError, match="overwrite_edits"):
         create_substack_draft(art, config=SubstackConfig(draft_id=1), api=fake_api)
+
+
+# ------------------------------------------------------------------ browser cookie source
+
+from article.adapters.substack import _RefreshingApi, make_substack_api as _mk  # noqa: E402
+from article.browser_cookies import read_browser_cookie  # noqa: E402
+
+
+class _Cookies:
+    """A fake browser: successive reads return successive cookie values."""
+
+    def __init__(self, *values):
+        self.values, self.reads = list(values), 0
+
+    def __call__(self, browser, domains, profile):
+        value = self.values[min(self.reads, len(self.values) - 1)]
+        self.reads += 1
+        return [("Default", []), ("Profile 2", [{"name": "substack.sid", "value": value}])]
+
+
+def test_browser_read_scans_profiles_and_never_shows_the_value():
+    cookie = read_browser_cookie("chrome", reader=_Cookies("s%3Asecret"))
+    assert cookie.profile == "Profile 2"
+    assert "secret" not in repr(cookie) + cookie.describe()
+    with pytest.raises(AdapterError, match="log in to substack.com in chrome"):
+        read_browser_cookie("chrome", reader=lambda b, d, p: [("Default", [])])
+
+
+@pytest.fixture
+def fake_Api(monkeypatch):
+    """python-substack's ``Api`` logs in on construction; record what it was given."""
+    import substack
+
+    made = []
+
+    class Api:
+        def __init__(self, **kw):
+            made.append(kw)
+
+    monkeypatch.setattr(substack, "Api", Api)
+    return made
+
+
+def test_explicit_cookies_beat_the_browser(fake_Api):
+    reader = _Cookies("x")
+    api = _mk({"cookies": "a=b", "cookies_from": "chrome"}, cookie_reader=reader)
+    assert reader.reads == 0 and not isinstance(api, _RefreshingApi)
+
+
+def test_browser_beats_email_and_password(fake_Api):
+    reader = _Cookies("x")
+    api = _mk(
+        {"cookies_from": "chrome", "email": "e", "password": "p"}, cookie_reader=reader
+    )
+    assert isinstance(api, _RefreshingApi) and reader.reads == 1
+    assert fake_Api[0]["cookies_string"] == "substack.sid=x" and "email" not in fake_Api[0]
+
+
+def _api_error(code):
+    from substack.exceptions import SubstackAPIException
+
+    return SubstackAPIException(code, "{}")
+
+
+def _refreshing(reader, behaviours):
+    """A _RefreshingApi whose k-th built client runs behaviours[k] for get_user_id."""
+    built = []
+
+    class Client:
+        def __init__(self, n):
+            self.n = n
+
+        def get_user_id(self):
+            result = behaviours[min(self.n, len(behaviours) - 1)]
+            if isinstance(result, Exception):
+                raise result
+            return result
+
+    from article.adapters.substack import browser_cookie_source
+
+    read = browser_cookie_source({"cookies_from": "chrome"}, reader=reader)
+
+    def build(fresh=False):
+        read(fresh)
+        built.append(1)
+        return Client(len(built) - 1)
+
+    return _RefreshingApi(build, "chrome")
+
+
+def test_an_auth_failure_rereads_the_browser_once_and_retries():
+    reader = _Cookies("old", "new")
+    api = _refreshing(reader, [_api_error(401), 7])
+    assert api.get_user_id() == 7
+    assert reader.reads == 2
+
+
+def test_a_second_auth_failure_says_what_to_do():
+    api = _refreshing(_Cookies("old", "new"), [_api_error(403)])
+    with pytest.raises(AdapterError, match="log in to substack.com in chrome"):
+        api.get_user_id()
+
+
+def test_other_errors_are_not_retried():
+    reader = _Cookies("old")
+    api = _refreshing(reader, [_api_error(500)])
+    with pytest.raises(Exception, match="500"):
+        api.get_user_id()
+    assert reader.reads == 1

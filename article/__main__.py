@@ -97,6 +97,31 @@ def syndicate_secondary(
     return _render(summary, json_out=json_out)
 
 
+def substack_auth(*, env_file: Optional[str] = None, check: bool = False, json_out: bool = False):
+    """Report which Substack credential source is in use and whether it works.
+
+    Never prints the cookie. ``--check`` makes a real (read-only) request.
+    """
+    try:
+        settings = load_settings(env_file=env_file)
+    except ArticleError as e:
+        raise cw.CommandError(str(e)) from e
+    secrets = settings.secrets_for("substack")
+    if not check:
+        source = next((k for k in ("cookies", "cookies_path", "cookies_from", "email") if secrets.get(k)), None)
+        report = {"source": source, "ok": None}
+    else:
+        report = _substack.check_auth(
+            secrets, publication_url=secrets.get("publication_url")
+        )
+    if json_out:
+        return json.dumps(report, indent=2)
+    state = {True: "works", False: "FAILED", None: "not checked (use --check)"}[report["ok"]]
+    lines = [f"substack credentials: {report['source'] or 'none configured'} -- {state}"]
+    lines += [f"  {k}: {report[k]}" for k in ("detail", "error") if report.get(k)]
+    return "\n".join(lines)
+
+
 def _render_dry_run(report: dict) -> str:
     counts = ", ".join(f"{n} {k}" for k, n in report["counts"].items()) or "empty"
     lines = [
@@ -168,7 +193,7 @@ def draft_substack(
 
 
 #: SSOT list of dispatchable commands (``cw`` maps ``_`` in names to ``-``).
-_dispatch_funcs = [publish_primary, syndicate_secondary, draft_substack]
+_dispatch_funcs = [publish_primary, syndicate_secondary, draft_substack, substack_auth]
 
 #: Per-parameter ``add_argument`` particulars the signature cannot carry -- here, the
 #: one ``help`` string that used to ride on an ``@argh.arg`` decorator. ``cw`` reads
@@ -179,6 +204,9 @@ _dispatch_config = {
 }
 _dispatch_config["syndicate-secondary"]["allow_unpublished"] = {
     "help": "Syndicate even though the Substack post is still a draft (its URL is a 404)"
+}
+_dispatch_config["substack-auth"] = {
+    "check": {"help": "Make a real read-only request to prove the credentials work"},
 }
 _dispatch_config["draft-substack"] = {
     "article_path": {"help": "Path to the essay Markdown file (or article JSON)"},

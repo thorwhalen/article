@@ -296,9 +296,13 @@ class Settings(BaseSettings):
     )
 
     # Substack (primary; python-substack, drafts only). Auth, in order of
-    # preference: a cookies string, a cookies JSON file, then email + password.
+    # preference: a cookies string, a cookies JSON file, a local browser, then email + password.
     substack_cookies: Optional[str] = Field(default=None, repr=False)
     substack_cookies_path: Optional[str] = None
+    #: Read ``substack.sid`` from this local browser (chrome, firefox, brave, ...).
+    substack_cookies_from: Optional[str] = None
+    #: Pin one Chrome profile ("Default", "Profile 2"); otherwise all are scanned.
+    substack_browser_profile: Optional[str] = None
     substack_email: Optional[str] = None
     substack_password: Optional[str] = Field(default=None, repr=False)
     substack_publication_url: Optional[str] = None
@@ -332,6 +336,8 @@ class Settings(BaseSettings):
             SUBSTACK: {
                 "cookies": self.substack_cookies,
                 "cookies_path": self.substack_cookies_path,
+                "cookies_from": self.substack_cookies_from,
+                "browser_profile": self.substack_browser_profile,
                 "email": self.substack_email,
                 "password": self.substack_password,
                 "publication_url": self.substack_publication_url,

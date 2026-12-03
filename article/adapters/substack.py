@@ -55,6 +55,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterator, Literal, Mapping, Optional, Union
 from urllib.parse import quote, unquote, urlsplit
 
+from ..browser_cookies import BrowserCookie, read_browser_cookie, rookiepy_reader
 from ..base import SUBSTACK, AdapterError, PublishResult
 from ..config import Article, SubstackConfig
 from ..registry import register_adapter
@@ -69,7 +70,8 @@ TablePolicy = Union[Literal["error", "code", "image"], Callable[[str], str]]
 _INSTALL_HINT = "install the Substack extra: pip install 'article[substack]'"
 _AUTH_HINT = (
     "set SUBSTACK_COOKIES (the cookie header copied from a logged-in browser), "
-    "SUBSTACK_COOKIES_PATH (a cookies JSON file), or SUBSTACK_EMAIL and "
+    "SUBSTACK_COOKIES_PATH (a cookies JSON file), SUBSTACK_COOKIES_FROM=chrome "
+    "(read it from the local browser; needs article[browser]), or SUBSTACK_EMAIL and "
     "SUBSTACK_PASSWORD; see the README section 'Substack credentials'"
 )
 
@@ -467,10 +469,75 @@ def draft_document(
     return draft
 
 
+def _is_auth_failure(exc: Exception) -> bool:
+    """401/403 from Substack, or a response that is the sign-in page."""
+    status = getattr(exc, "status_code", None)
+    if status in (401, 403):
+        return True
+    return type(exc).__name__.startswith("Substack") and "sign-in" in str(exc).lower()
+
+
+class _RefreshingApi:
+    """An ``Api`` whose cookie comes from the browser: on an auth failure, re-read
+    the cookie once and retry; if that fails too, say what the user must do."""
+
+    def __init__(self, build: Callable[[], Any], browser: str):
+        self._build, self._browser = build, browser
+        self._api = build()
+
+    def _attempt(self, call: Callable[[], Any]):
+        try:
+            return call()
+        except Exception as e:
+            if not _is_auth_failure(e):
+                raise
+            try:
+                self._api = self._build(fresh=True)
+                return call()
+            except Exception as e2:
+                if not _is_auth_failure(e2):
+                    raise
+                raise AdapterError(
+                    f"substack: the session cookie from {self._browser} was refused; "
+                    f"log in to substack.com in {self._browser}, then rerun"
+                ) from None
+
+    def __getattr__(self, name):
+        attr = getattr(self._api, name)
+        if not callable(attr):
+            return attr
+        return lambda *a, **kw: self._attempt(lambda: getattr(self._api, name)(*a, **kw))
+
+
+def browser_cookie_source(secrets: Mapping[str, Any], *, reader=rookiepy_reader):
+    """``read(fresh=False) -> BrowserCookie``; re-reads the browser only when ``fresh``."""
+    cache: list[BrowserCookie] = []
+
+    def read(fresh: bool = False) -> BrowserCookie:
+        if fresh or not cache:
+            cache[:] = [
+                read_browser_cookie(
+                    secrets["cookies_from"],
+                    profile=secrets.get("browser_profile"),
+                    reader=reader,
+                )
+            ]
+        return cache[0]
+
+    return read
+
+
 def make_substack_api(
-    secrets: Mapping[str, Any], *, publication_url: Optional[str] = None
+    secrets: Mapping[str, Any],
+    *,
+    publication_url: Optional[str] = None,
+    cookie_reader=rookiepy_reader,
 ):
-    """A logged-in python-substack ``Api`` from ``secrets`` (cookies preferred)."""
+    """A logged-in python-substack ``Api`` from ``secrets``.
+
+    Precedence: ``cookies``, ``cookies_path``, ``cookies_from`` (a local browser,
+    refreshed once on an auth failure), then ``email`` + ``password``.
+    """
     try:
         from substack import Api
     except ImportError as e:
@@ -483,9 +550,36 @@ def make_substack_api(
         if not path.is_file():
             raise AdapterError(f"substack: cookies file not found: {path}")
         return Api(cookies_path=str(path), **common)
+    if secrets.get("cookies_from"):
+        read = browser_cookie_source(secrets, reader=cookie_reader)
+
+        def build(fresh: bool = False):
+            return Api(cookies_string=read(fresh).header(), **common)
+
+        api = _RefreshingApi(build, secrets["cookies_from"])
+        api.cookie_source = read
+        return api
     if secrets.get("email") and secrets.get("password"):
         return Api(email=secrets["email"], password=secrets["password"], **common)
     raise AdapterError(f"substack: no credentials; {_AUTH_HINT}")
+
+
+def check_auth(secrets: Mapping[str, Any], *, publication_url: Optional[str] = None, **kw) -> dict:
+    """Which credential source works? Never includes the cookie itself."""
+    source = next(
+        (k for k in ("cookies", "cookies_path", "cookies_from", "email") if secrets.get(k)),
+        None,
+    )
+    report: dict[str, Any] = {"source": source, "ok": False}
+    try:
+        api = make_substack_api(secrets, publication_url=publication_url, **kw)
+        report["user_id"] = api.get_user_id()
+        report["ok"] = True
+        if source == "cookies_from":
+            report["detail"] = api.cookie_source().describe()
+    except AdapterError as e:
+        report["error"] = str(e)
+    return report
 
 
 def _publication_base(api: Any, configured: Optional[str]) -> str:

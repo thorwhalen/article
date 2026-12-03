@@ -57,6 +57,8 @@ substack = [
     "markdown-it-py>=3",
     "mdit-py-plugins>=0.4",
 ]
+# Read the Substack login cookie from the local browser (SUBSTACK_COOKIES_FROM).
+browser = ["rookiepy>=0.5"]
 # tables="image": render Markdown tables to PNGs.
 images = ["pillow"]
 # Shell tab-completion for the CLI.
