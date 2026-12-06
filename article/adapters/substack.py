@@ -385,7 +385,9 @@ def display_width(value: str, *, what: str = "width") -> int:
     except ValueError:
         pixels = 0
     if not 0 < pixels < float("inf"):
-        raise ValueError(f"{what} {value!r} is not a size (use pixels, as 480, or a percentage, as 60%)")
+        raise ValueError(
+            f"{what} {value!r} is not a size (use pixels, as 480, or a percentage, as 60%)"
+        )
     return min(round(pixels), COLUMN_WIDTH)
 
 
@@ -433,7 +435,9 @@ def _html_images(
             continue
         if "width" in attrs:
             try:
-                widths.setdefault(_width_key(attrs["src"], assets_dir), display_width(attrs["width"]))
+                widths.setdefault(
+                    _width_key(attrs["src"], assets_dir), display_width(attrs["width"])
+                )
             except ValueError as e:
                 problems.append(f"{where}: {e}")
                 continue
@@ -450,7 +454,9 @@ def _image_widths(
     assets_dir: Optional[str],
 ) -> dict[str, int]:
     """The display width of every top-level image: its own, else the default's."""
-    default = display_width(str(default_width), what="image_width") if default_width else None
+    default = (
+        display_width(str(default_width), what="image_width") if default_width else None
+    )
     found: dict[str, int] = {}
     for i, tok in enumerate(tokens):
         if tok.type != "inline" or not tok.children or i == 0:
@@ -495,7 +501,9 @@ def preflight(
     problems: list[str] = []
     markdown = _replace_tables(markdown, parser.parse(markdown), tables, problems)
     own_widths: dict[str, int] = {}
-    markdown = _html_images(markdown, parser.parse(markdown), problems, own_widths, assets_dir)
+    markdown = _html_images(
+        markdown, parser.parse(markdown), problems, own_widths, assets_dir
+    )
     env: dict = {}
     tokens, lines = parser.parse(markdown, env), markdown.splitlines()
     problems += _image_problems(tokens, lines, assets_dir)
@@ -509,7 +517,9 @@ def preflight(
     markdown = _absolute_images(markdown, tokens, assets_dir)
     if widths is not None:
         tokens_final = parser.parse(markdown)
-        widths.update(_image_widths(tokens_final, own_widths, default_width, assets_dir))
+        widths.update(
+            _image_widths(tokens_final, own_widths, default_width, assets_dir)
+        )
     return markdown, list(_html_inline_warnings(tokens, lines))
 
 
@@ -762,7 +772,12 @@ def create_substack_draft(
             article, markdown, warnings, config=config, api=api, publication=publication
         )
     draft = draft_document(
-        article, markdown, config=config, api=api, user_id=api.get_user_id(), widths=widths
+        article,
+        markdown,
+        config=config,
+        api=api,
+        user_id=api.get_user_id(),
+        widths=widths,
     )
     created = api.post_draft(draft)
     draft_id = created.get("id")
