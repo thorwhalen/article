@@ -2,6 +2,10 @@
 
 AI-assisted change log (major changes only).
 
+## 2026-12-06 — Image widths for Substack drafts
+
+- A paragraph holding only one `<img src alt title width>` is read like `![alt](src "title")` (same upload, alt, caption); `width` (pixels or a percentage of the 728 px column, capped there) becomes the image node's `resizeWidth`. `SubstackConfig.image_width` sets a default. `preflight` takes `widths=` (an out-dict) and `default_width=`. Not applied when updating a draft in place. Any other raw HTML is still refused.
+
 ## 2026-10-08 — Real Substack drafts; Medium becomes an Import-a-story step
 
 - **Substack** (`adapters/substack.py`): the stub is replaced by real draft creation through the unofficial [python-substack](https://github.com/ma2za/python-substack) client (new `substack` extra, pinned `>=0.10,<0.11`). Footnotes, image captions, LaTeX and local image uploads survive. **Drafts only**: there is no publish path, `SubstackConfig.publish_as_draft` now defaults to `true`, and `false` is refused. A preflight refuses, with every case listed, what the converter would drop silently: tables (or `tables="code"` / a callable renderer), images sharing a paragraph with text, missing local images, raw HTML blocks.

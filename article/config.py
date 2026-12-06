@@ -81,6 +81,9 @@ class SubstackConfig(_PlatformConfig):
     expected_revision: Optional[dict] = None
     #: Overwrite edits made in the Substack editor since ``expected_revision``.
     overwrite_edits: bool = False
+    #: Default display width (pixels, at most the 728 px column) of images that have no
+    #: width of their own; ``<img width="...">`` sets one per image. Display only.
+    image_width: Optional[int] = None
 
 
 class MediumConfig(_PlatformConfig):
