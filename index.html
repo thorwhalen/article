@@ -77,6 +77,7 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/article.config.html">article.config</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/article.engine.html">article.engine</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/article.md_source.html">article.md_source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/article.published.html">article.published</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/article.registry.html">article.registry</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/article.state.html">article.state</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/article.util.html">article.util</a></li>
@@ -254,7 +255,7 @@ publish it in the Substack editor before syndicating.</p>
 <h2>The article JSON<a class="headerlink" href="#the-article-json" title="Link to this heading">#</a></h2>
 <p>Instead of a Markdown file, an article can be one JSON file. One standardized file is the single source of truth for content <strong>and</strong> which
 platforms to publish to — a platform is published only if it appears under
-<code class="docutils literal notranslate"><span class="pre">platforms</span></code> (see <a class="reference internal" href="#examples/article.example.json"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">examples/article.example.json</span></code></span></a>):</p>
+<code class="docutils literal notranslate"><span class="pre">platforms</span></code> (see <a class="reference external" href="https://github.com/thorwhalen/article/blob/HEAD/examples/article.example.json"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">examples/article.example.json</span></code></span></a>):</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span>
 </span><span data-line="2"><span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Designing an SSOT Publishing Pipeline"</span><span class="p">,</span>
 </span><span data-line="3"><span class="w">  </span><span class="nt">"slug"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ssot-publishing-pipeline"</span><span class="p">,</span>
@@ -273,7 +274,7 @@ platforms to publish to — a platform is published only if it appears under
 <section id="configuration">
 <h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">#</a></h2>
 <p>Secrets and settings load from <code class="docutils literal notranslate"><span class="pre">.env</span></code> (see
-<a class="reference internal" href="#.env.example"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">.env.example</span></code></span></a>) — copy it and fill in what you use:</p>
+<a class="reference external" href="https://github.com/thorwhalen/article/blob/HEAD/.env.example"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">.env.example</span></code></span></a>) — copy it and fill in what you use:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">cp<span class="w"> </span>.env.example<span class="w"> </span>.env
 </span></pre></div>
 </div>
@@ -366,7 +367,7 @@ no core changes:</p>
 </section>
 </section>
 
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-10-26 01:29 UTC from <a href="https://github.com/thorwhalen/article/commit/48c51c745e52c4d18c1bef2646df568cbf54251a">48c51c7</a> (main) · article 0.1.5 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-06 01:41 UTC from <a href="https://github.com/thorwhalen/article/commit/1735893aad4a65592ce8c4a0b8b5d88c48c34565">1735893</a> (main) · article 0.1.6 · <a href="about-this-build.html">about this build</a></p>
         </article><button class="back-to-top" type="button">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
     <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
@@ -401,7 +402,7 @@ no core changes:</p>
     </div>
   </div>
 </footer>
-      <script src="_static/documentation_options.js?v=59fadc99"></script>
+      <script src="_static/documentation_options.js?v=6e0256f3"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>

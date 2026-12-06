@@ -1,4 +1,4 @@
-> built 2026-10-26 01:29 UTC from 48c51c7 (main) · article 0.1.5. Details: build_info.json
+> built 2026-12-06 01:41 UTC from 1735893 (main) · article 0.1.6. Details: build_info.json
 
 # index.html.md
 
@@ -1254,17 +1254,19 @@ detail. Importing this package registers the built-in platform adapters.
 
 ### Functions
 
-| [`load_article`](_autosummary/article.html.md#article.load_article)(source)                              | Load and validate an [`Article`](_autosummary/article.html.md#article.Article) from a file, a JSON string, or a mapping.   |
-|----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------|
-| [`load_settings`](_autosummary/article.html.md#article.load_settings)(\*[, env_file])                     | Load [`Settings`](_autosummary/article.html.md#article.Settings) from `.env` / environment, with optional overrides.        |
-| [`default_state_store`](_autosummary/article.html.md#article.default_state_store)(state_path)                   | Construct the default (JSON-file) state store at `state_path`.                                                            |
-| [`register_adapter`](_autosummary/article.html.md#article.register_adapter)(name)                            | Decorator registering an adapter callable under `name`.                                                                   |
-| [`get_adapter`](_autosummary/article.html.md#article.get_adapter)(name)                                 | Resolve the adapter registered under `name`.                                                                              |
-| [`available_adapters`](_autosummary/article.html.md#article.available_adapters)()                              | The platform names with a registered adapter (sorted).                                                                    |
-| [`is_registered`](_autosummary/article.html.md#article.is_registered)(name)                               | Whether an adapter is registered under `name`.                                                                            |
-| [`build_engine`](_autosummary/article.html.md#article.build_engine)(\*[, settings, store])               | Construct a [`PipelineEngine`](_autosummary/article.html.md#article.PipelineEngine) with sensible defaults.                       |
-| [`publish_primary`](_autosummary/article.html.md#article.publish_primary)(article, \*[, settings, store])   | Phase 1 facade: publish to the primary platform and record canonical_url.                                                 |
-| [`syndicate_secondary`](_autosummary/article.html.md#article.syndicate_secondary)(article, \*[, settings, ...]) | Phase 2 facade: syndicate to secondaries with the canonical_url injected.                                                 |
+| [`load_article`](_autosummary/article.html.md#article.load_article)(source)                              | Load and validate an [`Article`](_autosummary/article.html.md#article.Article) from a file, a JSON string, or a mapping.       |
+|----------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
+| [`load_settings`](_autosummary/article.html.md#article.load_settings)(\*[, env_file])                     | Load [`Settings`](_autosummary/article.html.md#article.Settings) from `.env` / environment, with optional overrides.            |
+| [`default_state_store`](_autosummary/article.html.md#article.default_state_store)(state_path)                   | Construct the default (JSON-file) state store at `state_path`.                                                                |
+| [`register_adapter`](_autosummary/article.html.md#article.register_adapter)(name)                            | Decorator registering an adapter callable under `name`.                                                                       |
+| [`get_adapter`](_autosummary/article.html.md#article.get_adapter)(name)                                 | Resolve the adapter registered under `name`.                                                                                  |
+| [`available_adapters`](_autosummary/article.html.md#article.available_adapters)()                              | The platform names with a registered adapter (sorted).                                                                        |
+| [`is_registered`](_autosummary/article.html.md#article.is_registered)(name)                               | Whether an adapter is registered under `name`.                                                                                |
+| [`build_engine`](_autosummary/article.html.md#article.build_engine)(\*[, settings, store])               | Construct a [`PipelineEngine`](_autosummary/article.html.md#article.PipelineEngine) with sensible defaults.                           |
+| [`publish_primary`](_autosummary/article.html.md#article.publish_primary)(article, \*[, settings, store])   | Phase 1 facade: publish to the primary platform and record canonical_url.                                                     |
+| [`syndicate_secondary`](_autosummary/article.html.md#article.syndicate_secondary)(article, \*[, settings, ...]) | Phase 2 facade: syndicate to secondaries with the canonical_url injected.                                                     |
+| [`fetch_published`](_autosummary/article.html.md#article.fetch_published)(url, \*[, assets_dir, ...])       | Fetch a published post and read it into ordered items.                                                                        |
+| [`parse_published`](_autosummary/article.html.md#article.parse_published)(html, \*[, url, assets_dir, ...]) | Read a published post's HTML into a [`PublishedPost`](_autosummary/article.html.md#article.PublishedPost) (no network unless asked). |
 
 ### Classes
 
@@ -1283,6 +1285,7 @@ detail. Importing this package registers the built-in platform adapters.
 | [`JsonStateStore`](_autosummary/article.html.md#article.JsonStateStore)(path)                               | A whole-file JSON `MutableMapping` keyed by article slug.                          |
 | [`PublishAdapter`](_autosummary/article.html.md#article.PublishAdapter)(\*args, \*\*kwargs)                 | The contract every platform adapter satisfies.                                     |
 | [`PipelineEngine`](_autosummary/article.html.md#article.PipelineEngine)(settings, store[, ...])             | Coordinates the publishing phases over an injected store + settings.               |
+| [`PublishedPost`](_autosummary/article.html.md#article.PublishedPost)(url, title, items[, author, ...])    | A published post: its `title`, `url` and the ordered `items`.                      |
 
 ### Exceptions
 
@@ -1639,6 +1642,32 @@ the steps for a person to do by hand (`detail["next_step"]`).
 * **Type:**
   Nothing was sent
 
+### *class* article.PublishedPost(url, title, items, author=None, published=None, subtitle=None, truncated=False)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+A published post: its `title`, `url` and the ordered `items`.
+
+#### of_kind(kind)
+
+The items of one kind, in order.
+
+* **Return type:**
+  [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
+
+#### to_markdown()
+
+The post as Markdown, the form `draft-substack` reads.
+
+```pycon
+>>> post = PublishedPost("u", "T", [{"kind": "heading", "level": 2, "text": "H", "markdown": "H", "index": 0}])
+>>> post.to_markdown()
+'## H\n'
+```
+
+* **Return type:**
+  [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
+
 ### *class* article.RunSummary(phase, results, canonical_url=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
@@ -1814,6 +1843,22 @@ A single seam to swap the backend implementation package-wide.
 * **Return type:**
   [`JsonStateStore`](_autosummary/article.state.html.md#article.state.JsonStateStore)
 
+### article.fetch_published(url, \*, assets_dir=None, get_html=<function \_http_html>, download=None)
+
+Fetch a published post and read it into ordered items.
+
+`assets_dir` downloads the images there. `get_html(url) -> str` and
+`download(url) -> bytes` are the network seams (tests and other callers pass their own).
+
+```pycon
+>>> post = fetch_published("https://x.substack.com/p/p", get_html=lambda u: "<article><p>Hello</p></article>")
+>>> post.items[0]["text"]
+'Hello'
+```
+
+* **Return type:**
+  [`PublishedPost`](_autosummary/article.published.html.md#article.published.PublishedPost)
+
 ### article.get_adapter(name)
 
 Resolve the adapter registered under `name`.
@@ -1885,6 +1930,19 @@ elsewhere; pass keyword `overrides` to set fields directly (tests, CLI).
 * **Return type:**
   [`Settings`](_autosummary/article.config.html.md#article.config.Settings)
 
+### article.parse_published(html, , url='', assets_dir=None, download=None, reader=None)
+
+Read a published post’s HTML into a [`PublishedPost`](_autosummary/article.html.md#article.PublishedPost) (no network unless asked).
+
+`reader(root, url) -> items` replaces the HTML-to-items step (the default reads
+Substack’s markup, or any `<article>`/`<body>`).
+
+With `assets_dir`, each image’s original is downloaded there (`download(url) ->
+bytes`, by default an HTTP GET) and the item gets `local_file`.
+
+* **Return type:**
+  [`PublishedPost`](_autosummary/article.published.html.md#article.published.PublishedPost)
+
 ### *async* article.publish_primary(article, , settings=None, store=None)
 
 Phase 1 facade: publish to the primary platform and record canonical_url.
@@ -1911,15 +1969,16 @@ Phase 2 facade: syndicate to secondaries with the canonical_url injected.
 
 ### Modules
 
-| [`adapters`](_autosummary/article.adapters.html.md#module-article.adapters)   | Built-in platform adapters.                                           |
-|-------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
-| [`base`](_autosummary/article.base.html.md#module-article.base)           | Core vocabulary for the `article` publishing pipeline.                |
-| [`config`](_autosummary/article.config.html.md#module-article.config)       | Domain schema + configuration facade.                                 |
-| [`engine`](_autosummary/article.engine.html.md#module-article.engine)       | Orchestration engine — the two-phase, canonical-URL SSOT pipeline.    |
-| [`md_source`](_autosummary/article.md_source.html.md#module-article.md_source) | Read an article from a plain Markdown file (no JSON envelope needed). |
-| [`registry`](_autosummary/article.registry.html.md#module-article.registry)   | Adapter `Protocol` + an open-closed registry keyed by platform name.  |
-| [`state`](_autosummary/article.state.html.md#module-article.state)         | Pipeline state store — a `MutableMapping` facade over a JSON backend. |
-| [`util`](_autosummary/article.util.html.md#module-article.util)           | Thin, dependency-light utilities shared across the package.           |
+| [`adapters`](_autosummary/article.adapters.html.md#module-article.adapters)   | Built-in platform adapters.                                            |
+|-------------------------------------------------------------------------------------|------------------------------------------------------------------------|
+| [`base`](_autosummary/article.base.html.md#module-article.base)           | Core vocabulary for the `article` publishing pipeline.                 |
+| [`config`](_autosummary/article.config.html.md#module-article.config)       | Domain schema + configuration facade.                                  |
+| [`engine`](_autosummary/article.engine.html.md#module-article.engine)       | Orchestration engine — the two-phase, canonical-URL SSOT pipeline.     |
+| [`md_source`](_autosummary/article.md_source.html.md#module-article.md_source) | Read an article from a plain Markdown file (no JSON envelope needed).  |
+| [`published`](_autosummary/article.published.html.md#module-article.published) | Read a published post back into ordered items: `fetch_published(url)`. |
+| [`registry`](_autosummary/article.registry.html.md#module-article.registry)   | Adapter `Protocol` + an open-closed registry keyed by platform name.   |
+| [`state`](_autosummary/article.state.html.md#module-article.state)         | Pipeline state store — a `MutableMapping` facade over a JSON backend.  |
+| [`util`](_autosummary/article.util.html.md#module-article.util)           | Thin, dependency-light utilities shared across the package.            |
 
 
 # _autosummary/article.md_source.html.md
@@ -1980,6 +2039,138 @@ A URL-safe slug: ASCII-folded, lowercase, hyphen-joined alphanumerics.
 
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
+
+
+# _autosummary/article.published.html.md
+
+# article.published
+
+Read a published post back into ordered items: `fetch_published(url)`.
+
+Turning a published post into another medium (a narrated video, a podcast) needs its
+text and *every image, in order, with its position in the text*, plus each paragraph’s
+links. [`fetch_published()`](_autosummary/article.published.html.md#article.published.fetch_published) fetches the page and [`parse_published()`](_autosummary/article.published.html.md#article.published.parse_published) reads it
+(offline, from saved HTML) into a [`PublishedPost`](_autosummary/article.published.html.md#article.published.PublishedPost): ordered blocks, each a plain
+`dict` with a `kind` and an `index`:
+
+- `heading`: `level`, `text`;
+- `paragraph`, `quote`: `text`, `markdown` (inline emphasis, links, code),
+  `links` (`[{"text", "href"}]`), `footnote_refs` (the footnote ids it cites);
+- `list`: `ordered`, `items` (each `{"text", "markdown", "links"}`);
+- `image`: `src` (the original, with a CDN fetch wrapper removed), `cdn_src`
+  (what the page served), `alt`, `caption`, `href` (what the image links to),
+  `width`, `height`, `follows` (the `index` of the block just above it, or
+  `None`), `local_file` (when `assets_dir` was given);
+- `footnote`: `id`, `text`, `markdown`, `links`;
+- `table`: `rows` (lists of cell texts); `embed`: `tag`, `src` (an iframe,
+  video or audio, which a reader cannot turn into text);
+- `code`: `text`; `divider`.
+
+[`PublishedPost.to_markdown()`](_autosummary/article.published.html.md#article.published.PublishedPost.to_markdown) renders the items as the Markdown that
+`draft-substack` consumes, so a round trip is possible.
+
+Substack is read first (the post body is `div.body.markup`; images are wrapped by
+its CDN, `/image/fetch/<options>/<url-encoded original>`); any page with an
+`<article>` or a `<body>` is read as plain HTML. The reader is the seam for other
+platforms: the page fetch (`get_html=`), the image download (`download=`) and the
+HTML-to-items step (`reader=`, a function `(root, url) -> items`) are each one
+replaceable argument.
+
+Safety: the default fetchers read only `http(s)` URLs, refuse hosts that resolve to
+a private, loopback or link-local address (also across redirects), cap what they read
+(`MAX_IMAGE_BYTES`) and accept images only. An image that fails to download gets
+an `error` field and the rest carry on. Links with a scheme other than `http`,
+`https` or `mailto` are kept as text only.
+
+```pycon
+>>> html = '<div class="body markup"><h2>Hi</h2><p>A <a href="https://x.org">link</a>.</p></div>'
+>>> post = parse_published(html, url="https://example.substack.com/p/hi")
+>>> [(i["kind"], i["text"]) for i in post.items]
+[('heading', 'Hi'), ('paragraph', 'A link.')]
+>>> post.items[1]["links"]
+[{'text': 'link', 'href': 'https://x.org'}]
+```
+
+### Functions
+
+| [`fetch_published`](_autosummary/article.published.html.md#article.published.fetch_published)(url, \*[, assets_dir, ...])       | Fetch a published post and read it into ordered items.                                                                        |
+|----------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
+| [`original_image_url`](_autosummary/article.published.html.md#article.published.original_image_url)(src)                           | The original image behind a Substack CDN fetch wrapper (others come back as they are).                                        |
+| [`parse_published`](_autosummary/article.published.html.md#article.published.parse_published)(html, \*[, url, assets_dir, ...]) | Read a published post's HTML into a [`PublishedPost`](_autosummary/article.published.html.md#article.published.PublishedPost) (no network unless asked). |
+
+### Classes
+
+| [`PublishedPost`](_autosummary/article.published.html.md#article.published.PublishedPost)(url, title, items[, author, ...])   | A published post: its `title`, `url` and the ordered `items`.   |
+|----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------|
+
+### *class* article.published.PublishedPost(url, title, items, author=None, published=None, subtitle=None, truncated=False)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+A published post: its `title`, `url` and the ordered `items`.
+
+#### of_kind(kind)
+
+The items of one kind, in order.
+
+* **Return type:**
+  [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
+
+#### to_markdown()
+
+The post as Markdown, the form `draft-substack` reads.
+
+```pycon
+>>> post = PublishedPost("u", "T", [{"kind": "heading", "level": 2, "text": "H", "markdown": "H", "index": 0}])
+>>> post.to_markdown()
+'## H\n'
+```
+
+* **Return type:**
+  [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
+
+### article.published.fetch_published(url, \*, assets_dir=None, get_html=<function \_http_html>, download=None)
+
+Fetch a published post and read it into ordered items.
+
+`assets_dir` downloads the images there. `get_html(url) -> str` and
+`download(url) -> bytes` are the network seams (tests and other callers pass their own).
+
+```pycon
+>>> post = fetch_published("https://x.substack.com/p/p", get_html=lambda u: "<article><p>Hello</p></article>")
+>>> post.items[0]["text"]
+'Hello'
+```
+
+* **Return type:**
+  [`PublishedPost`](_autosummary/article.published.html.md#article.published.PublishedPost)
+
+### article.published.original_image_url(src)
+
+The original image behind a Substack CDN fetch wrapper (others come back as they are).
+
+```pycon
+>>> original_image_url("https://substackcdn.com/image/fetch/w_1456,c_limit,f_auto/https%3A%2F%2Fbucket.s3.amazonaws.com%2Fpublic%2Fimages%2Fa.png")
+'https://bucket.s3.amazonaws.com/public/images/a.png'
+>>> original_image_url("https://example.org/a.png")
+'https://example.org/a.png'
+```
+
+* **Return type:**
+  [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
+
+### article.published.parse_published(html, , url='', assets_dir=None, download=None, reader=None)
+
+Read a published post’s HTML into a [`PublishedPost`](_autosummary/article.published.html.md#article.published.PublishedPost) (no network unless asked).
+
+`reader(root, url) -> items` replaces the HTML-to-items step (the default reads
+Substack’s markup, or any `<article>`/`<body>`).
+
+With `assets_dir`, each image’s original is downloaded there (`download(url) ->
+bytes`, by default an HTTP GET) and the item gets `local_file`.
+
+* **Return type:**
+  [`PublishedPost`](_autosummary/article.published.html.md#article.published.PublishedPost)
 
 
 # _autosummary/article.registry.html.md
@@ -2328,18 +2519,18 @@ Current UTC time as an ISO-8601 string (clock injectable for tests).
 
 # About this build
 
-This documentation was built on **2026-10-26 01:29 UTC** from commit <a href="https://github.com/thorwhalen/article/commit/48c51c745e52c4d18c1bef2646df568cbf54251a"><code>48c51c7</code></a> on branch <code>main</code>, for **article 0.1.5** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-06 01:41 UTC** from commit <a href="https://github.com/thorwhalen/article/commit/1735893aad4a65592ce8c4a0b8b5d88c48c34565"><code>1735893</code></a> on branch <code>main</code>, for **article 0.1.6** (from <code>pyproject.toml</code>).
 
 #### WARNING
 The documentation and the package may be misaligned:
 
-- The documented version (0.1.5) is behind the latest release on PyPI (0.1.6): `pip install article` gives newer code than these docs describe.
+- The documented version (0.1.6) is behind the latest release on PyPI (0.1.7): `pip install article` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                                                                                                                                           |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/thorwhalen/article/commit/48c51c745e52c4d18c1bef2646df568cbf54251a"><code>48c51c745e52c4d18c1bef2646df568cbf54251a</code></a> |
+| Commit              | <a href="https://github.com/thorwhalen/article/commit/1735893aad4a65592ce8c4a0b8b5d88c48c34565"><code>1735893aad4a65592ce8c4a0b8b5d88c48c34565</code></a> |
 | Branch              | <code>main</code>                                                                                                                                         |
 | Tags at this commit | none                                                                                                                                                      |
 | Working tree        | clean                                                                                                                                                     |
@@ -2350,18 +2541,18 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>thorwhalen/article</code>                                                            |
-| Run          | <a href="https://github.com/thorwhalen/article/actions/runs/40254289374">40254289374</a>   |
+| Run          | <a href="https://github.com/thorwhalen/article/actions/runs/47594233109">47594233109</a>   |
 | Ref          | <code>refs/heads/main</code>                                                               |
-| Event commit | <code>48c51c745e52c4d18c1bef2646df568cbf54251a</code> (in the history of the built commit) |
+| Event commit | <code>1735893aad4a65592ce8c4a0b8b5d88c48c34565</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.22  |
+| epythet  | 0.2.26  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
-| Python   | 3.12.15 |
+| Python   | 3.12.16 |
 
 ## Configuration as resolved
 
@@ -2377,14 +2568,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/article/0.1.6/">0.1.6</a>, newer than the documented version (0.1.5).
+Latest release: <a href="https://pypi.org/project/article/0.1.7/">0.1.7</a>, newer than the documented version (0.1.6).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/article && cd article
-git checkout 48c51c745e52c4d18c1bef2646df568cbf54251a
-pip install "epythet==0.2.22"
+git checkout 1735893aad4a65592ce8c4a0b8b5d88c48c34565
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

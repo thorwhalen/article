@@ -1,39 +1,39 @@
 {
   "schema_version": 1,
-  "built_at": "2026-10-26T01:29:01Z",
+  "built_at": "2026-12-06T01:41:19Z",
   "package": {
     "name": "article",
-    "version": "0.1.5",
+    "version": "0.1.6",
     "display_name": "article",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "48c51c745e52c4d18c1bef2646df568cbf54251a",
-    "short_commit": "48c51c7",
+    "commit": "1735893aad4a65592ce8c4a0b8b5d88c48c34565",
+    "short_commit": "1735893",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/article",
-    "commit_url": "https://github.com/thorwhalen/article/commit/48c51c745e52c4d18c1bef2646df568cbf54251a",
+    "commit_url": "https://github.com/thorwhalen/article/commit/1735893aad4a65592ce8c4a0b8b5d88c48c34565",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/article",
-    "sha": "48c51c745e52c4d18c1bef2646df568cbf54251a",
+    "sha": "1735893aad4a65592ce8c4a0b8b5d88c48c34565",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "40254289374",
-    "run_url": "https://github.com/thorwhalen/article/actions/runs/40254289374",
+    "run_id": "47594233109",
+    "run_url": "https://github.com/thorwhalen/article/actions/runs/47594233109",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.22",
+    "epythet": "0.2.26",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
-    "python": "3.12.15"
+    "python": "3.12.16"
   },
   "config": {
     "theme": "auto",
@@ -55,21 +55,21 @@
     "docs_dir": "docsrc"
   },
   "site": {
-    "modules_documented": 13,
-    "objects_documented": 182
+    "modules_documented": 14,
+    "objects_documented": 193
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.6",
+    "latest": "0.1.7",
     "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/article && cd article\ngit checkout 48c51c745e52c4d18c1bef2646df568cbf54251a\npip install \"epythet==0.2.22\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/article && cd article\ngit checkout 1735893aad4a65592ce8c4a0b8b5d88c48c34565\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": false,
     "notes": [
-      "The documented version (0.1.5) is behind the latest release on PyPI (0.1.6): `pip install article` gives newer code than these docs describe."
+      "The documented version (0.1.6) is behind the latest release on PyPI (0.1.7): `pip install article` gives newer code than these docs describe."
     ]
   }
 }

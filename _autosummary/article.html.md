@@ -39,17 +39,19 @@ detail. Importing this package registers the built-in platform adapters.
 
 ### Functions
 
-| [`load_article`](#article.load_article)(source)                              | Load and validate an [`Article`](#article.Article) from a file, a JSON string, or a mapping.   |
-|----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------|
-| [`load_settings`](#article.load_settings)(\*[, env_file])                     | Load [`Settings`](#article.Settings) from `.env` / environment, with optional overrides.        |
-| [`default_state_store`](#article.default_state_store)(state_path)                   | Construct the default (JSON-file) state store at `state_path`.                                                            |
-| [`register_adapter`](#article.register_adapter)(name)                            | Decorator registering an adapter callable under `name`.                                                                   |
-| [`get_adapter`](#article.get_adapter)(name)                                 | Resolve the adapter registered under `name`.                                                                              |
-| [`available_adapters`](#article.available_adapters)()                              | The platform names with a registered adapter (sorted).                                                                    |
-| [`is_registered`](#article.is_registered)(name)                               | Whether an adapter is registered under `name`.                                                                            |
-| [`build_engine`](#article.build_engine)(\*[, settings, store])               | Construct a [`PipelineEngine`](#article.PipelineEngine) with sensible defaults.                       |
-| [`publish_primary`](#article.publish_primary)(article, \*[, settings, store])   | Phase 1 facade: publish to the primary platform and record canonical_url.                                                 |
-| [`syndicate_secondary`](#article.syndicate_secondary)(article, \*[, settings, ...]) | Phase 2 facade: syndicate to secondaries with the canonical_url injected.                                                 |
+| [`load_article`](#article.load_article)(source)                              | Load and validate an [`Article`](#article.Article) from a file, a JSON string, or a mapping.       |
+|----------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
+| [`load_settings`](#article.load_settings)(\*[, env_file])                     | Load [`Settings`](#article.Settings) from `.env` / environment, with optional overrides.            |
+| [`default_state_store`](#article.default_state_store)(state_path)                   | Construct the default (JSON-file) state store at `state_path`.                                                                |
+| [`register_adapter`](#article.register_adapter)(name)                            | Decorator registering an adapter callable under `name`.                                                                       |
+| [`get_adapter`](#article.get_adapter)(name)                                 | Resolve the adapter registered under `name`.                                                                                  |
+| [`available_adapters`](#article.available_adapters)()                              | The platform names with a registered adapter (sorted).                                                                        |
+| [`is_registered`](#article.is_registered)(name)                               | Whether an adapter is registered under `name`.                                                                                |
+| [`build_engine`](#article.build_engine)(\*[, settings, store])               | Construct a [`PipelineEngine`](#article.PipelineEngine) with sensible defaults.                           |
+| [`publish_primary`](#article.publish_primary)(article, \*[, settings, store])   | Phase 1 facade: publish to the primary platform and record canonical_url.                                                     |
+| [`syndicate_secondary`](#article.syndicate_secondary)(article, \*[, settings, ...]) | Phase 2 facade: syndicate to secondaries with the canonical_url injected.                                                     |
+| [`fetch_published`](#article.fetch_published)(url, \*[, assets_dir, ...])       | Fetch a published post and read it into ordered items.                                                                        |
+| [`parse_published`](#article.parse_published)(html, \*[, url, assets_dir, ...]) | Read a published post's HTML into a [`PublishedPost`](#article.PublishedPost) (no network unless asked). |
 
 ### Classes
 
@@ -68,6 +70,7 @@ detail. Importing this package registers the built-in platform adapters.
 | [`JsonStateStore`](#article.JsonStateStore)(path)                               | A whole-file JSON `MutableMapping` keyed by article slug.                          |
 | [`PublishAdapter`](#article.PublishAdapter)(\*args, \*\*kwargs)                 | The contract every platform adapter satisfies.                                     |
 | [`PipelineEngine`](#article.PipelineEngine)(settings, store[, ...])             | Coordinates the publishing phases over an injected store + settings.               |
+| [`PublishedPost`](#article.PublishedPost)(url, title, items[, author, ...])    | A published post: its `title`, `url` and the ordered `items`.                      |
 
 ### Exceptions
 
@@ -424,6 +427,32 @@ the steps for a person to do by hand (`detail["next_step"]`).
 * **Type:**
   Nothing was sent
 
+### *class* article.PublishedPost(url, title, items, author=None, published=None, subtitle=None, truncated=False)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+A published post: its `title`, `url` and the ordered `items`.
+
+#### of_kind(kind)
+
+The items of one kind, in order.
+
+* **Return type:**
+  [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
+
+#### to_markdown()
+
+The post as Markdown, the form `draft-substack` reads.
+
+```pycon
+>>> post = PublishedPost("u", "T", [{"kind": "heading", "level": 2, "text": "H", "markdown": "H", "index": 0}])
+>>> post.to_markdown()
+'## H\n'
+```
+
+* **Return type:**
+  [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
+
 ### *class* article.RunSummary(phase, results, canonical_url=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
@@ -599,6 +628,22 @@ A single seam to swap the backend implementation package-wide.
 * **Return type:**
   [`JsonStateStore`](article.state.html.md#article.state.JsonStateStore)
 
+### article.fetch_published(url, \*, assets_dir=None, get_html=<function \_http_html>, download=None)
+
+Fetch a published post and read it into ordered items.
+
+`assets_dir` downloads the images there. `get_html(url) -> str` and
+`download(url) -> bytes` are the network seams (tests and other callers pass their own).
+
+```pycon
+>>> post = fetch_published("https://x.substack.com/p/p", get_html=lambda u: "<article><p>Hello</p></article>")
+>>> post.items[0]["text"]
+'Hello'
+```
+
+* **Return type:**
+  [`PublishedPost`](article.published.html.md#article.published.PublishedPost)
+
 ### article.get_adapter(name)
 
 Resolve the adapter registered under `name`.
@@ -670,6 +715,19 @@ elsewhere; pass keyword `overrides` to set fields directly (tests, CLI).
 * **Return type:**
   [`Settings`](article.config.html.md#article.config.Settings)
 
+### article.parse_published(html, , url='', assets_dir=None, download=None, reader=None)
+
+Read a published post’s HTML into a [`PublishedPost`](#article.PublishedPost) (no network unless asked).
+
+`reader(root, url) -> items` replaces the HTML-to-items step (the default reads
+Substack’s markup, or any `<article>`/`<body>`).
+
+With `assets_dir`, each image’s original is downloaded there (`download(url) ->
+bytes`, by default an HTTP GET) and the item gets `local_file`.
+
+* **Return type:**
+  [`PublishedPost`](article.published.html.md#article.published.PublishedPost)
+
 ### *async* article.publish_primary(article, , settings=None, store=None)
 
 Phase 1 facade: publish to the primary platform and record canonical_url.
@@ -696,12 +754,13 @@ Phase 2 facade: syndicate to secondaries with the canonical_url injected.
 
 ### Modules
 
-| [`adapters`](article.adapters.html.md#module-article.adapters)   | Built-in platform adapters.                                           |
-|-------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
-| [`base`](article.base.html.md#module-article.base)           | Core vocabulary for the `article` publishing pipeline.                |
-| [`config`](article.config.html.md#module-article.config)       | Domain schema + configuration facade.                                 |
-| [`engine`](article.engine.html.md#module-article.engine)       | Orchestration engine — the two-phase, canonical-URL SSOT pipeline.    |
-| [`md_source`](article.md_source.html.md#module-article.md_source) | Read an article from a plain Markdown file (no JSON envelope needed). |
-| [`registry`](article.registry.html.md#module-article.registry)   | Adapter `Protocol` + an open-closed registry keyed by platform name.  |
-| [`state`](article.state.html.md#module-article.state)         | Pipeline state store — a `MutableMapping` facade over a JSON backend. |
-| [`util`](article.util.html.md#module-article.util)           | Thin, dependency-light utilities shared across the package.           |
+| [`adapters`](article.adapters.html.md#module-article.adapters)   | Built-in platform adapters.                                            |
+|-------------------------------------------------------------------------------------|------------------------------------------------------------------------|
+| [`base`](article.base.html.md#module-article.base)           | Core vocabulary for the `article` publishing pipeline.                 |
+| [`config`](article.config.html.md#module-article.config)       | Domain schema + configuration facade.                                  |
+| [`engine`](article.engine.html.md#module-article.engine)       | Orchestration engine — the two-phase, canonical-URL SSOT pipeline.     |
+| [`md_source`](article.md_source.html.md#module-article.md_source) | Read an article from a plain Markdown file (no JSON envelope needed).  |
+| [`published`](article.published.html.md#module-article.published) | Read a published post back into ordered items: `fetch_published(url)`. |
+| [`registry`](article.registry.html.md#module-article.registry)   | Adapter `Protocol` + an open-closed registry keyed by platform name.   |
+| [`state`](article.state.html.md#module-article.state)         | Pipeline state store — a `MutableMapping` facade over a JSON backend.  |
+| [`util`](article.util.html.md#module-article.util)           | Thin, dependency-light utilities shared across the package.            |

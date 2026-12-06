@@ -15,6 +15,7 @@
 - [article.config](article.config.html.md): Domain schema + configuration facade.
 - [article.engine](article.engine.html.md): Orchestration engine — the two-phase, canonical-URL SSOT pipeline.
 - [article.md_source](article.md_source.html.md): Read an article from a plain Markdown file (no JSON envelope needed).
+- [article.published](article.published.html.md): Read a published post back into ordered items: &#96;fetch_published(url)&#96;.
 - [article.registry](article.registry.html.md): Adapter &#96;Protocol&#96; + an open-closed registry keyed by platform name.
 - [article.state](article.state.html.md): Pipeline state store — a &#96;MutableMapping&#96; facade over a JSON backend.
 - [article.util](article.util.html.md): Thin, dependency-light utilities shared across the package.

@@ -2,18 +2,18 @@
 
 # About this build
 
-This documentation was built on **2026-10-26 01:29 UTC** from commit <a href="https://github.com/thorwhalen/article/commit/48c51c745e52c4d18c1bef2646df568cbf54251a"><code>48c51c7</code></a> on branch <code>main</code>, for **article 0.1.5** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-06 01:41 UTC** from commit <a href="https://github.com/thorwhalen/article/commit/1735893aad4a65592ce8c4a0b8b5d88c48c34565"><code>1735893</code></a> on branch <code>main</code>, for **article 0.1.6** (from <code>pyproject.toml</code>).
 
 #### WARNING
 The documentation and the package may be misaligned:
 
-- The documented version (0.1.5) is behind the latest release on PyPI (0.1.6): `pip install article` gives newer code than these docs describe.
+- The documented version (0.1.6) is behind the latest release on PyPI (0.1.7): `pip install article` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                                                                                                                                           |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/thorwhalen/article/commit/48c51c745e52c4d18c1bef2646df568cbf54251a"><code>48c51c745e52c4d18c1bef2646df568cbf54251a</code></a> |
+| Commit              | <a href="https://github.com/thorwhalen/article/commit/1735893aad4a65592ce8c4a0b8b5d88c48c34565"><code>1735893aad4a65592ce8c4a0b8b5d88c48c34565</code></a> |
 | Branch              | <code>main</code>                                                                                                                                         |
 | Tags at this commit | none                                                                                                                                                      |
 | Working tree        | clean                                                                                                                                                     |
@@ -24,18 +24,18 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>thorwhalen/article</code>                                                            |
-| Run          | <a href="https://github.com/thorwhalen/article/actions/runs/40254289374">40254289374</a>   |
+| Run          | <a href="https://github.com/thorwhalen/article/actions/runs/47594233109">47594233109</a>   |
 | Ref          | <code>refs/heads/main</code>                                                               |
-| Event commit | <code>48c51c745e52c4d18c1bef2646df568cbf54251a</code> (in the history of the built commit) |
+| Event commit | <code>1735893aad4a65592ce8c4a0b8b5d88c48c34565</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.22  |
+| epythet  | 0.2.26  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
-| Python   | 3.12.15 |
+| Python   | 3.12.16 |
 
 ## Configuration as resolved
 
@@ -51,14 +51,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/article/0.1.6/">0.1.6</a>, newer than the documented version (0.1.5).
+Latest release: <a href="https://pypi.org/project/article/0.1.7/">0.1.7</a>, newer than the documented version (0.1.6).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/article && cd article
-git checkout 48c51c745e52c4d18c1bef2646df568cbf54251a
-pip install "epythet==0.2.22"
+git checkout 1735893aad4a65592ce8c4a0b8b5d88c48c34565
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

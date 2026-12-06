@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="red" data-content_root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>article.published - article</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d88b86f9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link media="print" rel="stylesheet" type="text/css" href="../../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="article.published"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../../index.html">
+      
+      
+      <strong>article</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/thorwhalen/article" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../_autosummary/article.html">article</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../_autosummary/article.adapters.html">article.adapters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../_autosummary/article.adapters.dev_to.html">article.adapters.dev_to</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../_autosummary/article.adapters.hashnode.html">article.adapters.hashnode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../_autosummary/article.adapters.medium.html">article.adapters.medium</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../_autosummary/article.adapters.substack.html">article.adapters.substack</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../_autosummary/article.base.html">article.base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_autosummary/article.config.html">article.config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_autosummary/article.engine.html">article.engine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_autosummary/article.md_source.html">article.md_source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_autosummary/article.published.html">article.published</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_autosummary/article.registry.html">article.registry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_autosummary/article.state.html">article.state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_autosummary/article.util.html">article.util</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../../index.html"><span itemprop="name">article</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">Module code</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">article.published</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue dark-code" role="main">
+          <h1>Source code for article.published</h1><div class="highlight"><pre>
+<span></span><span data-line="1"><span class="sd">"""Read a published post back into ordered items: ``fetch_published(url)``.</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="sd">Turning a published post into another medium (a narrated video, a podcast) needs its</span>
+</span><span data-line="4"><span class="sd">text and *every image, in order, with its position in the text*, plus each paragraph's</span>
+</span><span data-line="5"><span class="sd">links. :func:`fetch_published` fetches the page and :func:`parse_published` reads it</span>
+</span><span data-line="6"><span class="sd">(offline, from saved HTML) into a :class:`PublishedPost`: ordered blocks, each a plain</span>
+</span><span data-line="7"><span class="sd">``dict`` with a ``kind`` and an ``index``:</span>
+</span><span data-line="8">
+</span><span data-line="9"><span class="sd">- ``heading``: ``level``, ``text``;</span>
+</span><span data-line="10"><span class="sd">- ``paragraph``, ``quote``: ``text``, ``markdown`` (inline emphasis, links, code),</span>
+</span><span data-line="11"><span class="sd">  ``links`` (``[{"text", "href"}]``), ``footnote_refs`` (the footnote ids it cites);</span>
+</span><span data-line="12"><span class="sd">- ``list``: ``ordered``, ``items`` (each ``{"text", "markdown", "links"}``);</span>
+</span><span data-line="13"><span class="sd">- ``image``: ``src`` (the original, with a CDN fetch wrapper removed), ``cdn_src``</span>
+</span><span data-line="14"><span class="sd">  (what the page served), ``alt``, ``caption``, ``href`` (what the image links to),</span>
+</span><span data-line="15"><span class="sd">  ``width``, ``height``, ``follows`` (the ``index`` of the block just above it, or</span>
+</span><span data-line="16"><span class="sd">  ``None``), ``local_file`` (when ``assets_dir`` was given);</span>
+</span><span data-line="17"><span class="sd">- ``footnote``: ``id``, ``text``, ``markdown``, ``links``;</span>
+</span><span data-line="18"><span class="sd">- ``table``: ``rows`` (lists of cell texts); ``embed``: ``tag``, ``src`` (an iframe,</span>
+</span><span data-line="19"><span class="sd">  video or audio, which a reader cannot turn into text);</span>
+</span><span data-line="20"><span class="sd">- ``code``: ``text``; ``divider``.</span>
+</span><span data-line="21">
+</span><span data-line="22"><span class="sd">:meth:`PublishedPost.to_markdown` renders the items as the Markdown that</span>
+</span><span data-line="23"><span class="sd">``draft-substack`` consumes, so a round trip is possible.</span>
+</span><span data-line="24">
+</span><span data-line="25"><span class="sd">Substack is read first (the post body is ``div.body.markup``; images are wrapped by</span>
+</span><span data-line="26"><span class="sd">its CDN, ``/image/fetch/&lt;options&gt;/&lt;url-encoded original&gt;``); any page with an</span>
+</span><span data-line="27"><span class="sd">``&lt;article&gt;`` or a ``&lt;body&gt;`` is read as plain HTML. The reader is the seam for other</span>
+</span><span data-line="28"><span class="sd">platforms: the page fetch (``get_html=``), the image download (``download=``) and the</span>
+</span><span data-line="29"><span class="sd">HTML-to-items step (``reader=``, a function ``(root, url) -&gt; items``) are each one</span>
+</span><span data-line="30"><span class="sd">replaceable argument.</span>
+</span><span data-line="31">
+</span><span data-line="32"><span class="sd">Safety: the default fetchers read only ``http(s)`` URLs, refuse hosts that resolve to</span>
+</span><span data-line="33"><span class="sd">a private, loopback or link-local address (also across redirects), cap what they read</span>
+</span><span data-line="34"><span class="sd">(:data:`MAX_IMAGE_BYTES`) and accept images only. An image that fails to download gets</span>
+</span><span data-line="35"><span class="sd">an ``error`` field and the rest carry on. Links with a scheme other than ``http``,</span>
+</span><span data-line="36"><span class="sd">``https`` or ``mailto`` are kept as text only.</span>
+</span><span data-line="37">
+</span><span data-line="38"><span class="sd">&gt;&gt;&gt; html = '&lt;div class="body markup"&gt;&lt;h2&gt;Hi&lt;/h2&gt;&lt;p&gt;A &lt;a href="https://x.org"&gt;link&lt;/a&gt;.&lt;/p&gt;&lt;/div&gt;'</span>
+</span><span data-line="39"><span class="sd">&gt;&gt;&gt; post = parse_published(html, url="https://example.substack.com/p/hi")</span>
+</span><span data-line="40"><span class="sd">&gt;&gt;&gt; [(i["kind"], i["text"]) for i in post.items]</span>
+</span><span data-line="41"><span class="sd">[('heading', 'Hi'), ('paragraph', 'A link.')]</span>
+</span><span data-line="42"><span class="sd">&gt;&gt;&gt; post.items[1]["links"]</span>
+</span><span data-line="43"><span class="sd">[{'text': 'link', 'href': 'https://x.org'}]</span>
+</span><span data-line="44"><span class="sd">"""</span>
+</span><span data-line="45">
+</span><span data-line="46"><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+</span><span data-line="47">
+</span><span data-line="48"><span class="kn">import</span><span class="w"> </span><span class="nn">ipaddress</span>
+</span><span data-line="49"><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+</span><span data-line="50"><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+</span><span data-line="51"><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+</span><span data-line="52"><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterator</span>
+</span><span data-line="53"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+</span><span data-line="54"><span class="kn">from</span><span class="w"> </span><span class="nn">html.parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTMLParser</span>
+</span><span data-line="55"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+</span><span data-line="56"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span>
+</span><span data-line="57"><span class="kn">from</span><span class="w"> </span><span class="nn">urllib.parse</span><span class="w"> </span><span class="kn">import</span> <span class="n">unquote</span><span class="p">,</span> <span class="n">urljoin</span><span class="p">,</span> <span class="n">urlparse</span>
+</span><span data-line="58">
+</span><span data-line="59"><span class="c1">#: Elements with no end tag, and elements whose content is never part of a post.</span>
+</span><span data-line="60"><span class="n">_VOID</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"area"</span><span class="p">,</span> <span class="s2">"base"</span><span class="p">,</span> <span class="s2">"br"</span><span class="p">,</span> <span class="s2">"col"</span><span class="p">,</span> <span class="s2">"embed"</span><span class="p">,</span> <span class="s2">"hr"</span><span class="p">,</span> <span class="s2">"img"</span><span class="p">,</span> <span class="s2">"input"</span><span class="p">,</span> <span class="s2">"link"</span><span class="p">,</span> <span class="s2">"meta"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">,</span> <span class="s2">"wbr"</span><span class="p">}</span>
+</span><span data-line="61"><span class="n">_SKIP</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"script"</span><span class="p">,</span> <span class="s2">"style"</span><span class="p">,</span> <span class="s2">"svg"</span><span class="p">,</span> <span class="s2">"button"</span><span class="p">,</span> <span class="s2">"form"</span><span class="p">,</span> <span class="s2">"noscript"</span><span class="p">,</span> <span class="s2">"template"</span><span class="p">,</span> <span class="s2">"head"</span><span class="p">,</span> <span class="s2">"nav"</span><span class="p">,</span> <span class="s2">"header"</span><span class="p">,</span> <span class="s2">"footer"</span><span class="p">,</span> <span class="s2">"aside"</span><span class="p">}</span>
+</span><span data-line="62"><span class="n">_EMBEDS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"iframe"</span><span class="p">,</span> <span class="s2">"video"</span><span class="p">,</span> <span class="s2">"audio"</span><span class="p">}</span>
+</span><span data-line="63"><span class="c1">#: Elements that end an open ``p`` when they start, and the list/table implied ends.</span>
+</span><span data-line="64"><span class="n">_CLOSES_P</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"p"</span><span class="p">,</span> <span class="s2">"div"</span><span class="p">,</span> <span class="s2">"ul"</span><span class="p">,</span> <span class="s2">"ol"</span><span class="p">,</span> <span class="s2">"blockquote"</span><span class="p">,</span> <span class="s2">"pre"</span><span class="p">,</span> <span class="s2">"table"</span><span class="p">,</span> <span class="s2">"figure"</span><span class="p">,</span> <span class="s2">"hr"</span><span class="p">,</span> <span class="s2">"section"</span><span class="p">,</span> <span class="s2">"article"</span><span class="p">,</span> <span class="o">*</span><span class="p">{</span><span class="sa">f</span><span class="s2">"h</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)}}</span>
+</span><span data-line="65"><span class="n">_BLOCK_TAGS</span> <span class="o">=</span> <span class="n">_CLOSES_P</span> <span class="o">|</span> <span class="p">{</span><span class="s2">"li"</span><span class="p">,</span> <span class="s2">"tr"</span><span class="p">,</span> <span class="s2">"td"</span><span class="p">,</span> <span class="s2">"th"</span><span class="p">,</span> <span class="s2">"figcaption"</span><span class="p">}</span>
+</span><span data-line="66"><span class="n">_ALLOWED_SCHEMES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"http"</span><span class="p">,</span> <span class="s2">"https"</span><span class="p">,</span> <span class="s2">"mailto"</span><span class="p">)</span>
+</span><span data-line="67"><span class="n">MAX_DEPTH</span> <span class="o">=</span> <span class="mi">100</span>
+</span><span data-line="68"><span class="n">MAX_IMAGE_BYTES</span> <span class="o">=</span> <span class="mi">25</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
+</span><span data-line="69"><span class="n">MAX_PAGE_BYTES</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
+</span><span data-line="70"><span class="n">MAX_REDIRECTS</span> <span class="o">=</span> <span class="mi">5</span>
+</span><span data-line="71"><span class="n">MAX_NAME_CHARS</span> <span class="o">=</span> <span class="mi">100</span>
+</span><span data-line="72"><span class="c1">#: Class fragments of Substack's widgets (subscribe boxes, share buttons) inside a post body.</span>
+</span><span data-line="73"><span class="n">_WIDGET_CLASSES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"subscription-widget"</span><span class="p">,</span> <span class="s2">"button-wrapper"</span><span class="p">,</span> <span class="s2">"subscribe-widget"</span><span class="p">,</span> <span class="s2">"share-dialog"</span><span class="p">)</span>
+</span><span data-line="74"><span class="n">_HEADINGS</span> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"h</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)}</span>
+</span><span data-line="75"><span class="n">_INLINE_MARKS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"strong"</span><span class="p">:</span> <span class="s2">"**"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">:</span> <span class="s2">"**"</span><span class="p">,</span> <span class="s2">"em"</span><span class="p">:</span> <span class="s2">"*"</span><span class="p">,</span> <span class="s2">"i"</span><span class="p">:</span> <span class="s2">"*"</span><span class="p">,</span> <span class="s2">"code"</span><span class="p">:</span> <span class="s2">"`"</span><span class="p">,</span> <span class="s2">"del"</span><span class="p">:</span> <span class="s2">"~~"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">:</span> <span class="s2">"~~"</span><span class="p">}</span>
+</span><span data-line="76"><span class="n">_BLOCKS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"p"</span><span class="p">,</span> <span class="s2">"ul"</span><span class="p">,</span> <span class="s2">"ol"</span><span class="p">,</span> <span class="s2">"blockquote"</span><span class="p">,</span> <span class="s2">"pre"</span><span class="p">,</span> <span class="s2">"hr"</span><span class="p">,</span> <span class="s2">"figure"</span><span class="p">,</span> <span class="s2">"img"</span><span class="p">,</span> <span class="o">*</span><span class="n">_HEADINGS</span><span class="p">}</span>
+</span><span data-line="77"><span class="c1">#: ``https://substackcdn.com/image/fetch/&lt;options&gt;/&lt;url-encoded original&gt;``.</span>
+</span><span data-line="78"><span class="n">_CDN_FETCH</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"/image/fetch/(?:[^/]*/)*?(https?(?:%3A|:)(?:</span><span class="si">%2F</span><span class="s2">|/)(?:</span><span class="si">%2F</span><span class="s2">|/).+)$"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">)</span>
+</span><span data-line="79"><span class="n">DFLT_TIMEOUT_S</span> <span class="o">=</span> <span class="mi">30</span>
+</span><span data-line="80"><span class="n">DFLT_USER_AGENT</span> <span class="o">=</span> <span class="s2">"article-fetch-published (+https://github.com/thorwhalen/article)"</span>
+</span><span data-line="81">
+</span><span data-line="82">
+</span><span data-line="83"><span class="nd">@dataclass</span>
+</span><span data-line="84"><span class="k">class</span><span class="w"> </span><span class="nc">_Node</span><span class="p">:</span>
+</span><span data-line="85">    <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span>
+</span><span data-line="86">    <span class="n">attrs</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+</span><span data-line="87">    <span class="n">children</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>  <span class="c1"># _Node or str</span>
+</span><span data-line="88">
+</span><span data-line="89">    <span class="nd">@property</span>
+</span><span data-line="90">    <span class="k">def</span><span class="w"> </span><span class="nf">classes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">:</span>
+</span><span data-line="91">        <span class="k">return</span> <span class="nb">set</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"class"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+</span><span data-line="92">
+</span><span data-line="93">    <span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pred</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="s2">"_Node"</span><span class="p">]:</span>
+</span><span data-line="94">        <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">walk</span><span class="p">():</span>
+</span><span data-line="95">            <span class="k">if</span> <span class="n">pred</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+</span><span data-line="96">                <span class="k">return</span> <span class="n">node</span>
+</span><span data-line="97">        <span class="k">return</span> <span class="kc">None</span>
+</span><span data-line="98">
+</span><span data-line="99">    <span class="k">def</span><span class="w"> </span><span class="nf">walk</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="s2">"_Node"</span><span class="p">]:</span>
+</span><span data-line="100">        <span class="n">pending</span> <span class="o">=</span> <span class="p">[</span><span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">)]</span>
+</span><span data-line="101">        <span class="k">while</span> <span class="n">pending</span><span class="p">:</span>
+</span><span data-line="102">            <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">pending</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+</span><span data-line="103">                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">_Node</span><span class="p">):</span>
+</span><span data-line="104">                    <span class="k">yield</span> <span class="n">child</span>
+</span><span data-line="105">                    <span class="n">pending</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">children</span><span class="p">))</span>
+</span><span data-line="106">                    <span class="k">break</span>
+</span><span data-line="107">            <span class="k">else</span><span class="p">:</span>
+</span><span data-line="108">                <span class="n">pending</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span data-line="109">
+</span><span data-line="110">
+</span><span data-line="111"><span class="k">class</span><span class="w"> </span><span class="nc">_TreeBuilder</span><span class="p">(</span><span class="n">HTMLParser</span><span class="p">):</span>
+</span><span data-line="112"><span class="w">    </span><span class="sd">"""A forgiving HTML tree: unclosed tags are closed by their parent's end tag."""</span>
+</span><span data-line="113">
+</span><span data-line="114">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="115">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">convert_charrefs</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span data-line="116">        <span class="bp">self</span><span class="o">.</span><span class="n">root</span> <span class="o">=</span> <span class="n">_Node</span><span class="p">(</span><span class="s2">"root"</span><span class="p">)</span>
+</span><span data-line="117">        <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">]</span>
+</span><span data-line="118">
+</span><span data-line="119">    <span class="k">def</span><span class="w"> </span><span class="nf">_close_implied</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tag</span><span class="p">):</span>
+</span><span data-line="120">        <span class="n">top</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">tag</span>
+</span><span data-line="121">        <span class="k">if</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">_CLOSES_P</span> <span class="ow">and</span> <span class="n">top</span> <span class="o">==</span> <span class="s2">"p"</span><span class="p">:</span>
+</span><span data-line="122">            <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span data-line="123">        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"li"</span><span class="p">:</span>
+</span><span data-line="124">            <span class="k">for</span> <span class="n">depth</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+</span><span data-line="125">                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="p">[</span><span class="n">depth</span><span class="p">]</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"li"</span><span class="p">:</span>
+</span><span data-line="126">                    <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="p">[</span><span class="n">depth</span><span class="p">:]</span>
+</span><span data-line="127">                    <span class="k">break</span>
+</span><span data-line="128">                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="p">[</span><span class="n">depth</span><span class="p">]</span><span class="o">.</span><span class="n">tag</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ul"</span><span class="p">,</span> <span class="s2">"ol"</span><span class="p">):</span>
+</span><span data-line="129">                    <span class="k">break</span>
+</span><span data-line="130">        <span class="k">elif</span> <span class="n">tag</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"td"</span><span class="p">,</span> <span class="s2">"th"</span><span class="p">,</span> <span class="s2">"tr"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">top</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"td"</span><span class="p">,</span> <span class="s2">"th"</span><span class="p">):</span>
+</span><span data-line="131">            <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span data-line="132">            <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"tr"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"tr"</span><span class="p">:</span>
+</span><span data-line="133">                <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span data-line="134">
+</span><span data-line="135">    <span class="k">def</span><span class="w"> </span><span class="nf">handle_starttag</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">attrs</span><span class="p">):</span>
+</span><span data-line="136">        <span class="bp">self</span><span class="o">.</span><span class="n">_close_implied</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+</span><span data-line="137">        <span class="n">node</span> <span class="o">=</span> <span class="n">_Node</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="ow">or</span> <span class="s2">""</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">attrs</span><span class="p">})</span>
+</span><span data-line="138">        <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">children</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+</span><span data-line="139">        <span class="k">if</span> <span class="n">tag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_VOID</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">MAX_DEPTH</span><span class="p">:</span>
+</span><span data-line="140">            <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+</span><span data-line="141">
+</span><span data-line="142">    <span class="k">def</span><span class="w"> </span><span class="nf">handle_startendtag</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">attrs</span><span class="p">):</span>
+</span><span data-line="143">        <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">children</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_Node</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="ow">or</span> <span class="s2">""</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">attrs</span><span class="p">}))</span>
+</span><span data-line="144">
+</span><span data-line="145">    <span class="k">def</span><span class="w"> </span><span class="nf">handle_endtag</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tag</span><span class="p">):</span>
+</span><span data-line="146">        <span class="k">for</span> <span class="n">depth</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+</span><span data-line="147">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="p">[</span><span class="n">depth</span><span class="p">]</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="n">tag</span><span class="p">:</span>
+</span><span data-line="148">                <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="p">[</span><span class="n">depth</span><span class="p">:]</span>
+</span><span data-line="149">                <span class="k">return</span>
+</span><span data-line="150">
+</span><span data-line="151">    <span class="k">def</span><span class="w"> </span><span class="nf">handle_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+</span><span data-line="152">        <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">children</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span data-line="153">
+</span><span data-line="154">
+<div class="viewcode-block" id="original_image_url">
+<a class="viewcode-back" href="../../_autosummary/article.published.html#article.original_image_url">[docs]</a>
+</span><span data-line="155"><span class="k">def</span><span class="w"> </span><span class="nf">original_image_url</span><span class="p">(</span><span class="n">src</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="156"><span class="w">    </span><span class="sd">"""The original image behind a Substack CDN fetch wrapper (others come back as they are).</span>
+</span><span data-line="157">
+</span><span data-line="158"><span class="sd">    &gt;&gt;&gt; original_image_url("https://substackcdn.com/image/fetch/w_1456,c_limit,f_auto/https%3A%2F%2Fbucket.s3.amazonaws.com%2Fpublic%2Fimages%2Fa.png")</span>
+</span><span data-line="159"><span class="sd">    'https://bucket.s3.amazonaws.com/public/images/a.png'</span>
+</span><span data-line="160"><span class="sd">    &gt;&gt;&gt; original_image_url("https://example.org/a.png")</span>
+</span><span data-line="161"><span class="sd">    'https://example.org/a.png'</span>
+</span><span data-line="162"><span class="sd">    """</span>
+</span><span data-line="163">    <span class="n">m</span> <span class="o">=</span> <span class="n">_CDN_FETCH</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">src</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
+</span><span data-line="164">    <span class="k">return</span> <span class="n">unquote</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="k">if</span> <span class="n">m</span> <span class="k">else</span> <span class="n">src</span></div>
+
+</span><span data-line="165">
+</span><span data-line="166">
+</span><span data-line="167"><span class="k">def</span><span class="w"> </span><span class="nf">_is_hidden</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">_Node</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span data-line="168">    <span class="k">return</span> <span class="n">node</span><span class="o">.</span><span class="n">tag</span> <span class="ow">in</span> <span class="n">_SKIP</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span>
+</span><span data-line="169">        <span class="n">w</span> <span class="ow">in</span> <span class="bp">cls</span> <span class="k">for</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">classes</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">_WIDGET_CLASSES</span>
+</span><span data-line="170">    <span class="p">)</span>
+</span><span data-line="171">
+</span><span data-line="172">
+</span><span data-line="173"><span class="n">_MD_SPECIAL</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"([</span><span class="se">\\</span><span class="s2">`*_\[\]&lt;&gt;])"</span><span class="p">)</span>
+</span><span data-line="174">
+</span><span data-line="175">
+</span><span data-line="176"><span class="k">def</span><span class="w"> </span><span class="nf">_escape</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="177">    <span class="k">return</span> <span class="n">_MD_SPECIAL</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"</span><span class="se">\\</span><span class="s2">\1"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</span><span data-line="178">
+</span><span data-line="179">
+</span><span data-line="180"><span class="k">def</span><span class="w"> </span><span class="nf">_safe_href</span><span class="p">(</span><span class="n">href</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span data-line="181">    <span class="n">full</span> <span class="o">=</span> <span class="n">urljoin</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">href</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+</span><span data-line="182">    <span class="n">scheme</span> <span class="o">=</span> <span class="n">urlparse</span><span class="p">(</span><span class="n">full</span><span class="p">)</span><span class="o">.</span><span class="n">scheme</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span data-line="183">    <span class="k">return</span> <span class="n">full</span> <span class="k">if</span> <span class="n">scheme</span> <span class="ow">in</span> <span class="n">_ALLOWED_SCHEMES</span> <span class="ow">or</span> <span class="p">(</span><span class="ow">not</span> <span class="n">scheme</span> <span class="ow">and</span> <span class="n">full</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span data-line="184">
+</span><span data-line="185">
+</span><span data-line="186"><span class="k">def</span><span class="w"> </span><span class="nf">_md_href</span><span class="p">(</span><span class="n">href</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="187">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="n">href</span><span class="si">}</span><span class="s2">&gt;"</span> <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[\s()&lt;&gt;]"</span><span class="p">,</span> <span class="n">href</span><span class="p">)</span> <span class="k">else</span> <span class="n">href</span>
+</span><span data-line="188">
+</span><span data-line="189">
+</span><span data-line="190"><span class="k">def</span><span class="w"> </span><span class="nf">_wrap</span><span class="p">(</span><span class="n">mark_open</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">inner</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">mark_close</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="191"><span class="w">    </span><span class="sd">"""``inner`` inside marks, with its edge spaces kept outside them."""</span>
+</span><span data-line="192">    <span class="n">core</span> <span class="o">=</span> <span class="n">inner</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+</span><span data-line="193">    <span class="k">if</span> <span class="ow">not</span> <span class="n">core</span><span class="p">:</span>
+</span><span data-line="194">        <span class="k">return</span> <span class="n">inner</span>
+</span><span data-line="195">    <span class="n">lead</span><span class="p">,</span> <span class="n">trail</span> <span class="o">=</span> <span class="n">inner</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="n">inner</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">inner</span><span class="o">.</span><span class="n">lstrip</span><span class="p">())],</span> <span class="n">inner</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">inner</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()):]</span>
+</span><span data-line="196">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">lead</span><span class="si">}{</span><span class="n">mark_open</span><span class="si">}{</span><span class="n">core</span><span class="si">}{</span><span class="n">mark_close</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">mark_open</span><span class="si">}{</span><span class="n">trail</span><span class="si">}</span><span class="s2">"</span>
+</span><span data-line="197">
+</span><span data-line="198">
+</span><span data-line="199"><span class="k">def</span><span class="w"> </span><span class="nf">_inline</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">_Node</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">links</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">refs</span><span class="p">:</span> <span class="nb">list</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+</span><span data-line="200"><span class="w">    </span><span class="sd">"""``(plain text, inline markdown)`` of a node's content; collects links and footnote refs."""</span>
+</span><span data-line="201">    <span class="n">plain</span><span class="p">,</span> <span class="n">md</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+</span><span data-line="202">    <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>
+</span><span data-line="203">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+</span><span data-line="204">            <span class="n">text</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s+"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">child</span><span class="p">)</span>
+</span><span data-line="205">            <span class="n">plain</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</span><span data-line="206">            <span class="n">md</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_escape</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+</span><span data-line="207">            <span class="k">continue</span>
+</span><span data-line="208">        <span class="k">if</span> <span class="n">_is_hidden</span><span class="p">(</span><span class="n">child</span><span class="p">):</span>
+</span><span data-line="209">            <span class="k">continue</span>
+</span><span data-line="210">        <span class="k">if</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"br"</span><span class="p">:</span>
+</span><span data-line="211">            <span class="n">plain</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="212">            <span class="n">md</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="213">        <span class="k">elif</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"img"</span><span class="p">:</span>
+</span><span data-line="214">            <span class="k">continue</span>
+</span><span data-line="215">        <span class="k">elif</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="ow">in</span> <span class="n">_BLOCK_TAGS</span><span class="p">:</span>  <span class="c1"># a paragraph inside a quote, a footnote, an item</span>
+</span><span data-line="216">            <span class="n">inner_plain</span><span class="p">,</span> <span class="n">inner_md</span> <span class="o">=</span> <span class="n">_inline</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">links</span><span class="p">,</span> <span class="n">refs</span><span class="p">)</span>
+</span><span data-line="217">            <span class="n">plain</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">inner_plain</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="218">            <span class="n">md</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">inner_md</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="219">        <span class="k">elif</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"a"</span> <span class="ow">and</span> <span class="s2">"footnote-anchor"</span> <span class="ow">in</span> <span class="n">child</span><span class="o">.</span><span class="n">classes</span><span class="p">:</span>
+</span><span data-line="220">            <span class="n">number</span> <span class="o">=</span> <span class="n">_footnote_id</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+</span><span data-line="221">            <span class="n">refs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">number</span><span class="p">)</span>
+</span><span data-line="222">            <span class="n">md</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[^</span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+</span><span data-line="223">        <span class="k">elif</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"a"</span> <span class="ow">and</span> <span class="n">child</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"href"</span><span class="p">):</span>
+</span><span data-line="224">            <span class="n">inner_plain</span><span class="p">,</span> <span class="n">inner_md</span> <span class="o">=</span> <span class="n">_inline</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">links</span><span class="p">,</span> <span class="n">refs</span><span class="p">)</span>
+</span><span data-line="225">            <span class="n">href</span> <span class="o">=</span> <span class="n">_safe_href</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"href"</span><span class="p">],</span> <span class="n">base</span><span class="p">)</span>
+</span><span data-line="226">            <span class="n">plain</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">inner_plain</span><span class="p">)</span>
+</span><span data-line="227">            <span class="k">if</span> <span class="n">href</span> <span class="ow">and</span> <span class="n">inner_plain</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+</span><span data-line="228">                <span class="n">links</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"text"</span><span class="p">:</span> <span class="n">inner_plain</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="s2">"href"</span><span class="p">:</span> <span class="n">href</span><span class="p">})</span>
+</span><span data-line="229">                <span class="n">md</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_wrap</span><span class="p">(</span><span class="s2">"["</span><span class="p">,</span> <span class="n">inner_md</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"](</span><span class="si">{</span><span class="n">_md_href</span><span class="p">(</span><span class="n">href</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span><span class="p">))</span>
+</span><span data-line="230">            <span class="k">else</span><span class="p">:</span>
+</span><span data-line="231">                <span class="n">md</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">inner_md</span><span class="p">)</span>
+</span><span data-line="232">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="233">            <span class="n">inner_plain</span><span class="p">,</span> <span class="n">inner_md</span> <span class="o">=</span> <span class="n">_inline</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">links</span><span class="p">,</span> <span class="n">refs</span><span class="p">)</span>
+</span><span data-line="234">            <span class="n">mark</span> <span class="o">=</span> <span class="n">_INLINE_MARKS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+</span><span data-line="235">            <span class="n">plain</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">inner_plain</span><span class="p">)</span>
+</span><span data-line="236">            <span class="k">if</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"code"</span><span class="p">:</span>
+</span><span data-line="237">                <span class="n">md</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_wrap</span><span class="p">(</span><span class="s2">"`"</span><span class="p">,</span> <span class="n">inner_plain</span><span class="p">))</span>
+</span><span data-line="238">            <span class="k">else</span><span class="p">:</span>
+</span><span data-line="239">                <span class="n">md</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_wrap</span><span class="p">(</span><span class="n">mark</span><span class="p">,</span> <span class="n">inner_md</span><span class="p">)</span> <span class="k">if</span> <span class="n">mark</span> <span class="k">else</span> <span class="n">inner_md</span><span class="p">)</span>
+</span><span data-line="240">    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">plain</span><span class="p">),</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">md</span><span class="p">)</span>
+</span><span data-line="241">
+</span><span data-line="242">
+</span><span data-line="243"><span class="k">def</span><span class="w"> </span><span class="nf">_footnote_id</span><span class="p">(</span><span class="n">anchor</span><span class="p">:</span> <span class="n">_Node</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="244">    <span class="n">href</span> <span class="o">=</span> <span class="n">anchor</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"href"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span> <span class="ow">or</span> <span class="n">anchor</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+</span><span data-line="245">    <span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\d+)\s*$"</span><span class="p">,</span> <span class="n">href</span><span class="p">)</span> <span class="ow">or</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\d+)"</span><span class="p">,</span> <span class="n">_text_of</span><span class="p">(</span><span class="n">anchor</span><span class="p">))</span>
+</span><span data-line="246">    <span class="k">if</span> <span class="n">m</span><span class="p">:</span>
+</span><span data-line="247">        <span class="k">return</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span data-line="248">    <span class="n">label</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\W+"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">_text_of</span><span class="p">(</span><span class="n">anchor</span><span class="p">))</span>
+</span><span data-line="249">    <span class="k">return</span> <span class="n">label</span> <span class="ow">or</span> <span class="s2">"note"</span>
+</span><span data-line="250">
+</span><span data-line="251">
+</span><span data-line="252"><span class="k">def</span><span class="w"> </span><span class="nf">_text_of</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">_Node</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="253">    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+</span><span data-line="254">        <span class="n">c</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="s2">""</span> <span class="k">if</span> <span class="n">_is_hidden</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">else</span> <span class="n">_text_of</span><span class="p">(</span><span class="n">c</span><span class="p">))</span>
+</span><span data-line="255">        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">children</span>
+</span><span data-line="256">    <span class="p">)</span>
+</span><span data-line="257">
+</span><span data-line="258">
+</span><span data-line="259"><span class="k">def</span><span class="w"> </span><span class="nf">_clean</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="260">    <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[ \t]+"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s*\n\s*"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+</span><span data-line="261">
+</span><span data-line="262">
+</span><span data-line="263"><span class="k">def</span><span class="w"> </span><span class="nf">_text_block</span><span class="p">(</span><span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">node</span><span class="p">:</span> <span class="n">_Node</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+</span><span data-line="264">    <span class="n">links</span><span class="p">,</span> <span class="n">refs</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+</span><span data-line="265">    <span class="n">plain</span><span class="p">,</span> <span class="n">md</span> <span class="o">=</span> <span class="n">_inline</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">links</span><span class="p">,</span> <span class="n">refs</span><span class="p">)</span>
+</span><span data-line="266">    <span class="n">plain</span><span class="p">,</span> <span class="n">md</span> <span class="o">=</span> <span class="n">_clean</span><span class="p">(</span><span class="n">plain</span><span class="p">),</span> <span class="n">_clean</span><span class="p">(</span><span class="n">md</span><span class="p">)</span>
+</span><span data-line="267">    <span class="k">if</span> <span class="ow">not</span> <span class="n">plain</span><span class="p">:</span>
+</span><span data-line="268">        <span class="k">return</span> <span class="kc">None</span>
+</span><span data-line="269">    <span class="n">block</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="n">kind</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="n">plain</span><span class="p">,</span> <span class="s2">"markdown"</span><span class="p">:</span> <span class="n">md</span><span class="p">,</span> <span class="s2">"links"</span><span class="p">:</span> <span class="n">links</span><span class="p">}</span>
+</span><span data-line="270">    <span class="k">if</span> <span class="n">refs</span><span class="p">:</span>
+</span><span data-line="271">        <span class="n">block</span><span class="p">[</span><span class="s2">"footnote_refs"</span><span class="p">]</span> <span class="o">=</span> <span class="n">refs</span>
+</span><span data-line="272">    <span class="k">return</span> <span class="n">block</span>
+</span><span data-line="273">
+</span><span data-line="274">
+</span><span data-line="275"><span class="k">def</span><span class="w"> </span><span class="nf">_image</span><span class="p">(</span><span class="n">img</span><span class="p">:</span> <span class="n">_Node</span><span class="p">,</span> <span class="n">container</span><span class="p">:</span> <span class="n">_Node</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+</span><span data-line="276">    <span class="n">attrs</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span data-line="277">    <span class="k">try</span><span class="p">:</span>
+</span><span data-line="278">        <span class="n">loaded</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"data-attrs"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"</span><span class="si">{}</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="279">        <span class="n">attrs</span> <span class="o">=</span> <span class="n">loaded</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">loaded</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="k">else</span> <span class="p">{}</span>
+</span><span data-line="280">    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+</span><span data-line="281">        <span class="k">pass</span>
+</span><span data-line="282">    <span class="n">cdn_src</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"src"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span>
+</span><span data-line="283">    <span class="n">data_src</span> <span class="o">=</span> <span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"src"</span><span class="p">)</span>
+</span><span data-line="284">    <span class="n">src</span> <span class="o">=</span> <span class="p">(</span><span class="n">data_src</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data_src</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">data_src</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span> <span class="ow">or</span> <span class="n">original_image_url</span><span class="p">(</span><span class="n">cdn_src</span><span class="p">)</span>
+</span><span data-line="285">    <span class="k">if</span> <span class="ow">not</span> <span class="n">src</span><span class="p">:</span>
+</span><span data-line="286">        <span class="k">return</span> <span class="kc">None</span>
+</span><span data-line="287">    <span class="n">caption_node</span> <span class="o">=</span> <span class="n">container</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">n</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"figcaption"</span><span class="p">)</span>
+</span><span data-line="288">    <span class="n">link</span> <span class="o">=</span> <span class="n">container</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">n</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"a"</span> <span class="ow">and</span> <span class="s2">"image-link"</span> <span class="ow">in</span> <span class="n">n</span><span class="o">.</span><span class="n">classes</span> <span class="ow">and</span> <span class="n">n</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"href"</span><span class="p">))</span>
+</span><span data-line="289">    <span class="n">link</span> <span class="o">=</span> <span class="n">link</span> <span class="ow">or</span> <span class="n">container</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">n</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"a"</span> <span class="ow">and</span> <span class="n">n</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"href"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">n</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="n">m</span> <span class="ow">is</span> <span class="n">img</span><span class="p">))</span>
+</span><span data-line="290">    <span class="n">alt</span> <span class="o">=</span> <span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"alt"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"alt"</span><span class="p">),</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="s2">""</span>
+</span><span data-line="291">    <span class="k">return</span> <span class="p">{</span>
+</span><span data-line="292">        <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"image"</span><span class="p">,</span>
+</span><span data-line="293">        <span class="s2">"src"</span><span class="p">:</span> <span class="n">urljoin</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">src</span><span class="p">),</span>
+</span><span data-line="294">        <span class="s2">"cdn_src"</span><span class="p">:</span> <span class="n">cdn_src</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="295">        <span class="s2">"alt"</span><span class="p">:</span> <span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"alt"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">alt</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span>
+</span><span data-line="296">        <span class="s2">"caption"</span><span class="p">:</span> <span class="n">_clean</span><span class="p">(</span><span class="n">_text_of</span><span class="p">(</span><span class="n">caption_node</span><span class="p">))</span> <span class="k">if</span> <span class="n">caption_node</span> <span class="k">else</span> <span class="s2">""</span><span class="p">,</span>
+</span><span data-line="297">        <span class="s2">"href"</span><span class="p">:</span> <span class="n">_safe_href</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"href"</span><span class="p">],</span> <span class="n">base</span><span class="p">)</span> <span class="k">if</span> <span class="n">link</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="298">        <span class="s2">"width"</span><span class="p">:</span> <span class="n">_number</span><span class="p">(</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">img</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">)),</span>
+</span><span data-line="299">        <span class="s2">"height"</span><span class="p">:</span> <span class="n">_number</span><span class="p">(</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"height"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">img</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"height"</span><span class="p">)),</span>
+</span><span data-line="300">    <span class="p">}</span>
+</span><span data-line="301">
+</span><span data-line="302">
+</span><span data-line="303"><span class="k">def</span><span class="w"> </span><span class="nf">_number</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+</span><span data-line="304">    <span class="k">try</span><span class="p">:</span>
+</span><span data-line="305">        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+</span><span data-line="306">    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">OverflowError</span><span class="p">):</span>
+</span><span data-line="307">        <span class="k">return</span> <span class="kc">None</span>
+</span><span data-line="308">
+</span><span data-line="309">
+</span><span data-line="310"><span class="k">def</span><span class="w"> </span><span class="nf">_images_in</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">_Node</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">container</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">_Node</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+</span><span data-line="311">    <span class="k">for</span> <span class="n">img</span> <span class="ow">in</span> <span class="p">(</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">walk</span><span class="p">()</span> <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"img"</span><span class="p">):</span>
+</span><span data-line="312">        <span class="n">block</span> <span class="o">=</span> <span class="n">_image</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">container</span> <span class="ow">or</span> <span class="n">node</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
+</span><span data-line="313">        <span class="k">if</span> <span class="n">block</span><span class="p">:</span>
+</span><span data-line="314">            <span class="k">yield</span> <span class="n">block</span>
+</span><span data-line="315">
+</span><span data-line="316">
+</span><span data-line="317"><span class="k">def</span><span class="w"> </span><span class="nf">_has_block</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">_Node</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span data-line="318">    <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">tag</span> <span class="ow">in</span> <span class="n">_BLOCK_TAGS</span> <span class="ow">or</span> <span class="n">n</span><span class="o">.</span><span class="n">tag</span> <span class="ow">in</span> <span class="n">_HEADINGS</span> <span class="ow">or</span> <span class="n">n</span><span class="o">.</span><span class="n">tag</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"img"</span><span class="p">,</span> <span class="s2">"table"</span><span class="p">,</span> <span class="o">*</span><span class="n">_EMBEDS</span><span class="p">)</span>
+</span><span data-line="319">               <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">walk</span><span class="p">())</span>
+</span><span data-line="320">
+</span><span data-line="321">
+</span><span data-line="322"><span class="k">def</span><span class="w"> </span><span class="nf">_paragraph_parts</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">_Node</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+</span><span data-line="323"><span class="w">    </span><span class="sd">"""A paragraph's text and images, in the order they sit in it."""</span>
+</span><span data-line="324">    <span class="n">buffer</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span data-line="325">
+</span><span data-line="326">    <span class="k">def</span><span class="w"> </span><span class="nf">flush</span><span class="p">():</span>
+</span><span data-line="327">        <span class="k">if</span> <span class="n">buffer</span><span class="p">:</span>
+</span><span data-line="328">            <span class="n">block</span> <span class="o">=</span> <span class="n">_text_block</span><span class="p">(</span><span class="s2">"paragraph"</span><span class="p">,</span> <span class="n">_Node</span><span class="p">(</span><span class="s2">"p"</span><span class="p">,</span> <span class="n">children</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">buffer</span><span class="p">)),</span> <span class="n">base</span><span class="p">)</span>
+</span><span data-line="329">            <span class="n">buffer</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+</span><span data-line="330">            <span class="k">return</span> <span class="p">[</span><span class="n">block</span><span class="p">]</span> <span class="k">if</span> <span class="n">block</span> <span class="k">else</span> <span class="p">[]</span>
+</span><span data-line="331">        <span class="k">return</span> <span class="p">[]</span>
+</span><span data-line="332">
+</span><span data-line="333">    <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>
+</span><span data-line="334">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">_Node</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"img"</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"img"</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">child</span><span class="o">.</span><span class="n">walk</span><span class="p">())):</span>
+</span><span data-line="335">            <span class="k">yield from</span> <span class="n">flush</span><span class="p">()</span>
+</span><span data-line="336">            <span class="k">if</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="o">!=</span> <span class="s2">"img"</span><span class="p">:</span>
+</span><span data-line="337">                <span class="n">bare</span> <span class="o">=</span> <span class="n">_Node</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">child</span><span class="o">.</span><span class="n">attrs</span><span class="p">,</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">child</span><span class="o">.</span><span class="n">children</span> <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">_Node</span><span class="p">)</span> <span class="ow">and</span> <span class="n">c</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"img"</span><span class="p">)])</span>
+</span><span data-line="338">                <span class="n">block</span> <span class="o">=</span> <span class="n">_text_block</span><span class="p">(</span><span class="s2">"paragraph"</span><span class="p">,</span> <span class="n">_Node</span><span class="p">(</span><span class="s2">"p"</span><span class="p">,</span> <span class="n">children</span><span class="o">=</span><span class="p">[</span><span class="n">bare</span><span class="p">]),</span> <span class="n">base</span><span class="p">)</span>
+</span><span data-line="339">                <span class="k">if</span> <span class="n">block</span><span class="p">:</span>
+</span><span data-line="340">                    <span class="k">yield</span> <span class="n">block</span>
+</span><span data-line="341">            <span class="k">yield from</span> <span class="n">_images_in</span><span class="p">(</span><span class="n">child</span> <span class="k">if</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="o">!=</span> <span class="s2">"img"</span> <span class="k">else</span> <span class="n">_Node</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">children</span><span class="o">=</span><span class="p">[</span><span class="n">child</span><span class="p">]),</span> <span class="n">base</span><span class="p">,</span> <span class="n">container</span><span class="o">=</span><span class="n">child</span><span class="p">)</span>
+</span><span data-line="342">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="343">            <span class="n">buffer</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+</span><span data-line="344">    <span class="k">yield from</span> <span class="n">flush</span><span class="p">()</span>
+</span><span data-line="345">
+</span><span data-line="346">
+</span><span data-line="347"><span class="k">def</span><span class="w"> </span><span class="nf">_table</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">_Node</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+</span><span data-line="348">    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span>
+</span><span data-line="349">        <span class="p">[</span><span class="n">_clean</span><span class="p">(</span><span class="n">_text_of</span><span class="p">(</span><span class="n">c</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">tr</span><span class="o">.</span><span class="n">children</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">_Node</span><span class="p">)</span> <span class="ow">and</span> <span class="n">c</span><span class="o">.</span><span class="n">tag</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"td"</span><span class="p">,</span> <span class="s2">"th"</span><span class="p">)]</span>
+</span><span data-line="350">        <span class="k">for</span> <span class="n">tr</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">walk</span><span class="p">()</span> <span class="k">if</span> <span class="n">tr</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"tr"</span>
+</span><span data-line="351">    <span class="p">]</span>
+</span><span data-line="352">    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">r</span><span class="p">)]</span>
+</span><span data-line="353">    <span class="k">return</span> <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"table"</span><span class="p">,</span> <span class="s2">"rows"</span><span class="p">:</span> <span class="n">rows</span><span class="p">}</span> <span class="k">if</span> <span class="n">rows</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span data-line="354">
+</span><span data-line="355">
+</span><span data-line="356"><span class="k">def</span><span class="w"> </span><span class="nf">_blocks</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">_Node</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+</span><span data-line="357">    <span class="n">loose</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span data-line="358">
+</span><span data-line="359">    <span class="k">def</span><span class="w"> </span><span class="nf">flush</span><span class="p">():</span>
+</span><span data-line="360">        <span class="n">parts</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">_paragraph_parts</span><span class="p">(</span><span class="n">_Node</span><span class="p">(</span><span class="s2">"p"</span><span class="p">,</span> <span class="n">children</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">loose</span><span class="p">)),</span> <span class="n">base</span><span class="p">))</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span>
+</span><span data-line="361">            <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="n">c</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">loose</span><span class="p">)</span> <span class="k">else</span> <span class="p">[]</span>
+</span><span data-line="362">        <span class="n">loose</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+</span><span data-line="363">        <span class="k">return</span> <span class="n">parts</span>
+</span><span data-line="364">
+</span><span data-line="365">    <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>
+</span><span data-line="366">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span>
+</span><span data-line="367">            <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">_Node</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_is_hidden</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+</span><span data-line="368">            <span class="ow">and</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_BLOCK_TAGS</span> <span class="ow">and</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_HEADINGS</span>
+</span><span data-line="369">            <span class="ow">and</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"img"</span><span class="p">,</span> <span class="s2">"table"</span><span class="p">,</span> <span class="s2">"pre"</span><span class="p">,</span> <span class="o">*</span><span class="n">_EMBEDS</span><span class="p">)</span>
+</span><span data-line="370">            <span class="ow">and</span> <span class="ow">not</span> <span class="n">_has_block</span><span class="p">(</span><span class="n">child</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">child</span><span class="o">.</span><span class="n">classes</span> <span class="o">&amp;</span> <span class="p">{</span><span class="s2">"captioned-image-container"</span><span class="p">,</span> <span class="s2">"footnote"</span><span class="p">}</span>
+</span><span data-line="371">        <span class="p">):</span>
+</span><span data-line="372">            <span class="n">loose</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+</span><span data-line="373">            <span class="k">continue</span>
+</span><span data-line="374">        <span class="k">yield from</span> <span class="n">flush</span><span class="p">()</span>
+</span><span data-line="375">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">_Node</span><span class="p">)</span> <span class="ow">or</span> <span class="n">_is_hidden</span><span class="p">(</span><span class="n">child</span><span class="p">):</span>
+</span><span data-line="376">            <span class="k">continue</span>
+</span><span data-line="377">        <span class="n">tag</span> <span class="o">=</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span>
+</span><span data-line="378">        <span class="k">if</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">_HEADINGS</span><span class="p">:</span>
+</span><span data-line="379">            <span class="n">block</span> <span class="o">=</span> <span class="n">_text_block</span><span class="p">(</span><span class="s2">"heading"</span><span class="p">,</span> <span class="n">child</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
+</span><span data-line="380">            <span class="k">if</span> <span class="n">block</span><span class="p">:</span>
+</span><span data-line="381">                <span class="k">yield</span> <span class="p">{</span><span class="o">**</span><span class="n">block</span><span class="p">,</span> <span class="s2">"level"</span><span class="p">:</span> <span class="n">_HEADINGS</span><span class="p">[</span><span class="n">tag</span><span class="p">]}</span>
+</span><span data-line="382">            <span class="k">yield from</span> <span class="n">_images_in</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
+</span><span data-line="383">        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"p"</span><span class="p">:</span>
+</span><span data-line="384">            <span class="k">yield from</span> <span class="n">_paragraph_parts</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
+</span><span data-line="385">        <span class="k">elif</span> <span class="n">tag</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ul"</span><span class="p">,</span> <span class="s2">"ol"</span><span class="p">):</span>
+</span><span data-line="386">            <span class="n">entries</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span> <span class="k">for</span> <span class="n">li</span> <span class="ow">in</span> <span class="n">child</span><span class="o">.</span><span class="n">walk</span><span class="p">()</span> <span class="k">if</span> <span class="n">li</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"li"</span>
+</span><span data-line="387">                       <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="p">[</span><span class="n">_text_block</span><span class="p">(</span><span class="s2">"item"</span><span class="p">,</span> <span class="n">li</span><span class="p">,</span> <span class="n">base</span><span class="p">)]</span> <span class="k">if</span> <span class="n">e</span><span class="p">]</span>
+</span><span data-line="388">            <span class="k">if</span> <span class="n">entries</span><span class="p">:</span>
+</span><span data-line="389">                <span class="k">yield</span> <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"list"</span><span class="p">,</span> <span class="s2">"ordered"</span><span class="p">:</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"ol"</span><span class="p">,</span>
+</span><span data-line="390">                       <span class="s2">"items"</span><span class="p">:</span> <span class="p">[{</span><span class="n">k</span><span class="p">:</span> <span class="n">e</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"markdown"</span><span class="p">,</span> <span class="s2">"links"</span><span class="p">,</span> <span class="s2">"footnote_refs"</span><span class="p">)</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">e</span><span class="p">}</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">]}</span>
+</span><span data-line="391">            <span class="k">yield from</span> <span class="n">_images_in</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
+</span><span data-line="392">        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"blockquote"</span><span class="p">:</span>
+</span><span data-line="393">            <span class="n">block</span> <span class="o">=</span> <span class="n">_text_block</span><span class="p">(</span><span class="s2">"quote"</span><span class="p">,</span> <span class="n">child</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
+</span><span data-line="394">            <span class="k">if</span> <span class="n">block</span><span class="p">:</span>
+</span><span data-line="395">                <span class="k">yield</span> <span class="n">block</span>
+</span><span data-line="396">            <span class="k">yield from</span> <span class="n">_images_in</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
+</span><span data-line="397">        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"pre"</span><span class="p">:</span>
+</span><span data-line="398">            <span class="k">yield</span> <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"code"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="n">_text_of</span><span class="p">(</span><span class="n">child</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)}</span>
+</span><span data-line="399">        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"hr"</span><span class="p">:</span>
+</span><span data-line="400">            <span class="k">yield</span> <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"divider"</span><span class="p">}</span>
+</span><span data-line="401">        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"table"</span><span class="p">:</span>
+</span><span data-line="402">            <span class="n">block</span> <span class="o">=</span> <span class="n">_table</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+</span><span data-line="403">            <span class="k">if</span> <span class="n">block</span><span class="p">:</span>
+</span><span data-line="404">                <span class="k">yield</span> <span class="n">block</span>
+</span><span data-line="405">        <span class="k">elif</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">_EMBEDS</span><span class="p">:</span>
+</span><span data-line="406">            <span class="n">src</span> <span class="o">=</span> <span class="n">child</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"src"</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">next</span><span class="p">(</span>
+</span><span data-line="407">                <span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"src"</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">child</span><span class="o">.</span><span class="n">walk</span><span class="p">()</span> <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"source"</span> <span class="ow">and</span> <span class="n">n</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"src"</span><span class="p">)),</span> <span class="kc">None</span><span class="p">)</span>
+</span><span data-line="408">            <span class="k">if</span> <span class="n">src</span><span class="p">:</span>
+</span><span data-line="409">                <span class="k">yield</span> <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"embed"</span><span class="p">,</span> <span class="s2">"tag"</span><span class="p">:</span> <span class="n">tag</span><span class="p">,</span> <span class="s2">"src"</span><span class="p">:</span> <span class="n">urljoin</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">src</span><span class="p">)}</span>
+</span><span data-line="410">        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"img"</span><span class="p">:</span>
+</span><span data-line="411">            <span class="n">block</span> <span class="o">=</span> <span class="n">_image</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">child</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
+</span><span data-line="412">            <span class="k">if</span> <span class="n">block</span><span class="p">:</span>
+</span><span data-line="413">                <span class="k">yield</span> <span class="n">block</span>
+</span><span data-line="414">        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"figure"</span> <span class="ow">or</span> <span class="s2">"captioned-image-container"</span> <span class="ow">in</span> <span class="n">child</span><span class="o">.</span><span class="n">classes</span><span class="p">:</span>
+</span><span data-line="415">            <span class="k">yield from</span> <span class="n">_images_in</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
+</span><span data-line="416">        <span class="k">elif</span> <span class="s2">"footnote"</span> <span class="ow">in</span> <span class="n">child</span><span class="o">.</span><span class="n">classes</span> <span class="ow">and</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"div"</span><span class="p">:</span>
+</span><span data-line="417">            <span class="n">number</span> <span class="o">=</span> <span class="n">child</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="s2">"footnote-number"</span> <span class="ow">in</span> <span class="n">n</span><span class="o">.</span><span class="n">classes</span><span class="p">)</span>
+</span><span data-line="418">            <span class="n">content</span> <span class="o">=</span> <span class="n">child</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="s2">"footnote-content"</span> <span class="ow">in</span> <span class="n">n</span><span class="o">.</span><span class="n">classes</span><span class="p">)</span> <span class="ow">or</span> <span class="n">child</span>
+</span><span data-line="419">            <span class="n">block</span> <span class="o">=</span> <span class="n">_text_block</span><span class="p">(</span><span class="s2">"footnote"</span><span class="p">,</span> <span class="n">content</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
+</span><span data-line="420">            <span class="k">if</span> <span class="n">block</span><span class="p">:</span>
+</span><span data-line="421">                <span class="k">yield</span> <span class="p">{</span><span class="o">**</span><span class="n">block</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">:</span> <span class="n">_footnote_id</span><span class="p">(</span><span class="n">number</span><span class="p">)</span> <span class="k">if</span> <span class="n">number</span> <span class="k">else</span> <span class="s2">"note"</span><span class="p">}</span>
+</span><span data-line="422">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="423">            <span class="k">yield from</span> <span class="n">_blocks</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
+</span><span data-line="424">    <span class="k">yield from</span> <span class="n">flush</span><span class="p">()</span>
+</span><span data-line="425">
+</span><span data-line="426">
+</span><span data-line="427"><span class="k">def</span><span class="w"> </span><span class="nf">_content_root</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">_Node</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_Node</span><span class="p">:</span>
+</span><span data-line="428">    <span class="k">return</span> <span class="p">(</span>
+</span><span data-line="429">        <span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="p">{</span><span class="s2">"body"</span><span class="p">,</span> <span class="s2">"markup"</span><span class="p">}</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="o">.</span><span class="n">classes</span><span class="p">)</span>
+</span><span data-line="430">        <span class="ow">or</span> <span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">n</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"article"</span><span class="p">)</span>
+</span><span data-line="431">        <span class="ow">or</span> <span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">n</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"body"</span><span class="p">)</span>
+</span><span data-line="432">        <span class="ow">or</span> <span class="n">root</span>
+</span><span data-line="433">    <span class="p">)</span>
+</span><span data-line="434">
+</span><span data-line="435">
+</span><span data-line="436"><span class="k">def</span><span class="w"> </span><span class="nf">_read_items</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">_Node</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+</span><span data-line="437">    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">_blocks</span><span class="p">(</span><span class="n">_content_root</span><span class="p">(</span><span class="n">root</span><span class="p">),</span> <span class="n">url</span><span class="p">))</span>
+</span><span data-line="438">
+</span><span data-line="439">
+</span><span data-line="440"><span class="k">def</span><span class="w"> </span><span class="nf">_meta</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">_Node</span><span class="p">,</span> <span class="o">*</span><span class="n">names</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span data-line="441">    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">walk</span><span class="p">():</span>
+</span><span data-line="442">        <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"meta"</span> <span class="ow">and</span> <span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"property"</span><span class="p">)</span> <span class="ow">in</span> <span class="n">names</span> <span class="ow">or</span> <span class="n">n</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span> <span class="ow">in</span> <span class="n">names</span><span class="p">):</span>
+</span><span data-line="443">            <span class="k">return</span> <span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">or</span> <span class="kc">None</span>
+</span><span data-line="444">    <span class="k">return</span> <span class="kc">None</span>
+</span><span data-line="445">
+</span><span data-line="446">
+<div class="viewcode-block" id="PublishedPost">
+<a class="viewcode-back" href="../../_autosummary/article.published.html#article.PublishedPost">[docs]</a>
+</span><span data-line="447"><span class="nd">@dataclass</span>
+</span><span data-line="448"><span class="k">class</span><span class="w"> </span><span class="nc">PublishedPost</span><span class="p">:</span>
+</span><span data-line="449"><span class="w">    </span><span class="sd">"""A published post: its ``title``, ``url`` and the ordered ``items``."""</span>
+</span><span data-line="450">
+</span><span data-line="451">    <span class="n">url</span><span class="p">:</span> <span class="nb">str</span>
+</span><span data-line="452">    <span class="n">title</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+</span><span data-line="453">    <span class="n">items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span>
+</span><span data-line="454">    <span class="n">author</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span data-line="455">    <span class="n">published</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span data-line="456">    <span class="n">subtitle</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span data-line="457">    <span class="n">truncated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># a paywall cuts the post: only its free part is here</span>
+</span><span data-line="458">
+<div class="viewcode-block" id="PublishedPost.of_kind">
+<a class="viewcode-back" href="../../_autosummary/article.published.html#article.PublishedPost.of_kind">[docs]</a>
+</span><span data-line="459">    <span class="k">def</span><span class="w"> </span><span class="nf">of_kind</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+</span><span data-line="460"><span class="w">        </span><span class="sd">"""The items of one kind, in order."""</span>
+</span><span data-line="461">        <span class="k">return</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="k">if</span> <span class="n">i</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]</span> <span class="o">==</span> <span class="n">kind</span><span class="p">]</span></div>
+
+</span><span data-line="462">
+</span><span data-line="463">    <span class="nd">@property</span>
+</span><span data-line="464">    <span class="k">def</span><span class="w"> </span><span class="nf">images</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+</span><span data-line="465">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">of_kind</span><span class="p">(</span><span class="s2">"image"</span><span class="p">)</span>
+</span><span data-line="466">
+<div class="viewcode-block" id="PublishedPost.to_markdown">
+<a class="viewcode-back" href="../../_autosummary/article.published.html#article.PublishedPost.to_markdown">[docs]</a>
+</span><span data-line="467">    <span class="k">def</span><span class="w"> </span><span class="nf">to_markdown</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="468"><span class="w">        </span><span class="sd">"""The post as Markdown, the form ``draft-substack`` reads.</span>
+</span><span data-line="469">
+</span><span data-line="470"><span class="sd">        &gt;&gt;&gt; post = PublishedPost("u", "T", [{"kind": "heading", "level": 2, "text": "H", "markdown": "H", "index": 0}])</span>
+</span><span data-line="471"><span class="sd">        &gt;&gt;&gt; post.to_markdown()</span>
+</span><span data-line="472"><span class="sd">        '## H\\n'</span>
+</span><span data-line="473"><span class="sd">        """</span>
+</span><span data-line="474">        <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span data-line="475">        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="p">:</span>
+</span><span data-line="476">            <span class="n">kind</span> <span class="o">=</span> <span class="n">item</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]</span>
+</span><span data-line="477">            <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"heading"</span><span class="p">:</span>
+</span><span data-line="478">                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"#"</span> <span class="o">*</span> <span class="n">item</span><span class="p">[</span><span class="s2">"level"</span><span class="p">]</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">item</span><span class="p">[</span><span class="s2">"markdown"</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">))</span>
+</span><span data-line="479">            <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"paragraph"</span><span class="p">:</span>
+</span><span data-line="480">                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_line_start_safe</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">"markdown"</span><span class="p">]))</span>
+</span><span data-line="481">            <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"quote"</span><span class="p">:</span>
+</span><span data-line="482">                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"&gt; "</span> <span class="o">+</span> <span class="n">ln</span> <span class="k">for</span> <span class="n">ln</span> <span class="ow">in</span> <span class="n">item</span><span class="p">[</span><span class="s2">"markdown"</span><span class="p">]</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()))</span>
+</span><span data-line="483">            <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"list"</span><span class="p">:</span>
+</span><span data-line="484">                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+</span><span data-line="485">                    <span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">. "</span> <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"ordered"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"- "</span><span class="p">)</span> <span class="o">+</span> <span class="n">e</span><span class="p">[</span><span class="s2">"markdown"</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span>
+</span><span data-line="486">                    <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">"items"</span><span class="p">],</span> <span class="mi">1</span><span class="p">)))</span>
+</span><span data-line="487">            <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"code"</span><span class="p">:</span>
+</span><span data-line="488">                <span class="n">fence</span> <span class="o">=</span> <span class="s2">"`"</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="nb">max</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"`+"</span><span class="p">,</span> <span class="n">item</span><span class="p">[</span><span class="s2">"text"</span><span class="p">])),</span> <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+</span><span data-line="489">                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fence</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">item</span><span class="p">[</span><span class="s1">'text'</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">fence</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="490">            <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"divider"</span><span class="p">:</span>
+</span><span data-line="491">                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"---"</span><span class="p">)</span>
+</span><span data-line="492">            <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"table"</span><span class="p">:</span>
+</span><span data-line="493">                <span class="n">rows</span> <span class="o">=</span> <span class="n">item</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">]</span>
+</span><span data-line="494">                <span class="n">width</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span>
+</span><span data-line="495">                <span class="n">cells</span> <span class="o">=</span> <span class="p">[[</span><span class="n">_escape</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"|"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">|"</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">r</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s2">""</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">width</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">))</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
+</span><span data-line="496">                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+</span><span data-line="497">                    <span class="p">[</span><span class="s2">"| "</span> <span class="o">+</span> <span class="s2">" | "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cells</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">+</span> <span class="s2">" |"</span><span class="p">,</span> <span class="s2">"|"</span> <span class="o">+</span> <span class="s2">" --- |"</span> <span class="o">*</span> <span class="n">width</span><span class="p">]</span>
+</span><span data-line="498">                    <span class="o">+</span> <span class="p">[</span><span class="s2">"| "</span> <span class="o">+</span> <span class="s2">" | "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" |"</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cells</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]))</span>
+</span><span data-line="499">            <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"image"</span><span class="p">:</span>
+</span><span data-line="500">                <span class="n">target</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"local_file"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">item</span><span class="p">[</span><span class="s2">"src"</span><span class="p">]</span>
+</span><span data-line="501">                <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">' "</span><span class="si">{</span><span class="n">item</span><span class="p">[</span><span class="s2">"caption"</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="mi">34</span><span class="p">),</span><span class="w"> </span><span class="nb">chr</span><span class="p">(</span><span class="mi">92</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">chr</span><span class="p">(</span><span class="mi">34</span><span class="p">))</span><span class="si">}</span><span class="s1">"'</span> <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"caption"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">""</span>
+</span><span data-line="502">                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"![</span><span class="si">{</span><span class="n">item</span><span class="p">[</span><span class="s1">'alt'</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">']'</span><span class="p">,</span><span class="w"> </span><span class="nb">chr</span><span class="p">(</span><span class="mi">92</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s1">']'</span><span class="p">)</span><span class="si">}</span><span class="s2">](&lt;</span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">&gt;</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+</span><span data-line="503">            <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"embed"</span><span class="p">:</span>
+</span><span data-line="504">                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="n">item</span><span class="p">[</span><span class="s1">'src'</span><span class="p">]</span><span class="si">}</span><span class="s2">&gt;"</span><span class="p">)</span>
+</span><span data-line="505">            <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"footnote"</span><span class="p">:</span>
+</span><span data-line="506">                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[^</span><span class="si">{</span><span class="n">item</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">}</span><span class="s2">]: </span><span class="si">{</span><span class="n">item</span><span class="p">[</span><span class="s1">'markdown'</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="s1">' '</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="507">        <span class="k">return</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span></div>
+</div>
+
+</span><span data-line="508">
+</span><span data-line="509">
+</span><span data-line="510"><span class="k">def</span><span class="w"> </span><span class="nf">_line_start_safe</span><span class="p">(</span><span class="n">markdown</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="511"><span class="w">    </span><span class="sd">"""Escape a paragraph's line starts that Markdown would read as a list, heading or quote."""</span>
+</span><span data-line="512">    <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?m)^(\s*)(\d+)([.)])(?=\s)"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"\1\2</span><span class="se">\\</span><span class="s2">\3"</span><span class="p">,</span>
+</span><span data-line="513">                  <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?m)^(\s*)([#&gt;+\-])(?=\s|#)"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"\1</span><span class="se">\\</span><span class="s2">\2"</span><span class="p">,</span> <span class="n">markdown</span><span class="p">))</span>
+</span><span data-line="514">
+</span><span data-line="515">
+<div class="viewcode-block" id="parse_published">
+<a class="viewcode-back" href="../../_autosummary/article.published.html#article.parse_published">[docs]</a>
+</span><span data-line="516"><span class="k">def</span><span class="w"> </span><span class="nf">parse_published</span><span class="p">(</span>
+</span><span data-line="517">    <span class="n">html</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span data-line="518">    <span class="o">*</span><span class="p">,</span>
+</span><span data-line="519">    <span class="n">url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+</span><span data-line="520">    <span class="n">assets_dir</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="521">    <span class="n">download</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">bytes</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="522">    <span class="n">reader</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">_Node</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">list</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="523"><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PublishedPost</span><span class="p">:</span>
+</span><span data-line="524"><span class="w">    </span><span class="sd">"""Read a published post's HTML into a :class:`PublishedPost` (no network unless asked).</span>
+</span><span data-line="525">
+</span><span data-line="526"><span class="sd">    ``reader(root, url) -&gt; items`` replaces the HTML-to-items step (the default reads</span>
+</span><span data-line="527"><span class="sd">    Substack's markup, or any ``&lt;article&gt;``/``&lt;body&gt;``).</span>
+</span><span data-line="528">
+</span><span data-line="529"><span class="sd">    With ``assets_dir``, each image's original is downloaded there (``download(url) -&gt;</span>
+</span><span data-line="530"><span class="sd">    bytes``, by default an HTTP GET) and the item gets ``local_file``.</span>
+</span><span data-line="531"><span class="sd">    """</span>
+</span><span data-line="532">    <span class="n">builder</span> <span class="o">=</span> <span class="n">_TreeBuilder</span><span class="p">()</span>
+</span><span data-line="533">    <span class="n">builder</span><span class="o">.</span><span class="n">feed</span><span class="p">(</span><span class="n">html</span><span class="p">)</span>
+</span><span data-line="534">    <span class="n">builder</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span data-line="535">    <span class="n">root</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">root</span>
+</span><span data-line="536">    <span class="n">items</span> <span class="o">=</span> <span class="nb">list</span><span class="p">((</span><span class="n">reader</span> <span class="ow">or</span> <span class="n">_read_items</span><span class="p">)(</span><span class="n">root</span><span class="p">,</span> <span class="n">url</span><span class="p">))</span>
+</span><span data-line="537">    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">items</span><span class="p">):</span>
+</span><span data-line="538">        <span class="n">item</span><span class="p">[</span><span class="s2">"index"</span><span class="p">]</span> <span class="o">=</span> <span class="n">index</span>
+</span><span data-line="539">        <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"image"</span><span class="p">:</span>
+</span><span data-line="540">            <span class="n">item</span><span class="p">[</span><span class="s2">"follows"</span><span class="p">]</span> <span class="o">=</span> <span class="n">index</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">index</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span data-line="541">    <span class="n">title_node</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">n</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"h1"</span> <span class="ow">and</span> <span class="s2">"post-title"</span> <span class="ow">in</span> <span class="n">n</span><span class="o">.</span><span class="n">classes</span><span class="p">)</span> <span class="ow">or</span> <span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">n</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"h1"</span><span class="p">)</span>
+</span><span data-line="542">    <span class="n">title</span> <span class="o">=</span> <span class="p">(</span>
+</span><span data-line="543">        <span class="n">_clean</span><span class="p">(</span><span class="n">_text_of</span><span class="p">(</span><span class="n">title_node</span><span class="p">))</span> <span class="k">if</span> <span class="n">title_node</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span data-line="544">    <span class="p">)</span> <span class="ow">or</span> <span class="n">_meta</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">"og:title"</span><span class="p">,</span> <span class="s2">"twitter:title"</span><span class="p">)</span>
+</span><span data-line="545">    <span class="n">sub</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">n</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"h3"</span> <span class="ow">and</span> <span class="s2">"subtitle"</span> <span class="ow">in</span> <span class="n">n</span><span class="o">.</span><span class="n">classes</span><span class="p">)</span>
+</span><span data-line="546">    <span class="n">post</span> <span class="o">=</span> <span class="n">PublishedPost</span><span class="p">(</span>
+</span><span data-line="547">        <span class="n">url</span><span class="o">=</span><span class="n">url</span><span class="p">,</span>
+</span><span data-line="548">        <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span>
+</span><span data-line="549">        <span class="n">items</span><span class="o">=</span><span class="n">items</span><span class="p">,</span>
+</span><span data-line="550">        <span class="n">author</span><span class="o">=</span><span class="n">_meta</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">"author"</span><span class="p">,</span> <span class="s2">"article:author"</span><span class="p">),</span>
+</span><span data-line="551">        <span class="n">published</span><span class="o">=</span><span class="n">_meta</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">"article:published_time"</span><span class="p">),</span>
+</span><span data-line="552">        <span class="n">subtitle</span><span class="o">=</span><span class="n">_clean</span><span class="p">(</span><span class="n">_text_of</span><span class="p">(</span><span class="n">sub</span><span class="p">))</span> <span class="k">if</span> <span class="n">sub</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="553">        <span class="n">truncated</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="s2">"paywall"</span> <span class="ow">in</span> <span class="n">n</span><span class="o">.</span><span class="n">classes</span> <span class="ow">or</span> <span class="s2">"paywall-jump"</span> <span class="ow">in</span> <span class="n">n</span><span class="o">.</span><span class="n">classes</span><span class="p">)),</span>
+</span><span data-line="554">    <span class="p">)</span>
+</span><span data-line="555">    <span class="k">if</span> <span class="n">assets_dir</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="556">        <span class="n">_download_images</span><span class="p">(</span><span class="n">post</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="n">assets_dir</span><span class="p">),</span> <span class="n">download</span> <span class="ow">or</span> <span class="n">_http_bytes</span><span class="p">)</span>
+</span><span data-line="557">    <span class="k">return</span> <span class="n">post</span></div>
+
+</span><span data-line="558">
+</span><span data-line="559">
+</span><span data-line="560"><span class="k">def</span><span class="w"> </span><span class="nf">_check_public_http</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="561"><span class="w">    </span><span class="sd">"""Refuse anything but http(s) to a public address (private, loopback, link-local)."""</span>
+</span><span data-line="562">    <span class="n">parts</span> <span class="o">=</span> <span class="n">urlparse</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+</span><span data-line="563">    <span class="k">if</span> <span class="n">parts</span><span class="o">.</span><span class="n">scheme</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"http"</span><span class="p">,</span> <span class="s2">"https"</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">parts</span><span class="o">.</span><span class="n">hostname</span><span class="p">:</span>
+</span><span data-line="564">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"only http(s) URLs are fetched, got </span><span class="si">{</span><span class="n">url</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="565">    <span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">socket</span><span class="o">.</span><span class="n">getaddrinfo</span><span class="p">(</span><span class="n">parts</span><span class="o">.</span><span class="n">hostname</span><span class="p">,</span> <span class="n">parts</span><span class="o">.</span><span class="n">port</span> <span class="ow">or</span> <span class="mi">80</span><span class="p">,</span> <span class="n">proto</span><span class="o">=</span><span class="n">socket</span><span class="o">.</span><span class="n">IPPROTO_TCP</span><span class="p">):</span>
+</span><span data-line="566">        <span class="n">address</span> <span class="o">=</span> <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_address</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="mi">4</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+</span><span data-line="567">        <span class="k">if</span> <span class="ow">not</span> <span class="n">address</span><span class="o">.</span><span class="n">is_global</span><span class="p">:</span>
+</span><span data-line="568">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">parts</span><span class="o">.</span><span class="n">hostname</span><span class="si">}</span><span class="s2"> resolves to a non-public address; not fetched"</span><span class="p">)</span>
+</span><span data-line="569">
+</span><span data-line="570">
+</span><span data-line="571"><span class="k">def</span><span class="w"> </span><span class="nf">_http_get</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">max_bytes</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">image_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+</span><span data-line="572"><span class="w">    </span><span class="sd">"""GET with the safety rules: public hosts only (each redirect checked), a byte cap."""</span>
+</span><span data-line="573">    <span class="kn">import</span><span class="w"> </span><span class="nn">httpx</span>
+</span><span data-line="574">
+</span><span data-line="575">    <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"User-Agent"</span><span class="p">:</span> <span class="n">DFLT_USER_AGENT</span><span class="p">}</span>
+</span><span data-line="576">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">MAX_REDIRECTS</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+</span><span data-line="577">        <span class="n">_check_public_http</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+</span><span data-line="578">        <span class="k">with</span> <span class="n">httpx</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span><span class="s2">"GET"</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">DFLT_TIMEOUT_S</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span> <span class="k">as</span> <span class="n">reply</span><span class="p">:</span>
+</span><span data-line="579">            <span class="k">if</span> <span class="n">reply</span><span class="o">.</span><span class="n">is_redirect</span><span class="p">:</span>
+</span><span data-line="580">                <span class="n">url</span> <span class="o">=</span> <span class="n">urljoin</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">reply</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">"location"</span><span class="p">])</span>
+</span><span data-line="581">                <span class="k">continue</span>
+</span><span data-line="582">            <span class="n">reply</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+</span><span data-line="583">            <span class="k">if</span> <span class="n">image_only</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">reply</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content-type"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"image/"</span><span class="p">):</span>
+</span><span data-line="584">                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"not an image: </span><span class="si">{</span><span class="n">reply</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'content-type'</span><span class="p">)</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="585">            <span class="n">body</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">()</span>
+</span><span data-line="586">            <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">reply</span><span class="o">.</span><span class="n">iter_bytes</span><span class="p">():</span>
+</span><span data-line="587">                <span class="n">body</span> <span class="o">+=</span> <span class="n">chunk</span>
+</span><span data-line="588">                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">body</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">max_bytes</span><span class="p">:</span>
+</span><span data-line="589">                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"more than </span><span class="si">{</span><span class="n">max_bytes</span><span class="si">}</span><span class="s2"> bytes; not read further"</span><span class="p">)</span>
+</span><span data-line="590">            <span class="k">return</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">body</span><span class="p">),</span> <span class="n">reply</span><span class="o">.</span><span class="n">encoding</span> <span class="ow">or</span> <span class="s2">"utf-8"</span>
+</span><span data-line="591">    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"too many redirects"</span><span class="p">)</span>
+</span><span data-line="592">
+</span><span data-line="593">
+</span><span data-line="594"><span class="k">def</span><span class="w"> </span><span class="nf">_http_bytes</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+</span><span data-line="595">    <span class="k">return</span> <span class="n">_http_get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">max_bytes</span><span class="o">=</span><span class="n">MAX_IMAGE_BYTES</span><span class="p">,</span> <span class="n">image_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+</span><span data-line="596">
+</span><span data-line="597">
+</span><span data-line="598"><span class="k">def</span><span class="w"> </span><span class="nf">_http_html</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="599">    <span class="n">body</span><span class="p">,</span> <span class="n">encoding</span> <span class="o">=</span> <span class="n">_http_get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">max_bytes</span><span class="o">=</span><span class="n">MAX_PAGE_BYTES</span><span class="p">)</span>
+</span><span data-line="600">    <span class="k">return</span> <span class="n">body</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">encoding</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">)</span>
+</span><span data-line="601">
+</span><span data-line="602">
+</span><span data-line="603"><span class="k">def</span><span class="w"> </span><span class="nf">_download_images</span><span class="p">(</span><span class="n">post</span><span class="p">:</span> <span class="n">PublishedPost</span><span class="p">,</span> <span class="n">assets_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">download</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="604">    <span class="n">assets_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span data-line="605">    <span class="k">for</span> <span class="n">number</span><span class="p">,</span> <span class="n">image</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">post</span><span class="o">.</span><span class="n">images</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+</span><span data-line="606">        <span class="n">name</span> <span class="o">=</span> <span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">urlparse</span><span class="p">(</span><span class="n">image</span><span class="p">[</span><span class="s2">"src"</span><span class="p">])</span><span class="o">.</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">name</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"image-</span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2">"</span><span class="p">)[</span><span class="o">-</span><span class="n">MAX_NAME_CHARS</span><span class="p">:]</span>
+</span><span data-line="607">        <span class="n">target</span> <span class="o">=</span> <span class="n">assets_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">number</span><span class="si">:</span><span class="s2">03d</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
+</span><span data-line="608">        <span class="k">try</span><span class="p">:</span>
+</span><span data-line="609">            <span class="n">target</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">download</span><span class="p">(</span><span class="n">image</span><span class="p">[</span><span class="s2">"src"</span><span class="p">]))</span>
+</span><span data-line="610">            <span class="n">image</span><span class="p">[</span><span class="s2">"local_file"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+</span><span data-line="611">        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>  <span class="c1"># one bad image must not lose the post</span>
+</span><span data-line="612">            <span class="n">image</span><span class="p">[</span><span class="s2">"error"</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span>
+</span><span data-line="613">
+</span><span data-line="614">
+<div class="viewcode-block" id="fetch_published">
+<a class="viewcode-back" href="../../_autosummary/article.published.html#article.fetch_published">[docs]</a>
+</span><span data-line="615"><span class="k">def</span><span class="w"> </span><span class="nf">fetch_published</span><span class="p">(</span>
+</span><span data-line="616">    <span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span data-line="617">    <span class="o">*</span><span class="p">,</span>
+</span><span data-line="618">    <span class="n">assets_dir</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="619">    <span class="n">get_html</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">_http_html</span><span class="p">,</span>
+</span><span data-line="620">    <span class="n">download</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">bytes</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="621"><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PublishedPost</span><span class="p">:</span>
+</span><span data-line="622"><span class="w">    </span><span class="sd">"""Fetch a published post and read it into ordered items.</span>
+</span><span data-line="623">
+</span><span data-line="624"><span class="sd">    ``assets_dir`` downloads the images there. ``get_html(url) -&gt; str`` and</span>
+</span><span data-line="625"><span class="sd">    ``download(url) -&gt; bytes`` are the network seams (tests and other callers pass their own).</span>
+</span><span data-line="626">
+</span><span data-line="627"><span class="sd">    &gt;&gt;&gt; post = fetch_published("https://x.substack.com/p/p", get_html=lambda u: "&lt;article&gt;&lt;p&gt;Hello&lt;/p&gt;&lt;/article&gt;")</span>
+</span><span data-line="628"><span class="sd">    &gt;&gt;&gt; post.items[0]["text"]</span>
+</span><span data-line="629"><span class="sd">    'Hello'</span>
+</span><span data-line="630"><span class="sd">    """</span>
+</span><span data-line="631">    <span class="k">return</span> <span class="n">parse_published</span><span class="p">(</span><span class="n">get_html</span><span class="p">(</span><span class="n">url</span><span class="p">),</span> <span class="n">url</span><span class="o">=</span><span class="n">url</span><span class="p">,</span> <span class="n">assets_dir</span><span class="o">=</span><span class="n">assets_dir</span><span class="p">,</span> <span class="n">download</span><span class="o">=</span><span class="n">download</span><span class="p">)</span></div>
+
+</span></pre></div>
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright">
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/thorwhalen/article" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../../_static/documentation_options.js?v=6e0256f3"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fd10adb8"></script>
+      <script src="../../_static/shibuya.js?v=50760d75"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script></body>
+</html>
