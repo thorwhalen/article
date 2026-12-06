@@ -57,11 +57,50 @@ from typing import Any, Optional
 from urllib.parse import unquote, urljoin, urlparse
 
 #: Elements with no end tag, and elements whose content is never part of a post.
-_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "wbr"}
-_SKIP = {"script", "style", "svg", "button", "form", "noscript", "template", "head", "nav", "header", "footer", "aside"}
+_VOID = {
+    "area",
+    "base",
+    "br",
+    "col",
+    "embed",
+    "hr",
+    "img",
+    "input",
+    "link",
+    "meta",
+    "source",
+    "wbr",
+}
+_SKIP = {
+    "script",
+    "style",
+    "svg",
+    "button",
+    "form",
+    "noscript",
+    "template",
+    "head",
+    "nav",
+    "header",
+    "footer",
+    "aside",
+}
 _EMBEDS = {"iframe", "video", "audio"}
 #: Elements that end an open ``p`` when they start, and the list/table implied ends.
-_CLOSES_P = {"p", "div", "ul", "ol", "blockquote", "pre", "table", "figure", "hr", "section", "article", *{f"h{n}" for n in range(1, 7)}}
+_CLOSES_P = {
+    "p",
+    "div",
+    "ul",
+    "ol",
+    "blockquote",
+    "pre",
+    "table",
+    "figure",
+    "hr",
+    "section",
+    "article",
+    *{f"h{n}" for n in range(1, 7)},
+}
 _BLOCK_TAGS = _CLOSES_P | {"li", "tr", "td", "th", "figcaption"}
 _ALLOWED_SCHEMES = ("http", "https", "mailto")
 MAX_DEPTH = 100
@@ -70,12 +109,27 @@ MAX_PAGE_BYTES = 10 * 1024 * 1024
 MAX_REDIRECTS = 5
 MAX_NAME_CHARS = 100
 #: Class fragments of Substack's widgets (subscribe boxes, share buttons) inside a post body.
-_WIDGET_CLASSES = ("subscription-widget", "button-wrapper", "subscribe-widget", "share-dialog")
+_WIDGET_CLASSES = (
+    "subscription-widget",
+    "button-wrapper",
+    "subscribe-widget",
+    "share-dialog",
+)
 _HEADINGS = {f"h{n}": n for n in range(1, 7)}
-_INLINE_MARKS = {"strong": "**", "b": "**", "em": "*", "i": "*", "code": "`", "del": "~~", "s": "~~"}
+_INLINE_MARKS = {
+    "strong": "**",
+    "b": "**",
+    "em": "*",
+    "i": "*",
+    "code": "`",
+    "del": "~~",
+    "s": "~~",
+}
 _BLOCKS = {"p", "ul", "ol", "blockquote", "pre", "hr", "figure", "img", *_HEADINGS}
 #: ``https://substackcdn.com/image/fetch/<options>/<url-encoded original>``.
-_CDN_FETCH = re.compile(r"/image/fetch/(?:[^/]*/)*?(https?(?:%3A|:)(?:%2F|/)(?:%2F|/).+)$", re.IGNORECASE)
+_CDN_FETCH = re.compile(
+    r"/image/fetch/(?:[^/]*/)*?(https?(?:%3A|:)(?:%2F|/)(?:%2F|/).+)$", re.IGNORECASE
+)
 DFLT_TIMEOUT_S = 30
 DFLT_USER_AGENT = "article-fetch-published (+https://github.com/thorwhalen/article)"
 
@@ -192,7 +246,10 @@ def _wrap(mark_open: str, inner: str, mark_close: str = "") -> str:
     core = inner.strip()
     if not core:
         return inner
-    lead, trail = inner[: len(inner) - len(inner.lstrip())], inner[len(inner.rstrip()):]
+    lead, trail = (
+        inner[: len(inner) - len(inner.lstrip())],
+        inner[len(inner.rstrip()) :],
+    )
     return f"{lead}{mark_open}{core}{mark_close or mark_open}{trail}"
 
 
@@ -212,7 +269,9 @@ def _inline(node: _Node, base: str, links: list, refs: list) -> tuple[str, str]:
             md.append("\n")
         elif child.tag == "img":
             continue
-        elif child.tag in _BLOCK_TAGS:  # a paragraph inside a quote, a footnote, an item
+        elif (
+            child.tag in _BLOCK_TAGS
+        ):  # a paragraph inside a quote, a footnote, an item
             inner_plain, inner_md = _inline(child, base, links, refs)
             plain.append("\n" + inner_plain + "\n")
             md.append("\n" + inner_md + "\n")
@@ -281,12 +340,18 @@ def _image(img: _Node, container: _Node, base: str) -> Optional[dict]:
         pass
     cdn_src = img.attrs.get("src") or ""
     data_src = attrs.get("src")
-    src = (data_src if isinstance(data_src, str) and data_src else "") or original_image_url(cdn_src)
+    src = (
+        data_src if isinstance(data_src, str) and data_src else ""
+    ) or original_image_url(cdn_src)
     if not src:
         return None
     caption_node = container.find(lambda n: n.tag == "figcaption")
-    link = container.find(lambda n: n.tag == "a" and "image-link" in n.classes and n.attrs.get("href"))
-    link = link or container.find(lambda n: n.tag == "a" and n.attrs.get("href") and n.find(lambda m: m is img))
+    link = container.find(
+        lambda n: n.tag == "a" and "image-link" in n.classes and n.attrs.get("href")
+    )
+    link = link or container.find(
+        lambda n: n.tag == "a" and n.attrs.get("href") and n.find(lambda m: m is img)
+    )
     alt = attrs.get("alt") if isinstance(attrs.get("alt"), str) else ""
     return {
         "kind": "image",
@@ -307,7 +372,9 @@ def _number(value) -> Optional[int]:
         return None
 
 
-def _images_in(node: _Node, base: str, *, container: Optional[_Node] = None) -> Iterator[dict]:
+def _images_in(
+    node: _Node, base: str, *, container: Optional[_Node] = None
+) -> Iterator[dict]:
     for img in (n for n in node.walk() if n.tag == "img"):
         block = _image(img, container or node, base)
         if block:
@@ -315,8 +382,12 @@ def _images_in(node: _Node, base: str, *, container: Optional[_Node] = None) -> 
 
 
 def _has_block(node: _Node) -> bool:
-    return any(n.tag in _BLOCK_TAGS or n.tag in _HEADINGS or n.tag in ("img", "table", *_EMBEDS)
-               for n in node.walk())
+    return any(
+        n.tag in _BLOCK_TAGS
+        or n.tag in _HEADINGS
+        or n.tag in ("img", "table", *_EMBEDS)
+        for n in node.walk()
+    )
 
 
 def _paragraph_parts(node: _Node, base: str) -> Iterator[dict]:
@@ -331,14 +402,28 @@ def _paragraph_parts(node: _Node, base: str) -> Iterator[dict]:
         return []
 
     for child in node.children:
-        if isinstance(child, _Node) and (child.tag == "img" or any(n.tag == "img" for n in child.walk())):
+        if isinstance(child, _Node) and (
+            child.tag == "img" or any(n.tag == "img" for n in child.walk())
+        ):
             yield from flush()
             if child.tag != "img":
-                bare = _Node(child.tag, child.attrs, [c for c in child.children if not (isinstance(c, _Node) and c.tag == "img")])
+                bare = _Node(
+                    child.tag,
+                    child.attrs,
+                    [
+                        c
+                        for c in child.children
+                        if not (isinstance(c, _Node) and c.tag == "img")
+                    ],
+                )
                 block = _text_block("paragraph", _Node("p", children=[bare]), base)
                 if block:
                     yield block
-            yield from _images_in(child if child.tag != "img" else _Node("x", children=[child]), base, container=child)
+            yield from _images_in(
+                child if child.tag != "img" else _Node("x", children=[child]),
+                base,
+                container=child,
+            )
         else:
             buffer.append(child)
     yield from flush()
@@ -346,8 +431,13 @@ def _paragraph_parts(node: _Node, base: str) -> Iterator[dict]:
 
 def _table(node: _Node) -> Optional[dict]:
     rows = [
-        [_clean(_text_of(c)) for c in tr.children if isinstance(c, _Node) and c.tag in ("td", "th")]
-        for tr in node.walk() if tr.tag == "tr"
+        [
+            _clean(_text_of(c))
+            for c in tr.children
+            if isinstance(c, _Node) and c.tag in ("td", "th")
+        ]
+        for tr in node.walk()
+        if tr.tag == "tr"
     ]
     rows = [r for r in rows if any(r)]
     return {"kind": "table", "rows": rows} if rows else None
@@ -357,17 +447,23 @@ def _blocks(node: _Node, base: str) -> Iterator[dict]:
     loose: list = []
 
     def flush():
-        parts = list(_paragraph_parts(_Node("p", children=list(loose)), base)) if any(
-            not isinstance(c, str) or c.strip() for c in loose) else []
+        parts = (
+            list(_paragraph_parts(_Node("p", children=list(loose)), base))
+            if any(not isinstance(c, str) or c.strip() for c in loose)
+            else []
+        )
         loose.clear()
         return parts
 
     for child in node.children:
         if isinstance(child, str) or (
-            isinstance(child, _Node) and not _is_hidden(child)
-            and child.tag not in _BLOCK_TAGS and child.tag not in _HEADINGS
+            isinstance(child, _Node)
+            and not _is_hidden(child)
+            and child.tag not in _BLOCK_TAGS
+            and child.tag not in _HEADINGS
             and child.tag not in ("img", "table", "pre", *_EMBEDS)
-            and not _has_block(child) and not child.classes & {"captioned-image-container", "footnote"}
+            and not _has_block(child)
+            and not child.classes & {"captioned-image-container", "footnote"}
         ):
             loose.append(child)
             continue
@@ -383,11 +479,26 @@ def _blocks(node: _Node, base: str) -> Iterator[dict]:
         elif tag == "p":
             yield from _paragraph_parts(child, base)
         elif tag in ("ul", "ol"):
-            entries = [e for li in child.walk() if li.tag == "li"
-                       for e in [_text_block("item", li, base)] if e]
+            entries = [
+                e
+                for li in child.walk()
+                if li.tag == "li"
+                for e in [_text_block("item", li, base)]
+                if e
+            ]
             if entries:
-                yield {"kind": "list", "ordered": tag == "ol",
-                       "items": [{k: e[k] for k in ("text", "markdown", "links", "footnote_refs") if k in e} for e in entries]}
+                yield {
+                    "kind": "list",
+                    "ordered": tag == "ol",
+                    "items": [
+                        {
+                            k: e[k]
+                            for k in ("text", "markdown", "links", "footnote_refs")
+                            if k in e
+                        }
+                        for e in entries
+                    ],
+                }
             yield from _images_in(child, base)
         elif tag == "blockquote":
             block = _text_block("quote", child, base)
@@ -404,7 +515,13 @@ def _blocks(node: _Node, base: str) -> Iterator[dict]:
                 yield block
         elif tag in _EMBEDS:
             src = child.attrs.get("src") or next(
-                (n.attrs.get("src") for n in child.walk() if n.tag == "source" and n.attrs.get("src")), None)
+                (
+                    n.attrs.get("src")
+                    for n in child.walk()
+                    if n.tag == "source" and n.attrs.get("src")
+                ),
+                None,
+            )
             if src:
                 yield {"kind": "embed", "tag": tag, "src": urljoin(base, src)}
         elif tag == "img":
@@ -439,7 +556,9 @@ def _read_items(root: _Node, url: str) -> list[dict]:
 
 def _meta(root: _Node, *names) -> Optional[str]:
     for n in root.walk():
-        if n.tag == "meta" and (n.attrs.get("property") in names or n.attrs.get("name") in names):
+        if n.tag == "meta" and (
+            n.attrs.get("property") in names or n.attrs.get("name") in names
+        ):
             return (n.attrs.get("content") or "").strip() or None
     return None
 
@@ -475,31 +594,54 @@ class PublishedPost:
         for item in self.items:
             kind = item["kind"]
             if kind == "heading":
-                out.append("#" * item["level"] + " " + item["markdown"].replace("\n", " "))
+                out.append(
+                    "#" * item["level"] + " " + item["markdown"].replace("\n", " ")
+                )
             elif kind == "paragraph":
                 out.append(_line_start_safe(item["markdown"]))
             elif kind == "quote":
                 out.append("\n".join("> " + ln for ln in item["markdown"].splitlines()))
             elif kind == "list":
-                out.append("\n".join(
-                    (f"{n}. " if item["ordered"] else "- ") + e["markdown"].replace("\n", " ")
-                    for n, e in enumerate(item["items"], 1)))
+                out.append(
+                    "\n".join(
+                        (f"{n}. " if item["ordered"] else "- ")
+                        + e["markdown"].replace("\n", " ")
+                        for n, e in enumerate(item["items"], 1)
+                    )
+                )
             elif kind == "code":
-                fence = "`" * max(3, 1 + max((len(r) for r in re.findall(r"`+", item["text"])), default=0))
+                fence = "`" * max(
+                    3,
+                    1
+                    + max((len(r) for r in re.findall(r"`+", item["text"])), default=0),
+                )
                 out.append(f"{fence}\n{item['text']}\n{fence}")
             elif kind == "divider":
                 out.append("---")
             elif kind == "table":
                 rows = item["rows"]
                 width = max(len(r) for r in rows)
-                cells = [[_escape(c).replace("|", "\\|") for c in r] + [""] * (width - len(r)) for r in rows]
-                out.append("\n".join(
-                    ["| " + " | ".join(cells[0]) + " |", "|" + " --- |" * width]
-                    + ["| " + " | ".join(r) + " |" for r in cells[1:]]))
+                cells = [
+                    [_escape(c).replace("|", "\\|") for c in r]
+                    + [""] * (width - len(r))
+                    for r in rows
+                ]
+                out.append(
+                    "\n".join(
+                        ["| " + " | ".join(cells[0]) + " |", "|" + " --- |" * width]
+                        + ["| " + " | ".join(r) + " |" for r in cells[1:]]
+                    )
+                )
             elif kind == "image":
                 target = item.get("local_file") or item["src"]
-                title = f' "{item["caption"].replace(chr(34), chr(92) + chr(34))}"' if item["caption"] else ""
-                out.append(f"![{item['alt'].replace(']', chr(92) + ']')}](<{target}>{title})")
+                title = (
+                    f' "{item["caption"].replace(chr(34), chr(92) + chr(34))}"'
+                    if item["caption"]
+                    else ""
+                )
+                out.append(
+                    f"![{item['alt'].replace(']', chr(92) + ']')}](<{target}>{title})"
+                )
             elif kind == "embed":
                 out.append(f"<{item['src']}>")
             elif kind == "footnote":
@@ -509,8 +651,11 @@ class PublishedPost:
 
 def _line_start_safe(markdown: str) -> str:
     """Escape a paragraph's line starts that Markdown would read as a list, heading or quote."""
-    return re.sub(r"(?m)^(\s*)(\d+)([.)])(?=\s)", r"\1\2\\\3",
-                  re.sub(r"(?m)^(\s*)([#>+\-])(?=\s|#)", r"\1\\\2", markdown))
+    return re.sub(
+        r"(?m)^(\s*)(\d+)([.)])(?=\s)",
+        r"\1\2\\\3",
+        re.sub(r"(?m)^(\s*)([#>+\-])(?=\s|#)", r"\1\\\2", markdown),
+    )
 
 
 def parse_published(
@@ -538,10 +683,12 @@ def parse_published(
         item["index"] = index
         if item["kind"] == "image":
             item["follows"] = index - 1 if index else None
-    title_node = root.find(lambda n: n.tag == "h1" and "post-title" in n.classes) or root.find(lambda n: n.tag == "h1")
-    title = (
-        _clean(_text_of(title_node)) if title_node else None
-    ) or _meta(root, "og:title", "twitter:title")
+    title_node = root.find(
+        lambda n: n.tag == "h1" and "post-title" in n.classes
+    ) or root.find(lambda n: n.tag == "h1")
+    title = (_clean(_text_of(title_node)) if title_node else None) or _meta(
+        root, "og:title", "twitter:title"
+    )
     sub = root.find(lambda n: n.tag == "h3" and "subtitle" in n.classes)
     post = PublishedPost(
         url=url,
@@ -550,7 +697,9 @@ def parse_published(
         author=_meta(root, "author", "article:author"),
         published=_meta(root, "article:published_time"),
         subtitle=_clean(_text_of(sub)) if sub else None,
-        truncated=bool(root.find(lambda n: "paywall" in n.classes or "paywall-jump" in n.classes)),
+        truncated=bool(
+            root.find(lambda n: "paywall" in n.classes or "paywall-jump" in n.classes)
+        ),
     )
     if assets_dir is not None:
         _download_images(post, Path(assets_dir), download or _http_bytes)
@@ -562,10 +711,14 @@ def _check_public_http(url: str) -> None:
     parts = urlparse(url)
     if parts.scheme not in ("http", "https") or not parts.hostname:
         raise ValueError(f"only http(s) URLs are fetched, got {url!r}")
-    for info in socket.getaddrinfo(parts.hostname, parts.port or 80, proto=socket.IPPROTO_TCP):
+    for info in socket.getaddrinfo(
+        parts.hostname, parts.port or 80, proto=socket.IPPROTO_TCP
+    ):
         address = ipaddress.ip_address(info[4][0])
         if not address.is_global:
-            raise ValueError(f"{parts.hostname} resolves to a non-public address; not fetched")
+            raise ValueError(
+                f"{parts.hostname} resolves to a non-public address; not fetched"
+            )
 
 
 def _http_get(url: str, *, max_bytes: int, image_only: bool = False):
@@ -580,7 +733,9 @@ def _http_get(url: str, *, max_bytes: int, image_only: bool = False):
                 url = urljoin(url, reply.headers["location"])
                 continue
             reply.raise_for_status()
-            if image_only and not reply.headers.get("content-type", "").startswith("image/"):
+            if image_only and not reply.headers.get("content-type", "").startswith(
+                "image/"
+            ):
                 raise ValueError(f"not an image: {reply.headers.get('content-type')!r}")
             body = bytearray()
             for chunk in reply.iter_bytes():
@@ -603,7 +758,9 @@ def _http_html(url: str) -> str:
 def _download_images(post: PublishedPost, assets_dir: Path, download) -> None:
     assets_dir.mkdir(parents=True, exist_ok=True)
     for number, image in enumerate(post.images, 1):
-        name = (Path(urlparse(image["src"]).path).name or f"image-{number}")[-MAX_NAME_CHARS:]
+        name = (Path(urlparse(image["src"]).path).name or f"image-{number}")[
+            -MAX_NAME_CHARS:
+        ]
         target = assets_dir / f"{number:03d}-{name}"
         try:
             target.write_bytes(download(image["src"]))
@@ -628,4 +785,6 @@ def fetch_published(
     >>> post.items[0]["text"]
     'Hello'
     """
-    return parse_published(get_html(url), url=url, assets_dir=assets_dir, download=download)
+    return parse_published(
+        get_html(url), url=url, assets_dir=assets_dir, download=download
+    )
