@@ -8,6 +8,7 @@ article.adapters.substack
 
    .. autosummary::
    
+      COLUMN_WIDTH
       TablePolicy
    
    .. rubric:: Functions
@@ -15,6 +16,7 @@ article.adapters.substack
    .. autosummary::
    
       create_substack_draft
+      display_width
       draft_document
       dry_run
       image_size

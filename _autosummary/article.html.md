@@ -541,7 +541,7 @@ True
 
 JSON state store path (the canonical_url SSOT lives here, keyed by slug).
 
-### *class* article.SubstackConfig(, publish_as_draft=True, title=None, tags=None, publication_url=None, section_id=None, send_email=False, audience='everyone', tables='error', draft_id=None, expected_revision=None, overwrite_edits=False)
+### *class* article.SubstackConfig(, publish_as_draft=True, title=None, tags=None, publication_url=None, section_id=None, send_email=False, audience='everyone', tables='error', draft_id=None, expected_revision=None, overwrite_edits=False, image_width=None)
 
 Bases: `_PlatformConfig`
 
@@ -565,6 +565,11 @@ Update this existing draft in place instead of creating a new one (the CLI’s
 #### expected_revision *: [Optional](https://docs.python.org/3/library/typing.html#typing.Optional)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)]*
 
 The draft’s revision as last recorded; a draft edited since is refused.
+
+#### image_width *: [Optional](https://docs.python.org/3/library/typing.html#typing.Optional)[[int](https://docs.python.org/3/builtins/functions.html#int)]*
+
+Default display width (pixels, at most the 728 px column) of images that have no
+width of their own; `<img width="...">` sets one per image. Display only.
 
 #### model_config *: [ClassVar](https://docs.python.org/3/library/typing.html#typing.ClassVar)[ConfigDict]* *= {'extra': 'forbid'}*
 

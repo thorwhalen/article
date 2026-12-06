@@ -187,7 +187,7 @@ cross-platform reach without an SEO duplicate-content penalty.</p>
 </tr>
 <tr class="row-odd"><td><p>A raw HTML block</p></td>
 <td><p>the converter drops it</p></td>
-<td><p>rewrite it in Markdown</p></td>
+<td><p>rewrite it in Markdown; the one exception is a paragraph holding only one <code class="docutils literal notranslate"><span class="pre">&lt;img</span> <span class="pre">src</span> <span class="pre">alt</span> <span class="pre">title</span> <span class="pre">width&gt;</span></code> (the one form GitHub also sizes), read as <code class="docutils literal notranslate"><span class="pre">![alt](src</span> <span class="pre">&quot;title&quot;)</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>A <code class="docutils literal notranslate"><span class="pre">data:</span></code> image</p></td>
 <td><p>cannot be uploaded</p></td>
@@ -200,6 +200,7 @@ cross-platform reach without an SEO duplicate-content penalty.</p>
 </tbody>
 </table>
 </div>
+<p><strong>Image size.</strong> <code class="docutils literal notranslate"><span class="pre">&lt;img</span> <span class="pre">src=&quot;img/x.png&quot;</span> <span class="pre">alt=&quot;...&quot;</span> <span class="pre">title=&quot;caption&quot;</span> <span class="pre">width=&quot;480&quot;&gt;</span></code> on its own paragraph sets the displayed width (pixels, or a percentage of the 728 px column; never more than the column). Only the display size changes: the uploaded file stays at full resolution. <code class="docutils literal notranslate"><span class="pre">platforms:</span> <span class="pre">{substack:</span> <span class="pre">{image_width:</span> <span class="pre">600}}</span></code> in the front matter sets the default for images without their own width. Updating a draft in place (<code class="docutils literal notranslate"><span class="pre">--update</span></code>) does not apply widths (a warning says so); create a new draft to size them.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">article<span class="w"> </span>draft-substack<span class="w"> </span>essay.md<span class="w"> </span>--dry-run<span class="w">          </span><span class="c1"># what survives, no credentials needed</span>
 </span><span data-line="2">article<span class="w"> </span>draft-substack<span class="w"> </span>essay.md<span class="w">                    </span><span class="c1"># create the draft; prints its edit link</span>
 </span><span data-line="3">article<span class="w"> </span>draft-substack<span class="w"> </span>essay.md<span class="w"> </span>--tables<span class="w"> </span>code<span class="w">      </span><span class="c1"># keep tables as code blocks</span>
@@ -367,7 +368,7 @@ no core changes:</p>
 </section>
 </section>
 
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-06 01:41 UTC from <a href="https://github.com/thorwhalen/article/commit/1735893aad4a65592ce8c4a0b8b5d88c48c34565">1735893</a> (main) · article 0.1.6 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-06 07:16 UTC from <a href="https://github.com/thorwhalen/article/commit/1f7466faeead348e264d6d4946e1b81cc93a8bc4">1f7466f</a> (main) · article 0.1.7 · <a href="about-this-build.html">about this build</a></p>
         </article><button class="back-to-top" type="button">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
     <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
@@ -402,7 +403,7 @@ no core changes:</p>
     </div>
   </div>
 </footer>
-      <script src="_static/documentation_options.js?v=6e0256f3"></script>
+      <script src="_static/documentation_options.js?v=ca7ad2ea"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>

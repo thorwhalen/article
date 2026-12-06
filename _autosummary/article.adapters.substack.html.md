@@ -27,7 +27,11 @@ the converter would lose silently, and refuses it with every problem listed:
   or footnote\*\* (Substack’s editor is not known to accept those; move it to the top
   level). Local image paths are rewritten to absolute ones, so conversion never
   depends on, or changes, the process’s working directory;
-- a **raw HTML block** (the converter drops it).
+- a **raw HTML block** (the converter drops it), except a paragraph holding only one
+  `<img src alt title width>` tag, which is read as `![alt](src "title")` (the only
+  way to size an image that GitHub also honours): `width="480"` or `"60%"` becomes
+  the image node’s `resizeWidth` (display size only: the upload stays full
+  resolution), capped at the column width, [`COLUMN_WIDTH`](#article.adapters.substack.COLUMN_WIDTH).
 
 The result’s `url` is the post’s public address once published
 (`<publication>/p/<slug>`), which the engine records as the canonical URL;
@@ -45,21 +49,30 @@ methods) to [`create_substack_draft()`](#article.adapters.substack.create_substa
 
 ### Module Attributes
 
-| [`TablePolicy`](#article.adapters.substack.TablePolicy)   | refuse it, keep it as a code block, or replace it with the Markdown a callable returns (e.g. an image reference).   |
-|----------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
+| [`COLUMN_WIDTH`](#article.adapters.substack.COLUMN_WIDTH)   | the most an image is displayed at.                                                                                |
+|-----------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
+| [`TablePolicy`](#article.adapters.substack.TablePolicy)    | refuse it, keep it as a code block, or replace it with the Markdown a callable returns (e.g. an image reference). |
 
 ### Functions
 
 | [`create_substack_draft`](#article.adapters.substack.create_substack_draft)(article, \*[, config, ...])   | Create an **unpublished** Substack draft of `article`; never publishes.                                            |
 |------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
+| [`display_width`](#article.adapters.substack.display_width)(value, \*[, what])                    | Pixels from an `<img>` width (`"480"`, `"480px"`, `"60%"`), capped at the column.                                  |
 | [`draft_document`](#article.adapters.substack.draft_document)(article, markdown, \*, config)       | The draft payload python-substack posts (`draft_body` is a JSON string).                                           |
 | [`dry_run`](#article.adapters.substack.dry_run)(article, \*[, config, tables])              | Preflight and convert `article` without credentials or network; report counts.                                     |
 | [`image_size`](#article.adapters.substack.image_size)(path)                                    | `(width, height)` of a PNG, GIF or JPEG file read from its header, else `None`.                                    |
 | [`make_substack_api`](#article.adapters.substack.make_substack_api)(secrets, \*[, publication_url])   | A logged-in python-substack `Api` from `secrets` (cookies preferred).                                              |
-| [`preflight`](#article.adapters.substack.preflight)(markdown, \*[, assets_dir, tables])       | Check `markdown` for content Substack would lose; return it ready to convert.                                      |
+| [`preflight`](#article.adapters.substack.preflight)(markdown, \*[, assets_dir, tables, ...])  | Check `markdown` for content Substack would lose; return it ready to convert.                                      |
 | [`publish`](#article.adapters.substack.publish)(article, \*[, canonical_url, api, tables])  | Registry entry point: [`create_substack_draft()`](#article.adapters.substack.create_substack_draft) off the event loop. |
 | [`render_table_image`](#article.adapters.substack.render_table_image)(table_markdown, \*[, ...])       | Render a Markdown table to a PNG and return the Markdown image that shows it.                                      |
 | [`summarize_document`](#article.adapters.substack.summarize_document)(draft)                           | Count what survived conversion: footnotes, images, captions, LaTeX, ...                                            |
+
+### article.adapters.substack.COLUMN_WIDTH *= 728*
+
+the most an image is displayed at.
+
+* **Type:**
+  The width, in pixels, of Substack’s post column
 
 ### article.adapters.substack.TablePolicy
 
@@ -81,12 +94,25 @@ Create an **unpublished** Substack draft of `article`; never publishes.
 * **Return type:**
   [`PublishResult`](article.base.html.md#article.base.PublishResult)
 
-### article.adapters.substack.draft_document(article, markdown, , config, api=None, user_id=0)
+### article.adapters.substack.display_width(value, , what='width')
+
+Pixels from an `<img>` width (`"480"`, `"480px"`, `"60%"`), capped at the column.
+
+```pycon
+>>> display_width("480"), display_width("60%"), display_width("2000px")
+(480, 437, 728)
+```
+
+* **Return type:**
+  [`int`](https://docs.python.org/3/builtins/functions.html#int)
+
+### article.adapters.substack.draft_document(article, markdown, , config, api=None, user_id=0, widths=None)
 
 The draft payload python-substack posts (`draft_body` is a JSON string).
 
 `markdown` is what [`preflight()`](#article.adapters.substack.preflight) returned (its local image paths are
-absolute). With `api=None` nothing is uploaded.
+absolute), `widths` the display widths it reported. With `api=None` nothing is
+uploaded (so only remote images can be given their width).
 
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
@@ -111,13 +137,17 @@ Stdlib only; other formats are measured with Pillow when it is installed.
 
 A logged-in python-substack `Api` from `secrets` (cookies preferred).
 
-### article.adapters.substack.preflight(markdown, , assets_dir=None, tables='error')
+### article.adapters.substack.preflight(markdown, , assets_dir=None, tables='error', widths=None, default_width=None)
 
 Check `markdown` for content Substack would lose; return it ready to convert.
 
 Returns `(markdown, warnings)`, where tables have been replaced per
-`tables`. Raises [`AdapterError`](article.base.html.md#article.base.AdapterError) listing every
-problem at once.
+`tables` and each paragraph of one `<img>` tag is the Markdown image it stands
+for. Raises [`AdapterError`](article.base.html.md#article.base.AdapterError) listing every problem at once.
+
+`widths`, when given, is filled with the display width (pixels) of each image,
+by the source it has in the returned Markdown: its own `width` if it came as an
+`<img>` with one, else `default_width` (capped at [`COLUMN_WIDTH`](#article.adapters.substack.COLUMN_WIDTH)).
 
 ```pycon
 >>> md, warnings = preflight("| a | b |\n|---|---|\n| 1 | 2 |\n", tables="code")

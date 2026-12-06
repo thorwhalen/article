@@ -1,4 +1,4 @@
-> built 2026-12-06 01:41 UTC from 1735893 (main) · article 0.1.6. Details: build_info.json
+> built 2026-12-06 07:16 UTC from 1f7466f (main) · article 0.1.7. Details: build_info.json
 
 # index.html.md
 
@@ -45,9 +45,12 @@ Image paths resolve against the Markdown file’s directory. Before anything is 
 | A table                                                                                            | Substack has no table node            | `--tables code` keeps it as a monospace code block; `--tables image` renders it to a PNG (needs `pip install 'article[images]'`); in Python, `tables=` also takes a function returning the image Markdown |
 | An image in a paragraph with text                                                                  | the converter keeps only the alt text | give the image its own paragraph; caption goes in the title slot                                                                                                                                          |
 | A missing local image                                                                              | nothing to upload                     | fix the path                                                                                                                                                                                              |
-| A raw HTML block                                                                                   | the converter drops it                | rewrite it in Markdown                                                                                                                                                                                    |
+| A raw HTML block                                                                                   | the converter drops it                | rewrite it in Markdown; the one exception is a paragraph holding only one `<img src alt title width>` (the one form GitHub also sizes), read as `![alt](src "title")`                                     |
 | A `data:` image                                                                                    | cannot be uploaded                    | save it as a file                                                                                                                                                                                         |
 | A footnote that is never referenced, a `[^x]` with no definition, or a reference inside a footnote | dropped, left as text, or misnumbered | fix the reference                                                                                                                                                                                         |
+
+**Image size.** `<img src="img/x.png" alt="..." title="caption" width="480">` on its own paragraph sets the displayed width (pixels, or a percentage of the 728 px column; never more than the column). Only the display size changes: the uploaded file stays at full resolution. `platforms: {substack: {image_width: 600}}` in the front matter sets the default for images without their own width. Updating a draft in place (`--update`) does not apply widths (a warning says so); create a new draft to size them.
+
 ```bash
 article draft-substack essay.md --dry-run          # what survives, no credentials needed
 article draft-substack essay.md                    # create the draft; prints its edit link
@@ -423,7 +426,11 @@ the converter would lose silently, and refuses it with every problem listed:
   or footnote\*\* (Substack’s editor is not known to accept those; move it to the top
   level). Local image paths are rewritten to absolute ones, so conversion never
   depends on, or changes, the process’s working directory;
-- a **raw HTML block** (the converter drops it).
+- a **raw HTML block** (the converter drops it), except a paragraph holding only one
+  `<img src alt title width>` tag, which is read as `![alt](src "title")` (the only
+  way to size an image that GitHub also honours): `width="480"` or `"60%"` becomes
+  the image node’s `resizeWidth` (display size only: the upload stays full
+  resolution), capped at the column width, [`COLUMN_WIDTH`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.COLUMN_WIDTH).
 
 The result’s `url` is the post’s public address once published
 (`<publication>/p/<slug>`), which the engine records as the canonical URL;
@@ -441,21 +448,30 @@ methods) to [`create_substack_draft()`](_autosummary/article.adapters.substack.h
 
 ### Module Attributes
 
-| [`TablePolicy`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.TablePolicy)   | refuse it, keep it as a code block, or replace it with the Markdown a callable returns (e.g. an image reference).   |
-|----------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
+| [`COLUMN_WIDTH`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.COLUMN_WIDTH)   | the most an image is displayed at.                                                                                |
+|-----------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
+| [`TablePolicy`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.TablePolicy)    | refuse it, keep it as a code block, or replace it with the Markdown a callable returns (e.g. an image reference). |
 
 ### Functions
 
 | [`create_substack_draft`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.create_substack_draft)(article, \*[, config, ...])   | Create an **unpublished** Substack draft of `article`; never publishes.                                            |
 |------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
+| [`display_width`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.display_width)(value, \*[, what])                    | Pixels from an `<img>` width (`"480"`, `"480px"`, `"60%"`), capped at the column.                                  |
 | [`draft_document`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.draft_document)(article, markdown, \*, config)       | The draft payload python-substack posts (`draft_body` is a JSON string).                                           |
 | [`dry_run`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.dry_run)(article, \*[, config, tables])              | Preflight and convert `article` without credentials or network; report counts.                                     |
 | [`image_size`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.image_size)(path)                                    | `(width, height)` of a PNG, GIF or JPEG file read from its header, else `None`.                                    |
 | [`make_substack_api`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.make_substack_api)(secrets, \*[, publication_url])   | A logged-in python-substack `Api` from `secrets` (cookies preferred).                                              |
-| [`preflight`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.preflight)(markdown, \*[, assets_dir, tables])       | Check `markdown` for content Substack would lose; return it ready to convert.                                      |
+| [`preflight`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.preflight)(markdown, \*[, assets_dir, tables, ...])  | Check `markdown` for content Substack would lose; return it ready to convert.                                      |
 | [`publish`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.publish)(article, \*[, canonical_url, api, tables])  | Registry entry point: [`create_substack_draft()`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.create_substack_draft) off the event loop. |
 | [`render_table_image`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.render_table_image)(table_markdown, \*[, ...])       | Render a Markdown table to a PNG and return the Markdown image that shows it.                                      |
 | [`summarize_document`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.summarize_document)(draft)                           | Count what survived conversion: footnotes, images, captions, LaTeX, ...                                            |
+
+### article.adapters.substack.COLUMN_WIDTH *= 728*
+
+the most an image is displayed at.
+
+* **Type:**
+  The width, in pixels, of Substack’s post column
 
 ### article.adapters.substack.TablePolicy
 
@@ -477,12 +493,25 @@ Create an **unpublished** Substack draft of `article`; never publishes.
 * **Return type:**
   [`PublishResult`](_autosummary/article.base.html.md#article.base.PublishResult)
 
-### article.adapters.substack.draft_document(article, markdown, , config, api=None, user_id=0)
+### article.adapters.substack.display_width(value, , what='width')
+
+Pixels from an `<img>` width (`"480"`, `"480px"`, `"60%"`), capped at the column.
+
+```pycon
+>>> display_width("480"), display_width("60%"), display_width("2000px")
+(480, 437, 728)
+```
+
+* **Return type:**
+  [`int`](https://docs.python.org/3/builtins/functions.html#int)
+
+### article.adapters.substack.draft_document(article, markdown, , config, api=None, user_id=0, widths=None)
 
 The draft payload python-substack posts (`draft_body` is a JSON string).
 
 `markdown` is what [`preflight()`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.preflight) returned (its local image paths are
-absolute). With `api=None` nothing is uploaded.
+absolute), `widths` the display widths it reported. With `api=None` nothing is
+uploaded (so only remote images can be given their width).
 
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
@@ -507,13 +536,17 @@ Stdlib only; other formats are measured with Pillow when it is installed.
 
 A logged-in python-substack `Api` from `secrets` (cookies preferred).
 
-### article.adapters.substack.preflight(markdown, , assets_dir=None, tables='error')
+### article.adapters.substack.preflight(markdown, , assets_dir=None, tables='error', widths=None, default_width=None)
 
 Check `markdown` for content Substack would lose; return it ready to convert.
 
 Returns `(markdown, warnings)`, where tables have been replaced per
-`tables`. Raises [`AdapterError`](_autosummary/article.base.html.md#article.base.AdapterError) listing every
-problem at once.
+`tables` and each paragraph of one `<img>` tag is the Markdown image it stands
+for. Raises [`AdapterError`](_autosummary/article.base.html.md#article.base.AdapterError) listing every problem at once.
+
+`widths`, when given, is filled with the display width (pixels) of each image,
+by the source it has in the returned Markdown: its own `width` if it came as an
+`<img>` with one, else `default_width` (capped at [`COLUMN_WIDTH`](_autosummary/article.adapters.substack.html.md#article.adapters.substack.COLUMN_WIDTH)).
 
 ```pycon
 >>> md, warnings = preflight("| a | b |\n|---|---|\n| 1 | 2 |\n", tables="code")
@@ -970,7 +1003,7 @@ True
 
 JSON state store path (the canonical_url SSOT lives here, keyed by slug).
 
-### *class* article.config.SubstackConfig(, publish_as_draft=True, title=None, tags=None, publication_url=None, section_id=None, send_email=False, audience='everyone', tables='error', draft_id=None, expected_revision=None, overwrite_edits=False)
+### *class* article.config.SubstackConfig(, publish_as_draft=True, title=None, tags=None, publication_url=None, section_id=None, send_email=False, audience='everyone', tables='error', draft_id=None, expected_revision=None, overwrite_edits=False, image_width=None)
 
 Bases: `_PlatformConfig`
 
@@ -994,6 +1027,11 @@ Update this existing draft in place instead of creating a new one (the CLI’s
 #### expected_revision *: [Optional](https://docs.python.org/3/library/typing.html#typing.Optional)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)]*
 
 The draft’s revision as last recorded; a draft edited since is refused.
+
+#### image_width *: [Optional](https://docs.python.org/3/library/typing.html#typing.Optional)[[int](https://docs.python.org/3/builtins/functions.html#int)]*
+
+Default display width (pixels, at most the 728 px column) of images that have no
+width of their own; `<img width="...">` sets one per image. Display only.
 
 #### model_config *: [ClassVar](https://docs.python.org/3/library/typing.html#typing.ClassVar)[ConfigDict]* *= {'extra': 'forbid'}*
 
@@ -1756,7 +1794,7 @@ True
 
 JSON state store path (the canonical_url SSOT lives here, keyed by slug).
 
-### *class* article.SubstackConfig(, publish_as_draft=True, title=None, tags=None, publication_url=None, section_id=None, send_email=False, audience='everyone', tables='error', draft_id=None, expected_revision=None, overwrite_edits=False)
+### *class* article.SubstackConfig(, publish_as_draft=True, title=None, tags=None, publication_url=None, section_id=None, send_email=False, audience='everyone', tables='error', draft_id=None, expected_revision=None, overwrite_edits=False, image_width=None)
 
 Bases: `_PlatformConfig`
 
@@ -1780,6 +1818,11 @@ Update this existing draft in place instead of creating a new one (the CLI’s
 #### expected_revision *: [Optional](https://docs.python.org/3/library/typing.html#typing.Optional)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)]*
 
 The draft’s revision as last recorded; a draft edited since is refused.
+
+#### image_width *: [Optional](https://docs.python.org/3/library/typing.html#typing.Optional)[[int](https://docs.python.org/3/builtins/functions.html#int)]*
+
+Default display width (pixels, at most the 728 px column) of images that have no
+width of their own; `<img width="...">` sets one per image. Display only.
 
 #### model_config *: [ClassVar](https://docs.python.org/3/library/typing.html#typing.ClassVar)[ConfigDict]* *= {'extra': 'forbid'}*
 
@@ -2519,18 +2562,18 @@ Current UTC time as an ISO-8601 string (clock injectable for tests).
 
 # About this build
 
-This documentation was built on **2026-12-06 01:41 UTC** from commit <a href="https://github.com/thorwhalen/article/commit/1735893aad4a65592ce8c4a0b8b5d88c48c34565"><code>1735893</code></a> on branch <code>main</code>, for **article 0.1.6** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-06 07:16 UTC** from commit <a href="https://github.com/thorwhalen/article/commit/1f7466faeead348e264d6d4946e1b81cc93a8bc4"><code>1f7466f</code></a> on branch <code>main</code>, for **article 0.1.7** (from <code>pyproject.toml</code>).
 
 #### WARNING
 The documentation and the package may be misaligned:
 
-- The documented version (0.1.6) is behind the latest release on PyPI (0.1.7): `pip install article` gives newer code than these docs describe.
+- The documented version (0.1.7) is behind the latest release on PyPI (0.1.8): `pip install article` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                                                                                                                                           |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/thorwhalen/article/commit/1735893aad4a65592ce8c4a0b8b5d88c48c34565"><code>1735893aad4a65592ce8c4a0b8b5d88c48c34565</code></a> |
+| Commit              | <a href="https://github.com/thorwhalen/article/commit/1f7466faeead348e264d6d4946e1b81cc93a8bc4"><code>1f7466faeead348e264d6d4946e1b81cc93a8bc4</code></a> |
 | Branch              | <code>main</code>                                                                                                                                         |
 | Tags at this commit | none                                                                                                                                                      |
 | Working tree        | clean                                                                                                                                                     |
@@ -2541,9 +2584,9 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>thorwhalen/article</code>                                                            |
-| Run          | <a href="https://github.com/thorwhalen/article/actions/runs/47594233109">47594233109</a>   |
+| Run          | <a href="https://github.com/thorwhalen/article/actions/runs/47621871873">47621871873</a>   |
 | Ref          | <code>refs/heads/main</code>                                                               |
-| Event commit | <code>1735893aad4a65592ce8c4a0b8b5d88c48c34565</code> (in the history of the built commit) |
+| Event commit | <code>1f7466faeead348e264d6d4946e1b81cc93a8bc4</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -2568,13 +2611,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/article/0.1.7/">0.1.7</a>, newer than the documented version (0.1.6).
+Latest release: <a href="https://pypi.org/project/article/0.1.8/">0.1.8</a>, newer than the documented version (0.1.7).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/article && cd article
-git checkout 1735893aad4a65592ce8c4a0b8b5d88c48c34565
+git checkout 1f7466faeead348e264d6d4946e1b81cc93a8bc4
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
