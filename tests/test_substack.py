@@ -458,3 +458,127 @@ def test_an_edited_draft_is_refused_with_a_hint(essay_dir, fake_api):
     art = load_article(str(essay_dir / "essay.md"))
     with pytest.raises(AdapterError, match="overwrite_edits"):
         create_substack_draft(art, config=SubstackConfig(draft_id=1), api=fake_api)
+
+
+# ------------------------------------------------------------- <img> paragraphs and sizes
+
+
+SIZED = """\
+# Sized
+
+<img src="images/one.png" alt="Alpha" title="Figure 1: sized" width="480">
+
+![Beta](images/two.png "Figure 2: plain")
+
+<img src="images/three.png" alt="Gamma" width="60%">
+
+<img src="images/four.png" alt="Delta" width="5000px" title="Figure 4">
+"""
+
+
+@pytest.fixture
+def sized_dir(tmp_path, png_bytes):
+    (tmp_path / "images").mkdir()
+    for name in ("one", "two", "three", "four"):
+        (tmp_path / "images" / f"{name}.png").write_bytes(png_bytes)
+    (tmp_path / "a.md").write_text(SIZED, encoding="utf-8")
+    return tmp_path
+
+
+def _widths(api):
+    return [
+        (n["attrs"]["alt"], n["attrs"]["resizeWidth"])
+        for n in _of_type(_body(api), "image2")
+    ]
+
+
+def test_an_img_paragraph_is_an_image_with_its_caption_and_display_width(sized_dir, fake_api):
+    create_substack_draft(load_article(str(sized_dir / "a.md")), api=fake_api)
+    images = _of_type(_body(fake_api), "captionedImage")
+    assert [_text(_of_type([i], "caption")[0]) if _of_type([i], "caption") else None for i in images] == [
+        "Figure 1: sized", "Figure 2: plain", None, "Figure 4",
+    ]
+    assert _widths(fake_api) == [("Alpha", 480), ("Beta", 728), ("Gamma", 437), ("Delta", 728)]
+    # the file that is uploaded stays at full resolution: only the display size changes
+    assert [Path(p).name for p in fake_api.uploaded] == ["one.png", "two.png", "three.png", "four.png"]
+
+
+def test_a_default_width_applies_to_images_without_their_own(sized_dir, fake_api):
+    art = load_article(str(sized_dir / "a.md"))
+    create_substack_draft(art, config=SubstackConfig(image_width=300), api=fake_api)
+    assert _widths(fake_api) == [("Alpha", 480), ("Beta", 300), ("Gamma", 437), ("Delta", 728)]
+
+
+def test_the_default_width_comes_from_the_front_matter(tmp_path, png_bytes, fake_api):
+    (tmp_path / "p.png").write_bytes(png_bytes)
+    (tmp_path / "a.md").write_text(
+        "---\nplatforms:\n  substack:\n    image_width: 400\n---\n# T\n\n![x](p.png)\n", encoding="utf-8"
+    )
+    create_substack_draft(load_article(str(tmp_path / "a.md")), api=fake_api)
+    assert _widths(fake_api) == [("x", 400)]
+
+
+def test_preflight_reports_widths_by_the_absolute_source(sized_dir):
+    widths = {}
+    md, _ = preflight(SIZED, assets_dir=str(sized_dir), widths=widths)
+    assert "<img" not in md and "![Alpha](" in md and '"Figure 1: sized")' in md
+    assert widths == {str((sized_dir / "images" / n).resolve()): w for n, w in
+                      [("one.png", 480), ("three.png", 437), ("four.png", 728)]}
+
+
+def test_other_raw_html_is_still_refused(tmp_path):
+    for html in (
+        '<p><img src="x.png"></p>',
+        '<img src="x.png">\n<img src="y.png">',
+        '<div>text</div>',
+        '<img alt="no source">',
+        '<img src="x.png" width="wide">',
+    ):
+        with pytest.raises(AdapterError):
+            preflight(f"# T\n\n{html}\n", assets_dir=str(tmp_path))
+
+
+def test_an_img_with_an_unusable_width_is_listed_not_ignored(tmp_path):
+    with pytest.raises(AdapterError, match=r"'wide' is not a size"):
+        preflight('<img src="x.png" width="wide">\n', assets_dir=str(tmp_path))
+
+
+def test_an_img_paragraph_with_odd_characters_survives(tmp_path, png_bytes, fake_api):
+    (tmp_path / "my pic.png").write_bytes(png_bytes)
+    (tmp_path / "a.md").write_text(
+        '# T\n\n<img src="my pic.png" alt="a &amp; b" title=\'say "hi"\' width="200">\n', encoding="utf-8"
+    )
+    create_substack_draft(load_article(str(tmp_path / "a.md")), api=fake_api)
+    (image,) = _of_type(_body(fake_api), "image2")
+    assert image["attrs"]["alt"] == "a & b" and image["attrs"]["resizeWidth"] == 200
+    assert _text(_of_type(_body(fake_api), "caption")[0]) == 'say "hi"'
+
+
+def test_a_remote_img_gets_its_width_too(tmp_path, fake_api):
+    (tmp_path / "a.md").write_text('# T\n\n<img src="https://cdn.example/x.png" alt="r" width="100">\n', encoding="utf-8")
+    create_substack_draft(load_article(str(tmp_path / "a.md")), api=fake_api)
+    assert _widths(fake_api) == [("r", 100)]
+    assert fake_api.uploaded == []  # nothing local to upload
+
+
+def test_dry_run_counts_an_img_paragraph_as_an_image_with_its_caption(sized_dir):
+    report = dry_run(load_article(str(sized_dir / "a.md")))
+    assert report["counts"]["images"] == 4 and report["counts"]["captions"] == 3
+
+
+def test_updating_in_place_says_widths_are_not_applied(sized_dir, fake_api):
+    class UpdatingApi(type(fake_api)):
+        def update_draft_from_markdown(self, draft_id, markdown, **kw):
+            self.updated_markdown = markdown
+            return {"draft": {"slug": "sized"}}
+
+    api = UpdatingApi()
+    art = load_article(str(sized_dir / "a.md"))
+    result = create_substack_draft(art, config=SubstackConfig(draft_id=7, overwrite_edits=True), api=api)
+    assert any("not applied when updating" in w for w in result.detail["warnings"])
+    assert "<img" not in api.updated_markdown
+
+
+def test_an_img_beside_text_is_still_only_a_warning():
+    md, warnings = preflight('# T\n\n<img src="https://x.example/x.png"> caption text\n')
+    assert "<img" in md and any("inline HTML" in w and "is dropped" in w for w in warnings)

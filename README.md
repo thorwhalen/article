@@ -39,9 +39,11 @@ Image paths resolve against the Markdown file's directory. Before anything is up
 | A table | Substack has no table node | `--tables code` keeps it as a monospace code block; `--tables image` renders it to a PNG (needs `pip install 'article[images]'`); in Python, `tables=` also takes a function returning the image Markdown |
 | An image in a paragraph with text | the converter keeps only the alt text | give the image its own paragraph; caption goes in the title slot |
 | A missing local image | nothing to upload | fix the path |
-| A raw HTML block | the converter drops it | rewrite it in Markdown |
+| A raw HTML block | the converter drops it | rewrite it in Markdown; the one exception is a paragraph holding only one `<img src alt title width>` (the one form GitHub also sizes), read as `![alt](src "title")` |
 | A `data:` image | cannot be uploaded | save it as a file |
 | A footnote that is never referenced, a `[^x]` with no definition, or a reference inside a footnote | dropped, left as text, or misnumbered | fix the reference |
+
+**Image size.** `<img src="img/x.png" alt="..." title="caption" width="480">` on its own paragraph sets the displayed width (pixels, or a percentage of the 728 px column; never more than the column). Only the display size changes: the uploaded file stays at full resolution. `platforms: {substack: {image_width: 600}}` in the front matter sets the default for images without their own width. Updating a draft in place (`--update`) does not apply widths (a warning says so); create a new draft to size them.
 
 ```bash
 article draft-substack essay.md --dry-run          # what survives, no credentials needed
