@@ -41,9 +41,9 @@ Image paths resolve against the Markdown file's directory. Before anything is up
 | A missing local image | nothing to upload | fix the path |
 | A raw HTML block | the converter drops it | rewrite it in Markdown; the one exception is a paragraph holding only one `<img src alt title width>` (the one form GitHub also sizes), read as `![alt](src "title")` |
 | A `data:` image | cannot be uploaded | save it as a file |
+| A footnote that is never referenced, a `[^x]` with no definition, or a reference inside a footnote | dropped, left as text, or misnumbered | fix the reference |
 
 **Image size.** `<img src="img/x.png" alt="..." title="caption" width="480">` on its own paragraph sets the displayed width (pixels, or a percentage of the 728 px column; never more than the column). Only the display size changes: the uploaded file stays at full resolution. `platforms: {substack: {image_width: 600}}` in the front matter sets the default for images without their own width. Updating a draft in place (`--update`) does not apply widths (a warning says so); create a new draft to size them.
-| A footnote that is never referenced, a `[^x]` with no definition, or a reference inside a footnote | dropped, left as text, or misnumbered | fix the reference |
 
 ```bash
 article draft-substack essay.md --dry-run          # what survives, no credentials needed
