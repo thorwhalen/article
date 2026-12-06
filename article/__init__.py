@@ -88,6 +88,9 @@ from .engine import (
     syndicate_secondary,
 )
 
+# Read a published post back into ordered items
+from .published import PublishedPost, fetch_published, parse_published
+
 # Importing the adapters package registers all built-in adapters.
 from . import adapters  # noqa: F401  (side-effect: populate the registry)
 
@@ -138,6 +141,10 @@ __all__ = [
     "build_engine",
     "publish_primary",
     "syndicate_secondary",
+    # published posts
+    "PublishedPost",
+    "fetch_published",
+    "parse_published",
 ]
 
 __version__ = "0.1.0"
