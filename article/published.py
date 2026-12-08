@@ -233,46 +233,67 @@ def _visible(node: _Node) -> Iterator[_Node]:
             yield from _visible(child)
 
 
-def _path_to(root: _Node, target: _Node) -> list:
-    """The nodes from ``root`` (included) down to ``target``'s parent; empty if absent."""
-    stack = [(root, [root])]
-    while stack:
-        node, path = stack.pop()
+def _visible_images(root: _Node) -> Iterator[tuple]:
+    """``(img, path)`` for each visible image under ``root``, ``path`` running from
+    ``root`` (included) to the image's parent; one shared walk, so a container with
+    many images costs one pass."""
+    path = [root]
+
+    def walk(node):
         for child in node.children:
-            if child is target:
-                return path
-            if isinstance(child, _Node):
-                stack.append((child, path + [child]))
-    return []
+            if isinstance(child, _Node) and not _is_hidden(child):
+                if child.tag == "img":
+                    yield child, list(path)
+                path.append(child)
+                yield from walk(child)
+                path.pop()
+
+    yield from walk(root)
 
 
 #: Substack components that are not prose (tweets, linked posts, players, polls): one
 #: embed each. Named, not matched by suffix: prose also comes in components.
 _COMPONENT_EMBED = re.compile(
-    r"Twitter|Tweet|Bluesky|Instagram|TikTok|Threads|Youtube|Vimeo|Spotify|Soundcloud"
-    r"|Poll|Embed$"
+    r"^(Twitter|Tweet|Bluesky|Instagram|TikTok|Threads|Youtube|Vimeo|Spotify|Soundcloud"
+    r"|Poll)|Embed$"
 )
 
 
 def _component_embed(node: _Node, base: str) -> Optional[dict]:
-    """A Substack component (``data-component-name``) that is not prose, as one embed."""
+    """A Substack component (``data-component-name``) that is not prose, as one embed.
+
+    The name may sit on an outer ``a`` (its ``href`` the link) with the ``data-attrs``
+    on an inner element, so both are looked for in the subtree."""
     name = node.attrs.get("data-component-name") or ""
     if not _COMPONENT_EMBED.search(name):
         return None
+    holder = (
+        node
+        if node.attrs.get("data-attrs")
+        else node.find(lambda n: n.attrs.get("data-attrs"))
+    )
     try:
-        attrs = json.loads(node.attrs.get("data-attrs") or "{}")
+        attrs = json.loads((holder.attrs.get("data-attrs") if holder else None) or "{}")
     except ValueError:
         attrs = {}
     attrs = attrs if isinstance(attrs, dict) else {}
-    url = next(
+    media = node.find(lambda n: n.tag in (*_EMBEDS, "source") and n.attrs.get("src"))
+    anchor = node.find(lambda n: n.tag == "a" and n.attrs.get("href"))
+    candidates = [
+        *(attrs.get(k) for k in ("url", "canonical_url", "href")),
+        node.attrs.get("href"),
+        node.attrs.get("src"),
+        media.attrs.get("src") if media else None,
+        anchor.attrs.get("href") if anchor else None,
+    ]
+    src = next(
         (
-            attrs[k]
-            for k in ("url", "canonical_url", "href")
-            if isinstance(attrs.get(k), str)
+            safe
+            for c in candidates
+            if isinstance(c, str) and c.strip()
+            for safe in [_safe_href(c, base)]
+            if safe
         ),
-        None,
-    ) or next(
-        (n.attrs["href"] for n in node.walk() if n.tag == "a" and n.attrs.get("href")),
         None,
     )
     heading = node.find(lambda n: n.tag in _HEADINGS)  # a linked post's title
@@ -284,12 +305,10 @@ def _component_embed(node: _Node, base: str) -> Optional[dict]:
         ),
         _text_of(heading) if heading else "",
     )
-    return {
-        "kind": "embed",
-        "tag": name,
-        "src": _safe_href(url, base) if url else None,
-        "text": _clean(text),
-    }
+    return {"kind": "embed", "tag": name, "src": src, "text": _clean(text)}
+
+
+_SRCSET = re.compile(r"(\S+)(?:\s+(\d+(?:\.\d+)?)[wx])?\s*(?:,|$)")
 
 
 def _image_source(img: _Node, attrs: dict) -> str:
@@ -303,14 +322,12 @@ def _image_source(img: _Node, attrs: dict) -> str:
     ):
         if isinstance(value, str) and value.strip() and not value.startswith("data:"):
             return value.strip()
-    candidates = []
-    for part in (img.attrs.get("srcset") or img.attrs.get("data-srcset") or "").split(
-        ","
-    ):
-        bits = part.split()
-        if bits and not bits[0].startswith("data:"):
-            width = _number(bits[1].rstrip("wx")) if len(bits) > 1 else 0
-            candidates.append((width or 0, bits[0]))
+    srcset = img.attrs.get("srcset") or img.attrs.get("data-srcset") or ""
+    candidates = [  # a URL may hold commas (CDN options): only ", " or "<size>," ends one
+        (float(size or 0), url)
+        for url, size in _SRCSET.findall(srcset)
+        if not url.startswith("data:")
+    ]
     return max(candidates)[1] if candidates else ""
 
 
@@ -421,7 +438,16 @@ def _text_block(kind: str, node: _Node, base: str) -> Optional[dict]:
     return block
 
 
-def _image(img: _Node, container: _Node, base: str) -> Optional[dict]:
+def _image(
+    img: _Node,
+    container: _Node,
+    base: str,
+    *,
+    path: Optional[list] = None,
+    alone: bool = True,
+) -> Optional[dict]:
+    """An image item. ``path``: the nodes from ``container`` to the image's parent;
+    ``alone``: whether it is the container's only image (so the container's caption is its)."""
     attrs = {}
     try:
         loaded = json.loads(img.attrs.get("data-attrs") or "{}")
@@ -433,7 +459,7 @@ def _image(img: _Node, container: _Node, base: str) -> Optional[dict]:
     src = original_image_url(_image_source(img, attrs))
     if not src:
         return None
-    path = _path_to(container, img) or [container]
+    path = path or [container]
     # its own figure (a gallery or a list holds several), else the container if it is alone there
     own = next(
         (
@@ -443,7 +469,6 @@ def _image(img: _Node, container: _Node, base: str) -> Optional[dict]:
         ),
         None,
     )
-    alone = sum(1 for n in _visible(container) if n.tag == "img") <= 1
     scope = own or (container if alone else None)
     caption_node = scope.find(lambda n: n.tag == "figcaption") if scope else None
     link = next(
@@ -479,8 +504,12 @@ def _number(value) -> Optional[int]:
 def _images_in(
     node: _Node, base: str, *, container: Optional[_Node] = None
 ) -> Iterator[dict]:
-    for img in (n for n in _visible(node) if n.tag == "img"):
-        block = _image(img, container or node, base)
+    container = container or node
+    found = list(_visible_images(node))
+    for img, path in found:
+        if container is not node:  # the path starts at the container
+            path = path[path.index(container) :] if container in path else [container]
+        block = _image(img, container, base, path=path, alone=len(found) <= 1)
         if block:
             yield block
 
@@ -533,6 +562,16 @@ def _paragraph_parts(node: _Node, base: str) -> Iterator[dict]:
     yield from flush()
 
 
+def _list_items(lst: _Node) -> Iterator[_Node]:
+    """A list's own ``li``, through wrappers (``div``, ``span``), not into nested lists."""
+    for child in lst.children:
+        if isinstance(child, _Node) and not _is_hidden(child):
+            if child.tag == "li":
+                yield child
+            elif child.tag not in ("ul", "ol"):
+                yield from _list_items(child)
+
+
 def _table(node: _Node) -> Optional[dict]:
     rows = [
         [
@@ -578,7 +617,8 @@ def _blocks(node: _Node, base: str) -> Iterator[dict]:
         tag = child.tag
         embed = _component_embed(child, base)
         if embed:
-            yield embed
+            if embed["src"] or embed["text"]:  # an empty one is chrome
+                yield embed
         elif tag in _HEADINGS:
             block = _text_block("heading", child, base)
             if block:
@@ -589,8 +629,7 @@ def _blocks(node: _Node, base: str) -> Iterator[dict]:
         elif tag in ("ul", "ol"):
             entries = [  # its own items: a nested list stays inside its parent item
                 e
-                for li in child.children
-                if isinstance(li, _Node) and li.tag == "li"
+                for li in _list_items(child)
                 for e in [_text_block("item", li, base)]
                 if e
             ]

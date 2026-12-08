@@ -391,9 +391,10 @@ def test_title_prefers_the_post_title_then_metadata_over_any_h1():
 
 def test_a_substack_tweet_or_linked_post_is_one_embed_not_its_chrome():
     attrs = '{"url": "https://x.com/a/status/1", "full_text": "Hello world"}'
-    body = (
-        f"<p>Before</p><div class='tweet' data-component-name='Twitter2ToDOM' data-attrs='{attrs}'>"
-        "<img src='https://x.org/avatar.png' width='40'><p>Hello world</p><p>15 Replies · 25 Reposts</p></div>"
+    body = (  # as Substack serves it: the name on the link, the data on the div inside
+        "<p>Before</p><a data-component-name='Twitter2ToDOM' href='https://x.com/a/status/1'>"
+        f"<div class='tweet' data-attrs='{attrs}'>"
+        "<img src='https://x.org/avatar.png' width='40'><p>Hello world</p><p>15 Replies · 25 Reposts</p></div></a>"
         "<div data-component-name='DigestPostEmbed'><a href='https://y.substack.com/p/z'><h4>Linked title</h4>Read full story</a></div>"
     )
     items = _items(body)
@@ -456,3 +457,28 @@ def test_an_embed_with_text_renders_as_a_quote_and_its_link():
         "> Hi \\*there\\*" in post.to_markdown()
         and "<https://x.com/a/status/1>" in post.to_markdown()
     )
+
+
+def test_a_player_component_keeps_its_player_url_and_an_empty_one_is_dropped():
+    yt = (
+        "<div data-component-name='Youtube2ToDOM' data-attrs='{\"videoId\": \"X\"}'><div>"
+        "<iframe src='https://www.youtube-nocookie.com/embed/X'></iframe></div></div>"
+        "<div data-component-name='PollToDOM'></div><p>after</p>"
+    )
+    items = _items(yt)
+    assert [(i["kind"], i.get("src")) for i in items] == [
+        ("embed", "https://www.youtube-nocookie.com/embed/X"),
+        ("paragraph", None),
+    ]
+
+
+def test_list_items_inside_wrappers_are_kept():
+    items = _items("<ul><div><li>alpha</li><li>beta</li></div></ul><ul><span><li>s1</li></span><li>s2</li></ul>")
+    assert [[e["text"] for e in i["items"]] for i in items] == [["alpha", "beta"], ["s1", "s2"]]
+
+
+def test_srcset_urls_may_hold_commas():
+    cdn = "https://substackcdn.com/image/fetch/w_{w},c_limit,f_auto/https%3A%2F%2Fb.s3.amazonaws.com%2Fa.png"
+    body = f"<figure><img srcset='{cdn.format(w=424)} 424w, {cdn.format(w=848)} 848w'></figure>"
+    assert _items(body)[0]["src"] == "https://b.s3.amazonaws.com/a.png"
+    assert _items("<figure><img srcset='/a.png 1x,/b.png 2x'></figure>")[0]["src"] == "https://x.org/b.png"
