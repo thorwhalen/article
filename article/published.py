@@ -17,7 +17,8 @@ links. :func:`fetch_published` fetches the page and :func:`parse_published` read
 - ``footnote``: ``id``, ``text``, ``markdown``, ``links``;
 - ``table``: ``rows`` (lists of cell texts); ``embed``: ``tag``, ``src`` (an iframe,
   video or audio, which a reader cannot turn into text; or a Substack component such
-  as a tweet or a linked post, with its ``text``);
+  as a tweet or a linked post, with its ``text``, a quoted tweet's ``quote``
+  (``{"text", "author"}``) and its ``photos`` (``[{"src", "alt"}]``));
 - ``code``: ``text``; ``divider``.
 
 :meth:`PublishedPost.to_markdown` renders the items as the Markdown that
@@ -278,7 +279,11 @@ def _component_embed(node: _Node, base: str) -> Optional[dict]:
         attrs = {}
     attrs = attrs if isinstance(attrs, dict) else {}
     media = node.find(lambda n: n.tag in (*_EMBEDS, "source") and n.attrs.get("src"))
-    anchor = node.find(lambda n: n.tag == "a" and n.attrs.get("href"))
+    anchors = [n for n in node.walk() if n.tag == "a" and n.attrs.get("href")]
+    # a post's own link before a profile link (a tweet's author)
+    anchor = next((a for a in anchors if "/status/" in a.attrs["href"]), None) or next(
+        iter(anchors), None
+    )
     candidates = [
         *(attrs.get(k) for k in ("url", "canonical_url", "href")),
         node.attrs.get("href"),
@@ -303,9 +308,32 @@ def _component_embed(node: _Node, base: str) -> Optional[dict]:
             for k in ("full_text", "text", "title")
             if isinstance(attrs.get(k), str)
         ),
-        _text_of(heading) if heading else "",
+        _text_of(heading) if heading else ("" if attrs else _text_of(node)),
     )
-    return {"kind": "embed", "tag": name, "src": src, "text": _clean(text)}
+    embed = {"kind": "embed", "tag": name, "src": src, "text": _paragraphs(text)}
+    quoted = attrs.get("quoted_tweet")
+    if isinstance(quoted, dict) and isinstance(quoted.get("full_text"), str):
+        embed["quote"] = {
+            "text": _paragraphs(quoted["full_text"]),
+            "author": quoted.get("username")
+            if isinstance(quoted.get("username"), str)
+            else None,
+        }
+    photos = [
+        {
+            "src": safe,
+            "alt": p.get("alt_text") if isinstance(p.get("alt_text"), str) else "",
+        }
+        for p in attrs.get("photos") or []
+        if isinstance(p, dict)
+        for url in [p.get("img_url") or p.get("url") or p.get("src")]
+        if isinstance(url, str)
+        for safe in [_safe_href(url, base)]
+        if safe
+    ]
+    if photos:
+        embed["photos"] = photos
+    return embed
 
 
 _SRCSET = re.compile(r"(\S+)(?:\s+(\d+(?:\.\d+)?)[wx])?\s*(?:,|$)")
@@ -426,6 +454,11 @@ def _clean(text: str) -> str:
     return re.sub(r"[ \t]+", " ", re.sub(r"\s*\n\s*", "\n", text)).strip()
 
 
+def _paragraphs(text: str) -> str:
+    """Like :func:`_clean`, but a blank line between paragraphs is kept."""
+    return "\n\n".join(p for p in (_clean(b) for b in re.split(r"\n\s*\n", text)) if p)
+
+
 def _text_block(kind: str, node: _Node, base: str) -> Optional[dict]:
     links, refs = [], []
     plain, md = _inline(node, base, links, refs)
@@ -445,6 +478,7 @@ def _image(
     *,
     path: Optional[list] = None,
     alone: bool = True,
+    found: Optional[dict] = None,
 ) -> Optional[dict]:
     """An image item. ``path``: the nodes from ``container`` to the image's parent;
     ``alone``: whether it is the container's only image (so the container's caption is its)."""
@@ -470,17 +504,23 @@ def _image(
         None,
     )
     scope = own or (container if alone else None)
-    caption_node = scope.find(lambda n: n.tag == "figcaption") if scope else None
+    found = (
+        {} if found is None else found
+    )  # a scope's caption and image link, looked up once
+    if scope is not None and id(scope) not in found:
+        found[id(scope)] = (
+            scope.find(lambda n: n.tag == "figcaption"),
+            scope.find(
+                lambda n: (
+                    n.tag == "a" and "image-link" in n.classes and n.attrs.get("href")
+                )
+            ),
+        )
+    caption_node, image_link = found[id(scope)] if scope is not None else (None, None)
     link = next(
         (n for n in reversed(path) if n.tag == "a" and n.attrs.get("href")), None
     )
-    link = link or (
-        scope.find(
-            lambda n: n.tag == "a" and "image-link" in n.classes and n.attrs.get("href")
-        )
-        if scope
-        else None
-    )
+    link = link or image_link
     alt = attrs.get("alt") if isinstance(attrs.get("alt"), str) else ""
     return {
         "kind": "image",
@@ -505,11 +545,14 @@ def _images_in(
     node: _Node, base: str, *, container: Optional[_Node] = None
 ) -> Iterator[dict]:
     container = container or node
-    found = list(_visible_images(node))
-    for img, path in found:
+    images = list(_visible_images(node))
+    scopes: dict = {}
+    for img, path in images:
         if container is not node:  # the path starts at the container
             path = path[path.index(container) :] if container in path else [container]
-        block = _image(img, container, base, path=path, alone=len(found) <= 1)
+        block = _image(
+            img, container, base, path=path, alone=len(images) <= 1, found=scopes
+        )
         if block:
             yield block
 
@@ -563,12 +606,13 @@ def _paragraph_parts(node: _Node, base: str) -> Iterator[dict]:
 
 
 def _list_items(lst: _Node) -> Iterator[_Node]:
-    """A list's own ``li``, through wrappers (``div``, ``span``), not into nested lists."""
+    """A list's own ``li``, through wrappers (``div``, ``span``, a stray inner list);
+    an ``li``'s own sub-list stays in that item."""
     for child in lst.children:
         if isinstance(child, _Node) and not _is_hidden(child):
             if child.tag == "li":
                 yield child
-            elif child.tag not in ("ul", "ol"):
+            else:  # a wrapper, or a list put straight into a list (pasted HTML)
                 yield from _list_items(child)
 
 
@@ -790,17 +834,26 @@ class PublishedPost:
                     f"![{item['alt'].replace(']', chr(92) + ']')}](<{target}>{title})"
                 )
             elif kind == "embed":
-                text = item.get("text") or ""
-                quoted = "\n".join(
-                    f"> {_escape(line)}" for line in text.splitlines() if line
-                )
-                out.append(
-                    "\n\n".join(
-                        p
-                        for p in (quoted, f"<{item['src']}>" if item.get("src") else "")
-                        if p
+
+                def quote(text, depth=1):
+                    mark = "> " * depth
+                    return "\n".join(
+                        f"{mark}{_escape(line)}" if line else mark.rstrip()
+                        for line in text.splitlines()
                     )
-                )
+
+                parts = [quote(item["text"])] if item.get("text") else []
+                inner = item.get("quote")
+                if inner and inner.get("text"):
+                    who = f"@{inner['author']}: " if inner.get("author") else ""
+                    parts.append(quote(who + inner["text"], 2))
+                parts += [
+                    f"![{p['alt'].replace(']', chr(92) + ']')}](<{p['src']}>)"
+                    for p in item.get("photos") or []
+                ]
+                if item.get("src"):
+                    parts.append(f"<{item['src']}>")
+                out.append("\n\n".join(parts))
             elif kind == "footnote":
                 out.append(f"[^{item['id']}]: {item['markdown'].replace(chr(10), ' ')}")
         return "\n\n".join(out) + "\n"

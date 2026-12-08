@@ -482,3 +482,26 @@ def test_srcset_urls_may_hold_commas():
     body = f"<figure><img srcset='{cdn.format(w=424)} 424w, {cdn.format(w=848)} 848w'></figure>"
     assert _items(body)[0]["src"] == "https://b.s3.amazonaws.com/a.png"
     assert _items("<figure><img srcset='/a.png 1x,/b.png 2x'></figure>")[0]["src"] == "https://x.org/b.png"
+
+
+def test_a_tweet_keeps_its_quoted_tweet_photos_and_paragraphs():
+    attrs = (
+        '{"url": "https://x.com/a/status/1", "full_text": "First.\\n\\nSecond.",'
+        ' "quoted_tweet": {"full_text": "Quoted words", "username": "b"},'
+        ' "photos": [{"img_url": "https://pbs.twimg.com/media/P.jpg", "alt_text": "a chart"}]}'
+    )
+    post = parse_published(
+        "<html><body><article><a data-component-name='Twitter2ToDOM' href='https://x.com/a/status/1'>"
+        f"<div data-attrs='{attrs}'><a href='https://x.com/a'>@a</a></div></a></article></body></html>"
+    )
+    embed = post.items[0]
+    assert embed["quote"] == {"text": "Quoted words", "author": "b"}
+    assert embed["photos"] == [{"src": "https://pbs.twimg.com/media/P.jpg", "alt": "a chart"}]
+    md = post.to_markdown()
+    assert "> First.\n>\n> Second." in md and "> > @b: Quoted words" in md
+    assert "![a chart](<https://pbs.twimg.com/media/P.jpg>)" in md
+
+
+def test_a_list_put_straight_into_a_list_keeps_its_items():
+    items = _items("<ul><li>a</li><ul><li>a1</li><li>a2</li></ul><li>b</li></ul>")
+    assert [e["text"] for e in items[0]["items"]] == ["a", "a1", "a2", "b"]
