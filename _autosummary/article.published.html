@@ -162,7 +162,9 @@ links. <a class="reference internal" href="#article.published.fetch_published" t
 <code class="docutils literal notranslate"><span class="pre">None</span></code>), <code class="docutils literal notranslate"><span class="pre">local_file</span></code> (when <code class="docutils literal notranslate"><span class="pre">assets_dir</span></code> was given);</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">footnote</span></code>: <code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">text</span></code>, <code class="docutils literal notranslate"><span class="pre">markdown</span></code>, <code class="docutils literal notranslate"><span class="pre">links</span></code>;</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">table</span></code>: <code class="docutils literal notranslate"><span class="pre">rows</span></code> (lists of cell texts); <code class="docutils literal notranslate"><span class="pre">embed</span></code>: <code class="docutils literal notranslate"><span class="pre">tag</span></code>, <code class="docutils literal notranslate"><span class="pre">src</span></code> (an iframe,
-video or audio, which a reader cannot turn into text);</p></li>
+video or audio, which a reader cannot turn into text; or a Substack component such
+as a tweet or a linked post, with its <code class="docutils literal notranslate"><span class="pre">text</span></code>, <code class="docutils literal notranslate"><span class="pre">author</span></code> and <code class="docutils literal notranslate"><span class="pre">name</span></code>, its
+<code class="docutils literal notranslate"><span class="pre">photos</span></code> (<code class="docutils literal notranslate"><span class="pre">[{&quot;src&quot;,</span> <span class="pre">&quot;alt&quot;}]</span></code>) and a quoted post’s <code class="docutils literal notranslate"><span class="pre">quote</span></code> (the same fields));</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">code</span></code>: <code class="docutils literal notranslate"><span class="pre">text</span></code>; <code class="docutils literal notranslate"><span class="pre">divider</span></code>.</p></li>
 </ul>
 <p><a class="reference internal" href="#article.published.PublishedPost.to_markdown" title="article.published.PublishedPost.to_markdown"><code class="xref py py-meth docutils literal notranslate"><span class="pre">PublishedPost.to_markdown()</span></code></a> renders the items as the Markdown that
@@ -340,7 +342,7 @@ Substack’s markup, or any <code class="docutils literal notranslate"><span cla
     </div>
   </div>
 </footer>
-      <script src="../_static/documentation_options.js?v=ca7ad2ea"></script>
+      <script src="../_static/documentation_options.js?v=22607128"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

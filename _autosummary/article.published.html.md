@@ -18,7 +18,9 @@ links. [`fetch_published()`](#article.published.fetch_published) fetches the pag
   `None`), `local_file` (when `assets_dir` was given);
 - `footnote`: `id`, `text`, `markdown`, `links`;
 - `table`: `rows` (lists of cell texts); `embed`: `tag`, `src` (an iframe,
-  video or audio, which a reader cannot turn into text);
+  video or audio, which a reader cannot turn into text; or a Substack component such
+  as a tweet or a linked post, with its `text`, `author` and `name`, its
+  `photos` (`[{"src", "alt"}]`) and a quoted post’s `quote` (the same fields));
 - `code`: `text`; `divider`.
 
 [`PublishedPost.to_markdown()`](#article.published.PublishedPost.to_markdown) renders the items as the Markdown that

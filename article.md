@@ -1,4 +1,4 @@
-> built 2026-12-06 07:16 UTC from 1f7466f (main) · article 0.1.7. Details: build_info.json
+> built 2026-12-08 18:02 UTC from e61ecb4 (main) · article 0.1.8. Details: build_info.json
 
 # index.html.md
 
@@ -2106,7 +2106,9 @@ links. [`fetch_published()`](_autosummary/article.published.html.md#article.publ
   `None`), `local_file` (when `assets_dir` was given);
 - `footnote`: `id`, `text`, `markdown`, `links`;
 - `table`: `rows` (lists of cell texts); `embed`: `tag`, `src` (an iframe,
-  video or audio, which a reader cannot turn into text);
+  video or audio, which a reader cannot turn into text; or a Substack component such
+  as a tweet or a linked post, with its `text`, `author` and `name`, its
+  `photos` (`[{"src", "alt"}]`) and a quoted post’s `quote` (the same fields));
 - `code`: `text`; `divider`.
 
 [`PublishedPost.to_markdown()`](_autosummary/article.published.html.md#article.published.PublishedPost.to_markdown) renders the items as the Markdown that
@@ -2562,18 +2564,18 @@ Current UTC time as an ISO-8601 string (clock injectable for tests).
 
 # About this build
 
-This documentation was built on **2026-12-06 07:16 UTC** from commit <a href="https://github.com/thorwhalen/article/commit/1f7466faeead348e264d6d4946e1b81cc93a8bc4"><code>1f7466f</code></a> on branch <code>main</code>, for **article 0.1.7** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-08 18:02 UTC** from commit <a href="https://github.com/thorwhalen/article/commit/e61ecb4690cc0975e7fb834f25af0050f6d2374d"><code>e61ecb4</code></a> on branch <code>main</code>, for **article 0.1.8** (from <code>pyproject.toml</code>).
 
 #### WARNING
 The documentation and the package may be misaligned:
 
-- The documented version (0.1.7) is behind the latest release on PyPI (0.1.8): `pip install article` gives newer code than these docs describe.
+- The documented version (0.1.8) is behind the latest release on PyPI (0.1.9): `pip install article` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                                                                                                                                           |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/thorwhalen/article/commit/1f7466faeead348e264d6d4946e1b81cc93a8bc4"><code>1f7466faeead348e264d6d4946e1b81cc93a8bc4</code></a> |
+| Commit              | <a href="https://github.com/thorwhalen/article/commit/e61ecb4690cc0975e7fb834f25af0050f6d2374d"><code>e61ecb4690cc0975e7fb834f25af0050f6d2374d</code></a> |
 | Branch              | <code>main</code>                                                                                                                                         |
 | Tags at this commit | none                                                                                                                                                      |
 | Working tree        | clean                                                                                                                                                     |
@@ -2584,9 +2586,9 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>thorwhalen/article</code>                                                            |
-| Run          | <a href="https://github.com/thorwhalen/article/actions/runs/47621871873">47621871873</a>   |
+| Run          | <a href="https://github.com/thorwhalen/article/actions/runs/48125083166">48125083166</a>   |
 | Ref          | <code>refs/heads/main</code>                                                               |
-| Event commit | <code>1f7466faeead348e264d6d4946e1b81cc93a8bc4</code> (in the history of the built commit) |
+| Event commit | <code>e61ecb4690cc0975e7fb834f25af0050f6d2374d</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -2611,13 +2613,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/article/0.1.8/">0.1.8</a>, newer than the documented version (0.1.7).
+Latest release: <a href="https://pypi.org/project/article/0.1.9/">0.1.9</a>, newer than the documented version (0.1.8).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/article && cd article
-git checkout 1f7466faeead348e264d6d4946e1b81cc93a8bc4
+git checkout e61ecb4690cc0975e7fb834f25af0050f6d2374d
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-06T07:16:03Z",
+  "built_at": "2026-12-08T18:02:13Z",
   "package": {
     "name": "article",
-    "version": "0.1.7",
+    "version": "0.1.8",
     "display_name": "article",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "1f7466faeead348e264d6d4946e1b81cc93a8bc4",
-    "short_commit": "1f7466f",
+    "commit": "e61ecb4690cc0975e7fb834f25af0050f6d2374d",
+    "short_commit": "e61ecb4",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/article",
-    "commit_url": "https://github.com/thorwhalen/article/commit/1f7466faeead348e264d6d4946e1b81cc93a8bc4",
+    "commit_url": "https://github.com/thorwhalen/article/commit/e61ecb4690cc0975e7fb834f25af0050f6d2374d",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/article",
-    "sha": "1f7466faeead348e264d6d4946e1b81cc93a8bc4",
+    "sha": "e61ecb4690cc0975e7fb834f25af0050f6d2374d",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "47621871873",
-    "run_url": "https://github.com/thorwhalen/article/actions/runs/47621871873",
+    "run_id": "48125083166",
+    "run_url": "https://github.com/thorwhalen/article/actions/runs/48125083166",
     "server_url": "https://github.com"
   },
   "tools": {
@@ -60,16 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.8",
+    "latest": "0.1.9",
     "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/article && cd article\ngit checkout 1f7466faeead348e264d6d4946e1b81cc93a8bc4\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/article && cd article\ngit checkout e61ecb4690cc0975e7fb834f25af0050f6d2374d\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": false,
     "notes": [
-      "The documented version (0.1.7) is behind the latest release on PyPI (0.1.8): `pip install article` gives newer code than these docs describe."
+      "The documented version (0.1.8) is behind the latest release on PyPI (0.1.9): `pip install article` gives newer code than these docs describe."
     ]
   }
 }
