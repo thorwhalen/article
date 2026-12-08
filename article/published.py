@@ -17,8 +17,8 @@ links. :func:`fetch_published` fetches the page and :func:`parse_published` read
 - ``footnote``: ``id``, ``text``, ``markdown``, ``links``;
 - ``table``: ``rows`` (lists of cell texts); ``embed``: ``tag``, ``src`` (an iframe,
   video or audio, which a reader cannot turn into text; or a Substack component such
-  as a tweet or a linked post, with its ``text``, a quoted tweet's ``quote``
-  (``{"text", "author"}``) and its ``photos`` (``[{"src", "alt"}]``));
+  as a tweet or a linked post, with its ``text``, ``author`` and ``name``, its
+  ``photos`` (``[{"src", "alt"}]``) and a quoted post's ``quote`` (the same fields));
 - ``code``: ``text``; ``divider``.
 
 :meth:`PublishedPost.to_markdown` renders the items as the Markdown that
@@ -48,6 +48,7 @@ an ``error`` field and the rest carry on. Links with a scheme other than ``http`
 from __future__ import annotations
 
 import ipaddress
+import html
 import json
 import re
 import socket
@@ -301,39 +302,82 @@ def _component_embed(node: _Node, base: str) -> Optional[dict]:
         ),
         None,
     )
-    heading = node.find(lambda n: n.tag in _HEADINGS)  # a linked post's title
-    text = next(
-        (
-            attrs[k]
-            for k in ("full_text", "text", "title")
-            if isinstance(attrs.get(k), str)
-        ),
-        _text_of(heading) if heading else ("" if attrs else _text_of(node)),
-    )
-    embed = {"kind": "embed", "tag": name, "src": src, "text": _paragraphs(text)}
+    if not attrs:  # a linked-post card: its visible title, byline and cover
+        embed = {
+            "kind": "embed",
+            "tag": name,
+            "src": src,
+            "text": _paragraphs(
+                "\n\n".join(
+                    line
+                    for line in _block_lines(node).splitlines()
+                    if line.strip() not in _CARD_CHROME
+                )
+            ),
+        }
+        covers = [
+            {"src": safe, "alt": (img.attrs.get("alt") or "").strip()}
+            for img, _ in _visible_images(node)
+            for safe in [_safe_href(_image_source(img, {}), base)]
+            if safe
+        ]
+        if covers:
+            embed["photos"] = covers
+        return embed
+    embed = {"kind": "embed", "tag": name, "src": src, **_post_fields(attrs, base)}
     quoted = attrs.get("quoted_tweet")
     if isinstance(quoted, dict) and isinstance(quoted.get("full_text"), str):
-        embed["quote"] = {
-            "text": _paragraphs(quoted["full_text"]),
-            "author": quoted.get("username")
-            if isinstance(quoted.get("username"), str)
-            else None,
-        }
-    photos = [
-        {
-            "src": safe,
-            "alt": p.get("alt_text") if isinstance(p.get("alt_text"), str) else "",
-        }
-        for p in attrs.get("photos") or []
-        if isinstance(p, dict)
-        for url in [p.get("img_url") or p.get("url") or p.get("src")]
-        if isinstance(url, str)
-        for safe in [_safe_href(url, base)]
-        if safe
-    ]
-    if photos:
-        embed["photos"] = photos
+        embed["quote"] = _post_fields(quoted, base)
     return embed
+
+
+def _block_lines(node: _Node) -> str:
+    """``node``'s visible text with a line break after each block element."""
+    out = []
+    for child in node.children:
+        if isinstance(child, str):
+            out.append(child)
+        elif not _is_hidden(child):
+            out.append(_block_lines(child))
+            if child.tag in _BLOCK_TAGS or child.tag in _HEADINGS or child.tag == "div":
+                out.append("\n")
+    return "".join(out)
+
+
+#: Lines of a linked-post card that are its chrome, not its content.
+_CARD_CHROME = {"Read full story", "·", ""}
+
+
+def _post_fields(attrs: dict, base: str) -> dict:
+    """A tweet's (or quoted tweet's) text, author, name and photos from its
+    ``data-attrs``; the text is HTML-unescaped (Twitter escapes ``&``, ``<``, ``>``)."""
+
+    def string(key):
+        value = attrs.get(key)
+        return html.unescape(value) if isinstance(value, str) else ""
+
+    text = next((string(k) for k in ("full_text", "text", "title") if string(k)), "")
+    photos = attrs.get("photos")
+    fields = {
+        "text": _paragraphs(text),
+        "author": string("username") or None,
+        "name": string("name") or None,
+        "photos": [
+            {
+                "src": safe,
+                "alt": html.unescape(p.get("alt_text") or "")
+                if isinstance(p.get("alt_text"), str)
+                else "",
+            }
+            for p in (photos if isinstance(photos, list) else [])
+            if isinstance(p, dict)
+            for url in [p.get("img_url") or p.get("url") or p.get("src")]
+            if isinstance(url, str)
+            for safe in [_safe_href(url, base)]
+            if safe
+        ],
+    }
+    return {k: v for k, v in fields.items() if v}
 
 
 _SRCSET = re.compile(r"(\S+)(?:\s+(\d+(?:\.\d+)?)[wx])?\s*(?:,|$)")
@@ -834,29 +878,45 @@ class PublishedPost:
                     f"![{item['alt'].replace(']', chr(92) + ']')}](<{target}>{title})"
                 )
             elif kind == "embed":
-
-                def quote(text, depth=1):
-                    mark = "> " * depth
-                    return "\n".join(
-                        f"{mark}{_escape(line)}" if line else mark.rstrip()
-                        for line in text.splitlines()
-                    )
-
-                parts = [quote(item["text"])] if item.get("text") else []
-                inner = item.get("quote")
-                if inner and inner.get("text"):
-                    who = f"@{inner['author']}: " if inner.get("author") else ""
-                    parts.append(quote(who + inner["text"], 2))
-                parts += [
-                    f"![{p['alt'].replace(']', chr(92) + ']')}](<{p['src']}>)"
-                    for p in item.get("photos") or []
-                ]
-                if item.get("src"):
-                    parts.append(f"<{item['src']}>")
-                out.append("\n\n".join(parts))
+                out.append(_embed_markdown(item))
             elif kind == "footnote":
                 out.append(f"[^{item['id']}]: {item['markdown'].replace(chr(10), ' ')}")
         return "\n\n".join(out) + "\n"
+
+
+def _embed_markdown(item: dict) -> str:
+    """An embed as Markdown: its post as a quote (``**Name** @user:`` first), a quoted
+    post as a nested quote, photos as images, then its link."""
+
+    def quote(post: dict, depth: int) -> list:
+        mark = "> " * depth
+        who = " ".join(
+            w
+            for w in (
+                f"**{_escape(post['name'])}**" if post.get("name") else "",
+                f"@{_escape(post['author'])}" if post.get("author") else "",
+            )
+            if w
+        )
+        body = [
+            f"{mark}{_line_start_safe(_escape(line))}" if line else mark.rstrip()
+            for line in (post.get("text") or "").splitlines()
+        ]
+        head = [f"{mark}{who}:" if body else f"{mark}{who}"] if who else []
+        block = ["\n".join(head + body)] if head or body else []
+        return block + [
+            f"{mark}![{_alt(p['alt'])}](<{p['src']}>)" for p in post.get("photos") or []
+        ]
+
+    def _alt(alt: str) -> str:  # one line, and nothing that ends the brackets early
+        return " ".join(alt.split()).replace("\\", "\\\\").replace("]", "\\]")
+
+    parts = quote(item, 1)
+    if item.get("quote"):
+        parts += quote(item["quote"], 2)
+    if item.get("src"):
+        parts.append(f"<{item['src']}>")
+    return "\n\n".join(parts)
 
 
 def _line_start_safe(markdown: str) -> str:

@@ -486,22 +486,36 @@ def test_srcset_urls_may_hold_commas():
 
 def test_a_tweet_keeps_its_quoted_tweet_photos_and_paragraphs():
     attrs = (
-        '{"url": "https://x.com/a/status/1", "full_text": "First.\\n\\nSecond.",'
+        '{"url": "https://x.com/a/status/1", "full_text": "First R&amp;amp;D.\\n\\n# Second.",'
+        ' "username": "a", "name": "Ann",'
         ' "quoted_tweet": {"full_text": "Quoted words", "username": "b"},'
-        ' "photos": [{"img_url": "https://pbs.twimg.com/media/P.jpg", "alt_text": "a chart"}]}'
+        ' "photos": [{"img_url": "https://pbs.twimg.com/media/P.jpg", "alt_text": "a ] chart\\n\\nwith notes"}]}'
     )
     post = parse_published(
         "<html><body><article><a data-component-name='Twitter2ToDOM' href='https://x.com/a/status/1'>"
         f"<div data-attrs='{attrs}'><a href='https://x.com/a'>@a</a></div></a></article></body></html>"
     )
     embed = post.items[0]
+    assert embed["text"] == "First R&D.\n\n# Second." and (embed["author"], embed["name"]) == ("a", "Ann")
     assert embed["quote"] == {"text": "Quoted words", "author": "b"}
-    assert embed["photos"] == [{"src": "https://pbs.twimg.com/media/P.jpg", "alt": "a chart"}]
+    assert embed["photos"][0]["src"] == "https://pbs.twimg.com/media/P.jpg"
     md = post.to_markdown()
-    assert "> First.\n>\n> Second." in md and "> > @b: Quoted words" in md
-    assert "![a chart](<https://pbs.twimg.com/media/P.jpg>)" in md
+    assert "> **Ann** @a:\n> First R&D.\n>\n> \\# Second." in md
+    assert "> > @b:\n> > Quoted words" in md
+    assert "> ![a \\] chart with notes](<https://pbs.twimg.com/media/P.jpg>)" in md
 
 
 def test_a_list_put_straight_into_a_list_keeps_its_items():
     items = _items("<ul><li>a</li><ul><li>a1</li><li>a2</li></ul><li>b</li></ul>")
     assert [e["text"] for e in items[0]["items"]] == ["a", "a1", "a2", "b"]
+
+
+def test_a_linked_post_card_keeps_its_byline_and_cover():
+    card = (
+        "<div data-component-name='DigestPostEmbed'><a href='https://y.substack.com/p/z'>"
+        "<img src='https://y.org/cover.jpg' alt='cover'><h4>Linked title</h4>"
+        "<div>Noah Smith · Aug 28</div><div>Read full story</div></a></div>"
+    )
+    embed = _items(card)[0]
+    assert embed["text"] == "Linked title\n\nNoah Smith · Aug 28"
+    assert embed["photos"] == [{"src": "https://y.org/cover.jpg", "alt": "cover"}]
