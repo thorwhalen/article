@@ -318,7 +318,7 @@ def _component_embed(node: _Node, base: str) -> Optional[dict]:
         covers = [
             {"src": safe, "alt": (img.attrs.get("alt") or "").strip()}
             for img, _ in _visible_images(node)
-            for safe in [_safe_href(_image_source(img, {}), base)]
+            for safe in [_safe_href(original_image_url(_image_source(img, {})), base)]
             if safe
         ]
         if covers:
@@ -373,7 +373,7 @@ def _post_fields(attrs: dict, base: str) -> dict:
             if isinstance(p, dict)
             for url in [p.get("img_url") or p.get("url") or p.get("src")]
             if isinstance(url, str)
-            for safe in [_safe_href(url, base)]
+            for safe in [_safe_href(original_image_url(url), base)]
             if safe
         ],
     }
@@ -705,7 +705,7 @@ def _blocks(node: _Node, base: str) -> Iterator[dict]:
         tag = child.tag
         embed = _component_embed(child, base)
         if embed:
-            if embed["src"] or embed["text"]:  # an empty one is chrome
+            if embed["src"] or embed.get("text") or embed.get("photos"):  # else chrome
                 yield embed
         elif tag in _HEADINGS:
             block = _text_block("heading", child, base)
@@ -874,9 +874,7 @@ class PublishedPost:
                     if item["caption"]
                     else ""
                 )
-                out.append(
-                    f"![{item['alt'].replace(']', chr(92) + ']')}](<{target}>{title})"
-                )
+                out.append(f"![{_md_alt(item['alt'])}](<{target}>{title})")
             elif kind == "embed":
                 out.append(_embed_markdown(item))
             elif kind == "footnote":
@@ -905,11 +903,9 @@ def _embed_markdown(item: dict) -> str:
         head = [f"{mark}{who}:" if body else f"{mark}{who}"] if who else []
         block = ["\n".join(head + body)] if head or body else []
         return block + [
-            f"{mark}![{_alt(p['alt'])}](<{p['src']}>)" for p in post.get("photos") or []
+            f"{mark}![{_md_alt(p['alt'])}](<{p['src']}>)"
+            for p in post.get("photos") or []
         ]
-
-    def _alt(alt: str) -> str:  # one line, and nothing that ends the brackets early
-        return " ".join(alt.split()).replace("\\", "\\\\").replace("]", "\\]")
 
     parts = quote(item, 1)
     if item.get("quote"):
@@ -919,8 +915,15 @@ def _embed_markdown(item: dict) -> str:
     return "\n\n".join(parts)
 
 
+def _md_alt(alt: str) -> str:
+    """An image's alt text for ``![alt](...)``: one line, brackets and backslashes escaped."""
+    return re.sub(r"([\\\[\]])", r"\\\1", " ".join(alt.split()))
+
+
 def _line_start_safe(markdown: str) -> str:
-    """Escape a paragraph's line starts that Markdown would read as a list, heading or quote."""
+    """Escape a paragraph's line starts that Markdown would read as a list, heading or
+    quote, or as a heading underline (a line of only ``-`` or ``=``)."""
+    markdown = re.sub(r"(?m)^(\s*)([-=])(?=[-=\s]*$)", r"\1\\\2", markdown)
     return re.sub(
         r"(?m)^(\s*)(\d+)([.)])(?=\s)",
         r"\1\2\\\3",

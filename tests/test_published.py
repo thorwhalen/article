@@ -519,3 +519,29 @@ def test_a_linked_post_card_keeps_its_byline_and_cover():
     embed = _items(card)[0]
     assert embed["text"] == "Linked title\n\nNoah Smith · Aug 28"
     assert embed["photos"] == [{"src": "https://y.org/cover.jpg", "alt": "cover"}]
+
+
+def test_components_without_text_do_not_break_the_page():
+    body = (
+        "<div data-component-name='PollToDOM' data-attrs='{\"id\": 123}'></div>"
+        "<div data-component-name='Youtube2ToDOM' data-attrs='{\"videoId\": \"abc\"}'><div></div></div>"
+        "<p>after</p>"
+    )
+    assert [i["kind"] for i in _items(body)] == ["paragraph"]
+
+
+def test_alt_text_with_brackets_and_a_rule_line_stay_safe_markdown():
+    cdn = "https://substackcdn.com/image/fetch/w_140,h_140,c_fill/https%3A%2F%2Fb.s3.amazonaws.com%2Fcover.jpg"
+    attrs = (
+        '{"url": "https://x.com/a/status/1", "full_text": "Thread below\\n---\\n1/ first",'
+        ' "photos": [{"img_url": "https://pbs.twimg.com/media/P.jpg", "alt_text": "Chart [source: CDC]"}]}'
+    )
+    post = parse_published(
+        f"<html><body><article><div data-component-name='Twitter2ToDOM' data-attrs='{attrs}'></div>"
+        f"<div data-component-name='DigestPostEmbed'><a href='https://y.substack.com/p/z'><img src='{cdn}'><h4>T</h4></a></div>"
+        "</article></body></html>"
+    )
+    md = post.to_markdown()
+    assert "![Chart \\[source: CDC\\]](<https://pbs.twimg.com/media/P.jpg>)" in md
+    assert "> \\---" in md  # not a heading underline
+    assert post.items[1]["photos"][0]["src"] == "https://b.s3.amazonaws.com/cover.jpg"  # the original, not a thumbnail
