@@ -16,7 +16,8 @@ links. :func:`fetch_published` fetches the page and :func:`parse_published` read
   ``None``), ``local_file`` (when ``assets_dir`` was given);
 - ``footnote``: ``id``, ``text``, ``markdown``, ``links``;
 - ``table``: ``rows`` (lists of cell texts); ``embed``: ``tag``, ``src`` (an iframe,
-  video or audio, which a reader cannot turn into text);
+  video or audio, which a reader cannot turn into text; or a Substack component such
+  as a tweet or a linked post, with its ``text``);
 - ``code``: ``text``; ``divider``.
 
 :meth:`PublishedPost.to_markdown` renders the items as the Markdown that
@@ -224,6 +225,95 @@ def _is_hidden(node: _Node) -> bool:
     )
 
 
+def _visible(node: _Node) -> Iterator[_Node]:
+    """``node``'s descendants, skipping hidden subtrees (``noscript`` copies, buttons, widgets)."""
+    for child in node.children:
+        if isinstance(child, _Node) and not _is_hidden(child):
+            yield child
+            yield from _visible(child)
+
+
+def _path_to(root: _Node, target: _Node) -> list:
+    """The nodes from ``root`` (included) down to ``target``'s parent; empty if absent."""
+    stack = [(root, [root])]
+    while stack:
+        node, path = stack.pop()
+        for child in node.children:
+            if child is target:
+                return path
+            if isinstance(child, _Node):
+                stack.append((child, path + [child]))
+    return []
+
+
+#: Substack components that are not prose (tweets, linked posts, players, polls): one
+#: embed each. Named, not matched by suffix: prose also comes in components.
+_COMPONENT_EMBED = re.compile(
+    r"Twitter|Tweet|Bluesky|Instagram|TikTok|Threads|Youtube|Vimeo|Spotify|Soundcloud"
+    r"|Poll|Embed$"
+)
+
+
+def _component_embed(node: _Node, base: str) -> Optional[dict]:
+    """A Substack component (``data-component-name``) that is not prose, as one embed."""
+    name = node.attrs.get("data-component-name") or ""
+    if not _COMPONENT_EMBED.search(name):
+        return None
+    try:
+        attrs = json.loads(node.attrs.get("data-attrs") or "{}")
+    except ValueError:
+        attrs = {}
+    attrs = attrs if isinstance(attrs, dict) else {}
+    url = next(
+        (
+            attrs[k]
+            for k in ("url", "canonical_url", "href")
+            if isinstance(attrs.get(k), str)
+        ),
+        None,
+    ) or next(
+        (n.attrs["href"] for n in node.walk() if n.tag == "a" and n.attrs.get("href")),
+        None,
+    )
+    heading = node.find(lambda n: n.tag in _HEADINGS)  # a linked post's title
+    text = next(
+        (
+            attrs[k]
+            for k in ("full_text", "text", "title")
+            if isinstance(attrs.get(k), str)
+        ),
+        _text_of(heading) if heading else "",
+    )
+    return {
+        "kind": "embed",
+        "tag": name,
+        "src": _safe_href(url, base) if url else None,
+        "text": _clean(text),
+    }
+
+
+def _image_source(img: _Node, attrs: dict) -> str:
+    """Where an image really is: Substack's ``data-attrs``, a lazy-load attribute, a
+    ``src`` that is not a ``data:`` placeholder, then the widest ``srcset`` candidate."""
+    for value in (
+        attrs.get("src"),
+        img.attrs.get("data-src"),
+        img.attrs.get("data-original"),
+        img.attrs.get("src"),
+    ):
+        if isinstance(value, str) and value.strip() and not value.startswith("data:"):
+            return value.strip()
+    candidates = []
+    for part in (img.attrs.get("srcset") or img.attrs.get("data-srcset") or "").split(
+        ","
+    ):
+        bits = part.split()
+        if bits and not bits[0].startswith("data:"):
+            width = _number(bits[1].rstrip("wx")) if len(bits) > 1 else 0
+            candidates.append((width or 0, bits[0]))
+    return max(candidates)[1] if candidates else ""
+
+
 _MD_SPECIAL = re.compile(r"([\\`*_\[\]<>])")
 
 
@@ -338,19 +428,33 @@ def _image(img: _Node, container: _Node, base: str) -> Optional[dict]:
         attrs = loaded if isinstance(loaded, dict) else {}
     except ValueError:
         pass
-    cdn_src = img.attrs.get("src") or ""
-    data_src = attrs.get("src")
-    src = (
-        data_src if isinstance(data_src, str) and data_src else ""
-    ) or original_image_url(cdn_src)
+    served = img.attrs.get("src") or ""
+    cdn_src = "" if served.startswith("data:") else served
+    src = original_image_url(_image_source(img, attrs))
     if not src:
         return None
-    caption_node = container.find(lambda n: n.tag == "figcaption")
-    link = container.find(
-        lambda n: n.tag == "a" and "image-link" in n.classes and n.attrs.get("href")
+    path = _path_to(container, img) or [container]
+    # its own figure (a gallery or a list holds several), else the container if it is alone there
+    own = next(
+        (
+            n
+            for n in reversed(path)
+            if n.tag == "figure" or "captioned-image-container" in n.classes
+        ),
+        None,
     )
-    link = link or container.find(
-        lambda n: n.tag == "a" and n.attrs.get("href") and n.find(lambda m: m is img)
+    alone = sum(1 for n in _visible(container) if n.tag == "img") <= 1
+    scope = own or (container if alone else None)
+    caption_node = scope.find(lambda n: n.tag == "figcaption") if scope else None
+    link = next(
+        (n for n in reversed(path) if n.tag == "a" and n.attrs.get("href")), None
+    )
+    link = link or (
+        scope.find(
+            lambda n: n.tag == "a" and "image-link" in n.classes and n.attrs.get("href")
+        )
+        if scope
+        else None
     )
     alt = attrs.get("alt") if isinstance(attrs.get("alt"), str) else ""
     return {
@@ -375,7 +479,7 @@ def _number(value) -> Optional[int]:
 def _images_in(
     node: _Node, base: str, *, container: Optional[_Node] = None
 ) -> Iterator[dict]:
-    for img in (n for n in node.walk() if n.tag == "img"):
+    for img in (n for n in _visible(node) if n.tag == "img"):
         block = _image(img, container or node, base)
         if block:
             yield block
@@ -403,7 +507,7 @@ def _paragraph_parts(node: _Node, base: str) -> Iterator[dict]:
 
     for child in node.children:
         if isinstance(child, _Node) and (
-            child.tag == "img" or any(n.tag == "img" for n in child.walk())
+            child.tag == "img" or any(n.tag == "img" for n in _visible(child))
         ):
             yield from flush()
             if child.tag != "img":
@@ -464,6 +568,7 @@ def _blocks(node: _Node, base: str) -> Iterator[dict]:
             and child.tag not in ("img", "table", "pre", *_EMBEDS)
             and not _has_block(child)
             and not child.classes & {"captioned-image-container", "footnote"}
+            and not _component_embed(child, base)
         ):
             loose.append(child)
             continue
@@ -471,7 +576,10 @@ def _blocks(node: _Node, base: str) -> Iterator[dict]:
         if not isinstance(child, _Node) or _is_hidden(child):
             continue
         tag = child.tag
-        if tag in _HEADINGS:
+        embed = _component_embed(child, base)
+        if embed:
+            yield embed
+        elif tag in _HEADINGS:
             block = _text_block("heading", child, base)
             if block:
                 yield {**block, "level": _HEADINGS[tag]}
@@ -479,10 +587,10 @@ def _blocks(node: _Node, base: str) -> Iterator[dict]:
         elif tag == "p":
             yield from _paragraph_parts(child, base)
         elif tag in ("ul", "ol"):
-            entries = [
+            entries = [  # its own items: a nested list stays inside its parent item
                 e
-                for li in child.walk()
-                if li.tag == "li"
+                for li in child.children
+                if isinstance(li, _Node) and li.tag == "li"
                 for e in [_text_block("item", li, base)]
                 if e
             ]
@@ -643,7 +751,17 @@ class PublishedPost:
                     f"![{item['alt'].replace(']', chr(92) + ']')}](<{target}>{title})"
                 )
             elif kind == "embed":
-                out.append(f"<{item['src']}>")
+                text = item.get("text") or ""
+                quoted = "\n".join(
+                    f"> {_escape(line)}" for line in text.splitlines() if line
+                )
+                out.append(
+                    "\n\n".join(
+                        p
+                        for p in (quoted, f"<{item['src']}>" if item.get("src") else "")
+                        if p
+                    )
+                )
             elif kind == "footnote":
                 out.append(f"[^{item['id']}]: {item['markdown'].replace(chr(10), ' ')}")
         return "\n\n".join(out) + "\n"
@@ -683,11 +801,14 @@ def parse_published(
         item["index"] = index
         if item["kind"] == "image":
             item["follows"] = index - 1 if index else None
-    title_node = root.find(
-        lambda n: n.tag == "h1" and "post-title" in n.classes
-    ) or root.find(lambda n: n.tag == "h1")
-    title = (_clean(_text_of(title_node)) if title_node else None) or _meta(
-        root, "og:title", "twitter:title"
+    # the post's own title, then the page metadata, and only then any h1 (on Substack
+    # the only h1 can be the publication's name)
+    post_title = root.find(lambda n: n.tag == "h1" and "post-title" in n.classes)
+    any_h1 = root.find(lambda n: n.tag == "h1")
+    title = (
+        (_clean(_text_of(post_title)) if post_title else None)
+        or _meta(root, "og:title", "twitter:title")
+        or (_clean(_text_of(any_h1)) if any_h1 else None)
     )
     sub = root.find(lambda n: n.tag == "h3" and "subtitle" in n.classes)
     post = PublishedPost(
