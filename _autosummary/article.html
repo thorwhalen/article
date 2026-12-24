@@ -1209,7 +1209,7 @@ elsewhere; pass keyword <code class="docutils literal notranslate"><span class="
 <dt class="sig sig-object py" id="article.parse_published">
 <span class="sig-prename descclassname"><span class="pre">article.</span></span><span class="sig-name descname"><span class="pre">parse_published</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">html</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">assets_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">download</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reader</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/article/published.html#parse_published"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#article.parse_published" title="Link to this definition">#</a></dt>
 <dd><p>Read a published post’s HTML into a <a class="reference internal" href="#article.PublishedPost" title="article.PublishedPost"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublishedPost</span></code></a> (no network unless asked).</p>
-<p><code class="docutils literal notranslate"><span class="pre">reader(root,</span> <span class="pre">url)</span> <span class="pre">-&gt;</span> <span class="pre">items</span></code> replaces the HTML-to-items step (the default reads
+<p><code class="docutils literal notranslate"><span class="pre">reader(root,</span> <span class="pre">base_url)</span> <span class="pre">-&gt;</span> <span class="pre">items</span></code> replaces the HTML-to-items step (the default reads
 Substack’s markup, or any <code class="docutils literal notranslate"><span class="pre">&lt;article&gt;</span></code>/<code class="docutils literal notranslate"><span class="pre">&lt;body&gt;</span></code>).</p>
 <p>With <code class="docutils literal notranslate"><span class="pre">assets_dir</span></code>, each image’s original is downloaded there (<code class="docutils literal notranslate"><span class="pre">download(url)</span> <span class="pre">-&gt;</span>
 <span class="pre">bytes</span></code>, by default an HTTP GET) and the item gets <code class="docutils literal notranslate"><span class="pre">local_file</span></code>.</p>
@@ -1331,7 +1331,7 @@ Substack’s markup, or any <code class="docutils literal notranslate"><span cla
     </div>
   </div>
 </footer>
-      <script src="../_static/documentation_options.js?v=22607128"></script>
+      <script src="../_static/documentation_options.js?v=8618f531"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

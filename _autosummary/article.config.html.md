@@ -64,7 +64,7 @@ against. [`load_article()`](#article.config.load_article) sets it to the source 
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* article.config.DevToConfig(, publish_as_draft=True, title=None, tags=None, organization_id=None, series=None)
+### *class* article.config.DevToConfig(`*`, publish_as_draft=True, title=None, tags=None, organization_id=None, series=None)
 
 Bases: `_PlatformConfig`
 
@@ -74,7 +74,7 @@ Dev.to / Forem syndication options (`canonical_url` carries SEO).
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* article.config.HashnodeConfig(, publish_as_draft=True, title=None, tags=None, publication_id=None, series_id=None, subtitle=None)
+### *class* article.config.HashnodeConfig(`*`, publish_as_draft=True, title=None, tags=None, publication_id=None, series_id=None, subtitle=None)
 
 Bases: `_PlatformConfig`
 
@@ -88,7 +88,7 @@ Configuration for the model, should be a dictionary conforming to [`ConfigDict`]
 
 ObjectId of the target publication; else taken from settings.
 
-### *class* article.config.MediumConfig(, publish_as_draft=True, title=None, tags=None, publication_id=None, notify_followers=False, license='all-rights-reserved')
+### *class* article.config.MediumConfig(`*`, publish_as_draft=True, title=None, tags=None, publication_id=None, notify_followers=False, license='all-rights-reserved')
 
 Bases: `_PlatformConfig`
 
@@ -110,7 +110,7 @@ Configuration for the model, should be a dictionary conforming to [`ConfigDict`]
 
 Publish under a Medium publication instead of the user profile.
 
-### *class* article.config.PlatformConfigs(, substack=None, medium=None, dev_to=None, hashnode=None)
+### *class* article.config.PlatformConfigs(`*`, substack=None, medium=None, dev_to=None, hashnode=None)
 
 Bases: `BaseModel`
 
@@ -132,7 +132,7 @@ dict_keys(['medium'])
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* article.config.Settings(\_case_sensitive=None, \_nested_model_default_partial_update=None, \_env_prefix=None, \_env_prefix_target=None, \_env_file=PosixPath('.'), \_env_file_encoding=None, \_env_file_depth=None, \_env_ignore_empty=None, \_env_nested_delimiter=None, \_env_nested_max_split=None, \_env_parse_none_str=None, \_env_parse_enums=None, \_cli_prog_name=None, \_cli_parse_args=None, \_cli_settings_source=None, \_cli_parse_none_str=None, \_cli_hide_none_type=None, \_cli_avoid_json=None, \_cli_enforce_required=None, \_cli_use_class_docs_for_groups=None, \_cli_show_env_vars=None, \_cli_exit_on_error=None, \_cli_prefix=None, \_cli_flag_prefix_char=None, \_cli_implicit_flags=None, \_cli_ignore_unknown_args=None, \_cli_kebab_case=None, \_cli_shortcuts=None, \_secrets_dir=None, \_build_sources=None, , substack_cookies=None, substack_cookies_path=None, substack_email=None, substack_password=None, substack_publication_url=None, medium_token=None, medium_user_id=None, devto_api_key=None, hashnode_token=None, hashnode_publication_id=None, state_path='pipeline_state.json')
+### *class* article.config.Settings(\_case_sensitive=None, \_nested_model_default_partial_update=None, \_env_prefix=None, \_env_prefix_target=None, \_env_file=PosixPath('.'), \_env_file_encoding=None, \_env_file_depth=None, \_env_ignore_empty=None, \_env_nested_delimiter=None, \_env_nested_max_split=None, \_env_parse_none_str=None, \_env_parse_enums=None, \_cli_prog_name=None, \_cli_parse_args=None, \_cli_settings_source=None, \_cli_parse_none_str=None, \_cli_hide_none_type=None, \_cli_avoid_json=None, \_cli_enforce_required=None, \_cli_use_class_docs_for_groups=None, \_cli_show_env_vars=None, \_cli_exit_on_error=None, \_cli_prefix=None, \_cli_flag_prefix_char=None, \_cli_implicit_flags=None, \_cli_ignore_unknown_args=None, \_cli_kebab_case=None, \_cli_shortcuts=None, \_secrets_dir=None, \_build_sources=None, `*`, substack_cookies=None, substack_cookies_path=None, substack_email=None, substack_password=None, substack_publication_url=None, medium_token=None, medium_user_id=None, devto_api_key=None, hashnode_token=None, hashnode_publication_id=None, state_path='pipeline_state.json')
 
 Bases: `BaseSettings`
 
@@ -166,7 +166,7 @@ True
 
 JSON state store path (the canonical_url SSOT lives here, keyed by slug).
 
-### *class* article.config.SubstackConfig(, publish_as_draft=True, title=None, tags=None, publication_url=None, section_id=None, send_email=False, audience='everyone', tables='error', draft_id=None, expected_revision=None, overwrite_edits=False, image_width=None)
+### *class* article.config.SubstackConfig(`*`, publish_as_draft=True, title=None, tags=None, publication_url=None, section_id=None, send_email=False, audience='everyone', tables='error', draft_id=None, expected_revision=None, overwrite_edits=False, image_width=None)
 
 Bases: `_PlatformConfig`
 
@@ -265,7 +265,7 @@ article.base.ArticleValidationError: Invalid article ...slug: String should matc
 * **Return type:**
   [`Article`](#article.config.Article)
 
-### article.config.load_settings(, env_file=None, \*\*overrides)
+### article.config.load_settings(`*`, env_file=None, \*\*overrides)
 
 Load [`Settings`](#article.config.Settings) from `.env` / environment, with optional overrides.
 

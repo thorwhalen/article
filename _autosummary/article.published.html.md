@@ -116,11 +116,11 @@ The original image behind a Substack CDN fetch wrapper (others come back as they
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### article.published.parse_published(html, , url='', assets_dir=None, download=None, reader=None)
+### article.published.parse_published(html, `*`, url='', assets_dir=None, download=None, reader=None)
 
 Read a published post’s HTML into a [`PublishedPost`](#article.published.PublishedPost) (no network unless asked).
 
-`reader(root, url) -> items` replaces the HTML-to-items step (the default reads
+`reader(root, base_url) -> items` replaces the HTML-to-items step (the default reads
 Substack’s markup, or any `<article>`/`<body>`).
 
 With `assets_dir`, each image’s original is downloaded there (`download(url) ->

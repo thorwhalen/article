@@ -28,7 +28,7 @@ keyword-only parameters so the helpers stay deterministic under test.
 | [`suppress_errors`](#article.util.suppress_errors)()   | A tiny `contextlib.suppress(Exception)` without the import churn.   |
 |----------------------------------------------------------------------|---------------------------------------------------------------------|
 
-### article.util.atomic_write_json(path, data, , indent=2)
+### article.util.atomic_write_json(path, data, `*`, indent=2)
 
 Write `data` as JSON atomically (temp file + `os.replace`).
 
@@ -87,7 +87,7 @@ tests:
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### article.util.read_json(path, , default=None)
+### article.util.read_json(path, `*`, default=None)
 
 Read and parse a JSON file, returning `default` if it doesn’t exist.
 

@@ -124,14 +124,14 @@ A JSON-serializable summary, suitable for the state store.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-#### *classmethod* failure(platform, , error, detail=None)
+#### *classmethod* failure(platform, `*`, error, detail=None)
 
 A failed attempt on `platform` — the run continues past it.
 
 * **Return type:**
   [`PublishResult`](#article.base.PublishResult)
 
-#### *classmethod* manual(platform, , next_step, canonical_url=None, detail=None)
+#### *classmethod* manual(platform, `*`, next_step, canonical_url=None, detail=None)
 
 Nothing was sent to `platform`; `next_step` says what a person must do.
 
@@ -142,14 +142,14 @@ Nothing was sent to `platform`; `next_step` says what a person must do.
 
 True iff the attempt succeeded.
 
-#### *classmethod* skipped(platform, , reason, detail=None)
+#### *classmethod* skipped(platform, `*`, reason, detail=None)
 
 `platform` was not attempted (e.g. absent from the article config).
 
 * **Return type:**
   [`PublishResult`](#article.base.PublishResult)
 
-#### *classmethod* success(platform, , url=None, status=None, canonical_url=None, detail=None)
+#### *classmethod* success(platform, `*`, url=None, status=None, canonical_url=None, detail=None)
 
 A successful publish/draft to `platform`.
 

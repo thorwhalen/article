@@ -5,19 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-12-08 18:02 UTC** from commit <a href="https://github.com/thorwhalen/article/commit/e61ecb4690cc0975e7fb834f25af0050f6d2374d"><code>e61ecb4</code></a> on branch <code>main</code>, for **article 0.1.8** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-24 04:52 UTC** from commit <a href="https://github.com/thorwhalen/article/commit/6c4efb62b2c5ed6aed4a0934efd5d55536f0e3a6"><code>6c4efb6</code></a> on branch <code>main</code>, for **article 0.1.9** (from <code>pyproject.toml</code>).
 
 :::{warning}
 The documentation and the package may be misaligned:
 
-- The documented version (0.1.8) is behind the latest release on PyPI (0.1.9): `pip install article` gives newer code than these docs describe.
+- The documented version (0.1.9) is behind the latest release on PyPI (0.1.10): `pip install article` gives newer code than these docs describe.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/thorwhalen/article/commit/e61ecb4690cc0975e7fb834f25af0050f6d2374d"><code>e61ecb4690cc0975e7fb834f25af0050f6d2374d</code></a> |
+| Commit | <a href="https://github.com/thorwhalen/article/commit/6c4efb62b2c5ed6aed4a0934efd5d55536f0e3a6"><code>6c4efb62b2c5ed6aed4a0934efd5d55536f0e3a6</code></a> |
 | Branch | <code>main</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -28,15 +28,15 @@ The documentation and the package may be misaligned:
 | | |
 |---|---|
 | Repository | <code>thorwhalen/article</code> |
-| Run | <a href="https://github.com/thorwhalen/article/actions/runs/48125083166">48125083166</a> |
+| Run | <a href="https://github.com/thorwhalen/article/actions/runs/51512495971">51512495971</a> |
 | Ref | <code>refs/heads/main</code> |
-| Event commit | <code>e61ecb4690cc0975e7fb834f25af0050f6d2374d</code> (in the history of the built commit) |
+| Event commit | <code>6c4efb62b2c5ed6aed4a0934efd5d55536f0e3a6</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.26 |
+| epythet | 0.2.32 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -55,14 +55,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/article/0.1.9/">0.1.9</a>, newer than the documented version (0.1.8).
+Latest release: <a href="https://pypi.org/project/article/0.1.10/">0.1.10</a>, newer than the documented version (0.1.9).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/article && cd article
-git checkout e61ecb4690cc0975e7fb834f25af0050f6d2374d
-pip install "epythet==0.2.26"
+git checkout 6c4efb62b2c5ed6aed4a0934efd5d55536f0e3a6
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

@@ -23,8 +23,8 @@ the converter would lose silently, and refuses it with every problem listed:
 - an **image sharing a paragraph with text** (the converter keeps only its
   alt text): put the image in its own paragraph, caption in the title slot;
 - a **local image that does not exist** (paths resolve against the article’s
-  `assets_dir`, the source file’s directory) or that sits \*\*inside a list, quote
-  or footnote\*\* (Substack’s editor is not known to accept those; move it to the top
+  `assets_dir`, the source file’s directory) or that sits **inside a list, quote
+  or footnote** (Substack’s editor is not known to accept those; move it to the top
   level). Local image paths are rewritten to absolute ones, so conversion never
   depends on, or changes, the process’s working directory;
 - a **raw HTML block** (the converter drops it), except a paragraph holding only one
@@ -84,7 +84,7 @@ replace it with the Markdown a callable returns (e.g. an image reference).
 
 alias of [`Literal`](https://docs.python.org/3/library/typing.html#typing.Literal)[‘error’, ‘code’, ‘image’] | `Callable`[[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)], [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### article.adapters.substack.create_substack_draft(article, , config=None, secrets=None, api=None, tables=None)
+### article.adapters.substack.create_substack_draft(article, `*`, config=None, secrets=None, api=None, tables=None)
 
 Create an **unpublished** Substack draft of `article`; never publishes.
 
@@ -94,7 +94,7 @@ Create an **unpublished** Substack draft of `article`; never publishes.
 * **Return type:**
   [`PublishResult`](article.base.html.md#article.base.PublishResult)
 
-### article.adapters.substack.display_width(value, , what='width')
+### article.adapters.substack.display_width(value, `*`, what='width')
 
 Pixels from an `<img>` width (`"480"`, `"480px"`, `"60%"`), capped at the column.
 
@@ -106,7 +106,7 @@ Pixels from an `<img>` width (`"480"`, `"480px"`, `"60%"`), capped at the column
 * **Return type:**
   [`int`](https://docs.python.org/3/builtins/functions.html#int)
 
-### article.adapters.substack.draft_document(article, markdown, , config, api=None, user_id=0, widths=None)
+### article.adapters.substack.draft_document(article, markdown, `*`, config, api=None, user_id=0, widths=None)
 
 The draft payload python-substack posts (`draft_body` is a JSON string).
 
@@ -117,7 +117,7 @@ uploaded (so only remote images can be given their width).
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### article.adapters.substack.dry_run(article, , config=None, tables=None)
+### article.adapters.substack.dry_run(article, `*`, config=None, tables=None)
 
 Preflight and convert `article` without credentials or network; report counts.
 
@@ -133,11 +133,11 @@ Stdlib only; other formats are measured with Pillow when it is installed.
 * **Return type:**
   [`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int)]]
 
-### article.adapters.substack.make_substack_api(secrets, , publication_url=None)
+### article.adapters.substack.make_substack_api(secrets, `*`, publication_url=None)
 
 A logged-in python-substack `Api` from `secrets` (cookies preferred).
 
-### article.adapters.substack.preflight(markdown, , assets_dir=None, tables='error', widths=None, default_width=None)
+### article.adapters.substack.preflight(markdown, `*`, assets_dir=None, tables='error', widths=None, default_width=None)
 
 Check `markdown` for content Substack would lose; return it ready to convert.
 
@@ -162,7 +162,7 @@ article.base.AdapterError: substack: 1 problem(s) ... body line 1 ("| a | b |"):
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]]
 
-### *async* article.adapters.substack.publish(article, , canonical_url=None, config, secrets, api=None, tables=None)
+### *async* article.adapters.substack.publish(article, `*`, canonical_url=None, config, secrets, api=None, tables=None)
 
 Registry entry point: [`create_substack_draft()`](#article.adapters.substack.create_substack_draft) off the event loop.
 
@@ -171,7 +171,7 @@ The name is the registry’s contract; what it does is create a **draft**.
 * **Return type:**
   [`PublishResult`](article.base.html.md#article.base.PublishResult)
 
-### article.adapters.substack.render_table_image(table_markdown, , out_dir=None, scale=2)
+### article.adapters.substack.render_table_image(table_markdown, `*`, out_dir=None, scale=2)
 
 Render a Markdown table to a PNG and return the Markdown image that shows it.
 

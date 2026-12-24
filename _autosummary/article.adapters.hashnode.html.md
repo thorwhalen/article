@@ -33,7 +33,7 @@ removed — don’t use them.
 | [`publish`](#article.adapters.hashnode.publish)(article, \*, canonical_url, config, ...)   | Syndicate `article` to Hashnode with `originalArticleURL` set to the SSOT.   |
 |-----------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
 
-### *async* article.adapters.hashnode.publish(article, , canonical_url, config, secrets)
+### *async* article.adapters.hashnode.publish(article, `*`, canonical_url, config, secrets)
 
 Syndicate `article` to Hashnode with `originalArticleURL` set to the SSOT.
 

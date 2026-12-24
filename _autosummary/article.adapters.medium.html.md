@@ -39,7 +39,7 @@ The one-line instruction for importing `canonical_url` into Medium.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### *async* article.adapters.medium.publish(article, , canonical_url, config, secrets)
+### *async* article.adapters.medium.publish(article, `*`, canonical_url, config, secrets)
 
 Return the *Import a story* step for `article`; sends nothing to Medium.
 

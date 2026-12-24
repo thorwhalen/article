@@ -151,7 +151,7 @@ Bases: [`ArticleError`](article.base.html.md#article.base.ArticleError)
 
 Required configuration or secret is missing/invalid.
 
-### *class* article.DevToConfig(, publish_as_draft=True, title=None, tags=None, organization_id=None, series=None)
+### *class* article.DevToConfig(`*`, publish_as_draft=True, title=None, tags=None, organization_id=None, series=None)
 
 Bases: `_PlatformConfig`
 
@@ -161,7 +161,7 @@ Dev.to / Forem syndication options (`canonical_url` carries SEO).
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* article.HashnodeConfig(, publish_as_draft=True, title=None, tags=None, publication_id=None, series_id=None, subtitle=None)
+### *class* article.HashnodeConfig(`*`, publish_as_draft=True, title=None, tags=None, publication_id=None, series_id=None, subtitle=None)
 
 Bases: `_PlatformConfig`
 
@@ -235,7 +235,7 @@ merged record.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### *class* article.MediumConfig(, publish_as_draft=True, title=None, tags=None, publication_id=None, notify_followers=False, license='all-rights-reserved')
+### *class* article.MediumConfig(`*`, publish_as_draft=True, title=None, tags=None, publication_id=None, notify_followers=False, license='all-rights-reserved')
 
 Bases: `_PlatformConfig`
 
@@ -274,7 +274,7 @@ Coordinates the publishing phases over an injected store + settings.
   * **store** ([`MutableMapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.MutableMapping)) – the state store (any `MutableMapping` keyed by slug).
   * **resolve_adapter** ([`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)[[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)], [`PublishAdapter`](article.registry.html.md#article.registry.PublishAdapter)]) – registry lookup (injected for testing / overrides).
 
-#### is_live(, timeout=10.0)
+#### is_live(`*`, timeout=10.0)
 
 `url -> bool`: is the canonical URL live? Asked in phase 2 only while the
 primary post is still a draft. Defaults to one HTTP GET (`url_is_live()`).
@@ -303,7 +303,7 @@ article.base.UnknownPlatformError: ...no adapter registered for 'nope'...
 * **Return type:**
   [`PublishAdapter`](article.registry.html.md#article.registry.PublishAdapter)
 
-#### *async* syndicate_secondary(article, , platforms=None, allow_unpublished=False)
+#### *async* syndicate_secondary(article, `*`, platforms=None, allow_unpublished=False)
 
 Syndicate to each configured secondary, injecting the canonical URL.
 
@@ -315,7 +315,7 @@ draft whose URL does not resolve (`allow_unpublished=True` skips the check).
 * **Return type:**
   [`RunSummary`](article.base.html.md#article.base.RunSummary)
 
-### *class* article.PlatformConfigs(, substack=None, medium=None, dev_to=None, hashnode=None)
+### *class* article.PlatformConfigs(`*`, substack=None, medium=None, dev_to=None, hashnode=None)
 
 Bases: `BaseModel`
 
@@ -381,14 +381,14 @@ A JSON-serializable summary, suitable for the state store.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-#### *classmethod* failure(platform, , error, detail=None)
+#### *classmethod* failure(platform, `*`, error, detail=None)
 
 A failed attempt on `platform` — the run continues past it.
 
 * **Return type:**
   [`PublishResult`](article.base.html.md#article.base.PublishResult)
 
-#### *classmethod* manual(platform, , next_step, canonical_url=None, detail=None)
+#### *classmethod* manual(platform, `*`, next_step, canonical_url=None, detail=None)
 
 Nothing was sent to `platform`; `next_step` says what a person must do.
 
@@ -399,14 +399,14 @@ Nothing was sent to `platform`; `next_step` says what a person must do.
 
 True iff the attempt succeeded.
 
-#### *classmethod* skipped(platform, , reason, detail=None)
+#### *classmethod* skipped(platform, `*`, reason, detail=None)
 
 `platform` was not attempted (e.g. absent from the article config).
 
 * **Return type:**
   [`PublishResult`](article.base.html.md#article.base.PublishResult)
 
-#### *classmethod* success(platform, , url=None, status=None, canonical_url=None, detail=None)
+#### *classmethod* success(platform, `*`, url=None, status=None, canonical_url=None, detail=None)
 
 A successful publish/draft to `platform`.
 
@@ -507,7 +507,7 @@ A compact human-readable, multi-line summary.
 
 The subset of results that succeeded.
 
-### *class* article.Settings(\_case_sensitive=None, \_nested_model_default_partial_update=None, \_env_prefix=None, \_env_prefix_target=None, \_env_file=PosixPath('.'), \_env_file_encoding=None, \_env_file_depth=None, \_env_ignore_empty=None, \_env_nested_delimiter=None, \_env_nested_max_split=None, \_env_parse_none_str=None, \_env_parse_enums=None, \_cli_prog_name=None, \_cli_parse_args=None, \_cli_settings_source=None, \_cli_parse_none_str=None, \_cli_hide_none_type=None, \_cli_avoid_json=None, \_cli_enforce_required=None, \_cli_use_class_docs_for_groups=None, \_cli_show_env_vars=None, \_cli_exit_on_error=None, \_cli_prefix=None, \_cli_flag_prefix_char=None, \_cli_implicit_flags=None, \_cli_ignore_unknown_args=None, \_cli_kebab_case=None, \_cli_shortcuts=None, \_secrets_dir=None, \_build_sources=None, , substack_cookies=None, substack_cookies_path=None, substack_email=None, substack_password=None, substack_publication_url=None, medium_token=None, medium_user_id=None, devto_api_key=None, hashnode_token=None, hashnode_publication_id=None, state_path='pipeline_state.json')
+### *class* article.Settings(\_case_sensitive=None, \_nested_model_default_partial_update=None, \_env_prefix=None, \_env_prefix_target=None, \_env_file=PosixPath('.'), \_env_file_encoding=None, \_env_file_depth=None, \_env_ignore_empty=None, \_env_nested_delimiter=None, \_env_nested_max_split=None, \_env_parse_none_str=None, \_env_parse_enums=None, \_cli_prog_name=None, \_cli_parse_args=None, \_cli_settings_source=None, \_cli_parse_none_str=None, \_cli_hide_none_type=None, \_cli_avoid_json=None, \_cli_enforce_required=None, \_cli_use_class_docs_for_groups=None, \_cli_show_env_vars=None, \_cli_exit_on_error=None, \_cli_prefix=None, \_cli_flag_prefix_char=None, \_cli_implicit_flags=None, \_cli_ignore_unknown_args=None, \_cli_kebab_case=None, \_cli_shortcuts=None, \_secrets_dir=None, \_build_sources=None, `*`, substack_cookies=None, substack_cookies_path=None, substack_email=None, substack_password=None, substack_publication_url=None, medium_token=None, medium_user_id=None, devto_api_key=None, hashnode_token=None, hashnode_publication_id=None, state_path='pipeline_state.json')
 
 Bases: `BaseSettings`
 
@@ -541,7 +541,7 @@ True
 
 JSON state store path (the canonical_url SSOT lives here, keyed by slug).
 
-### *class* article.SubstackConfig(, publish_as_draft=True, title=None, tags=None, publication_url=None, section_id=None, send_email=False, audience='everyone', tables='error', draft_id=None, expected_revision=None, overwrite_edits=False, image_width=None)
+### *class* article.SubstackConfig(`*`, publish_as_draft=True, title=None, tags=None, publication_url=None, section_id=None, send_email=False, audience='everyone', tables='error', draft_id=None, expected_revision=None, overwrite_edits=False, image_width=None)
 
 Bases: `_PlatformConfig`
 
@@ -614,7 +614,7 @@ The platform names with a registered adapter (sorted).
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### article.build_engine(, settings=None, store=None)
+### article.build_engine(`*`, settings=None, store=None)
 
 Construct a [`PipelineEngine`](#article.PipelineEngine) with sensible defaults.
 
@@ -709,7 +709,7 @@ article.base.ArticleValidationError: Invalid article ...slug: String should matc
 * **Return type:**
   [`Article`](article.config.html.md#article.config.Article)
 
-### article.load_settings(, env_file=None, \*\*overrides)
+### article.load_settings(`*`, env_file=None, \*\*overrides)
 
 Load [`Settings`](#article.Settings) from `.env` / environment, with optional overrides.
 
@@ -720,11 +720,11 @@ elsewhere; pass keyword `overrides` to set fields directly (tests, CLI).
 * **Return type:**
   [`Settings`](article.config.html.md#article.config.Settings)
 
-### article.parse_published(html, , url='', assets_dir=None, download=None, reader=None)
+### article.parse_published(html, `*`, url='', assets_dir=None, download=None, reader=None)
 
 Read a published post’s HTML into a [`PublishedPost`](#article.PublishedPost) (no network unless asked).
 
-`reader(root, url) -> items` replaces the HTML-to-items step (the default reads
+`reader(root, base_url) -> items` replaces the HTML-to-items step (the default reads
 Substack’s markup, or any `<article>`/`<body>`).
 
 With `assets_dir`, each image’s original is downloaded there (`download(url) ->
@@ -733,7 +733,7 @@ bytes`, by default an HTTP GET) and the item gets `local_file`.
 * **Return type:**
   [`PublishedPost`](article.published.html.md#article.published.PublishedPost)
 
-### *async* article.publish_primary(article, , settings=None, store=None)
+### *async* article.publish_primary(article, `*`, settings=None, store=None)
 
 Phase 1 facade: publish to the primary platform and record canonical_url.
 
@@ -750,7 +750,7 @@ Decorator registering an adapter callable under `name`.
 ...     ...
 ```
 
-### *async* article.syndicate_secondary(article, , settings=None, store=None, platforms=None, allow_unpublished=False)
+### *async* article.syndicate_secondary(article, `*`, settings=None, store=None, platforms=None, allow_unpublished=False)
 
 Phase 2 facade: syndicate to secondaries with the canonical_url injected.
 

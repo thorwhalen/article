@@ -58,7 +58,7 @@ Coordinates the publishing phases over an injected store + settings.
   * **store** ([`MutableMapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.MutableMapping)) – the state store (any `MutableMapping` keyed by slug).
   * **resolve_adapter** ([`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)[[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)], [`PublishAdapter`](article.registry.html.md#article.registry.PublishAdapter)]) – registry lookup (injected for testing / overrides).
 
-#### is_live(, timeout=10.0)
+#### is_live(`*`, timeout=10.0)
 
 `url -> bool`: is the canonical URL live? Asked in phase 2 only while the
 primary post is still a draft. Defaults to one HTTP GET ([`url_is_live()`](#article.engine.url_is_live)).
@@ -87,7 +87,7 @@ article.base.UnknownPlatformError: ...no adapter registered for 'nope'...
 * **Return type:**
   [`PublishAdapter`](article.registry.html.md#article.registry.PublishAdapter)
 
-#### *async* syndicate_secondary(article, , platforms=None, allow_unpublished=False)
+#### *async* syndicate_secondary(article, `*`, platforms=None, allow_unpublished=False)
 
 Syndicate to each configured secondary, injecting the canonical URL.
 
@@ -99,7 +99,7 @@ draft whose URL does not resolve (`allow_unpublished=True` skips the check).
 * **Return type:**
   [`RunSummary`](article.base.html.md#article.base.RunSummary)
 
-### article.engine.build_engine(, settings=None, store=None)
+### article.engine.build_engine(`*`, settings=None, store=None)
 
 Construct a [`PipelineEngine`](#article.engine.PipelineEngine) with sensible defaults.
 
@@ -109,21 +109,21 @@ Defaults: settings from `.env`/environment, and a JSON state store at
 * **Return type:**
   [`PipelineEngine`](#article.engine.PipelineEngine)
 
-### *async* article.engine.publish_primary(article, , settings=None, store=None)
+### *async* article.engine.publish_primary(article, `*`, settings=None, store=None)
 
 Phase 1 facade: publish to the primary platform and record canonical_url.
 
 * **Return type:**
   [`RunSummary`](article.base.html.md#article.base.RunSummary)
 
-### *async* article.engine.syndicate_secondary(article, , settings=None, store=None, platforms=None, allow_unpublished=False)
+### *async* article.engine.syndicate_secondary(article, `*`, settings=None, store=None, platforms=None, allow_unpublished=False)
 
 Phase 2 facade: syndicate to secondaries with the canonical_url injected.
 
 * **Return type:**
   [`RunSummary`](article.base.html.md#article.base.RunSummary)
 
-### article.engine.url_is_live(url, , timeout=10.0)
+### article.engine.url_is_live(url, `*`, timeout=10.0)
 
 Whether one GET of `url` answers 2xx (redirects followed); any failure is False.
 

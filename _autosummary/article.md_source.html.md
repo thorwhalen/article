@@ -36,7 +36,7 @@ A Markdown file becomes the fields of an [`Article`](article.config.html.md#arti
 |-------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|
 | [`slugify`](#article.md_source.slugify)(text)                            | A URL-safe slug: ASCII-folded, lowercase, hyphen-joined alphanumerics.               |
 
-### article.md_source.markdown_to_fields(text, , origin='<markdown>')
+### article.md_source.markdown_to_fields(text, `*`, origin='<markdown>')
 
 Article fields from Markdown text: front matter, then the H1 title, then the slug.
 

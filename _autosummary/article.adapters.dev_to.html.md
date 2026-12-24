@@ -30,7 +30,7 @@ Quirks encoded here (these *drift* — verified live):
 | [`publish`](#article.adapters.dev_to.publish)(article, \*, canonical_url, config, ...)   | Syndicate `article` to Dev.to with `canonical_url` pointing at the SSOT.   |
 |-----------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------|
 
-### *async* article.adapters.dev_to.publish(article, , canonical_url, config, secrets)
+### *async* article.adapters.dev_to.publish(article, `*`, canonical_url, config, secrets)
 
 Syndicate `article` to Dev.to with `canonical_url` pointing at the SSOT.
 
