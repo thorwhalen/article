@@ -603,3 +603,61 @@ def test_a_card_cover_or_tweet_photo_without_a_source_is_not_the_post_itself():
     card, tweet = parse_published(html, url="https://example.org/p").items
     assert "photos" not in card
     assert [p["src"] for p in tweet["photos"]] == ["https://example.org/p.jpg"]
+
+
+def test_a_page_cannot_choose_a_codec_the_web_does_not_use():
+    from article.published import _decode_page
+
+    for label in ("punycode", "idna", "unicode_escape", "utf-7", "rot13", "base64"):
+        body = f"<meta charset={label}><p>Caf\xe9 \\x41 +AEE-</p>".encode()
+        assert "Caf\xe9 \\x41 +AEE-" in _decode_page(body, None), label
+        assert "Caf\xe9" in _decode_page(body, label), label
+
+
+def test_only_a_meta_declaration_sets_the_charset():
+    from article.published import _decode_page
+
+    body = (
+        '<meta name="description" content="How charset=koi8-r works">'
+        '<script>"<!--"; "<meta charset=koi8-r>"</script><div data-charset="koi8-r"></div>'
+        '<meta charset="utf-8"><p>Caf\xe9</p>'
+    ).encode()
+    assert "Caf\xe9" in _decode_page(body, None)
+
+
+@pytest.mark.parametrize("href", ["http://[", "http:", "javascript:alert(1)"])
+def test_a_useless_base_is_ignored(href):
+    html = f'<base href="{href}"><article><img src="a.png"></article>'
+    post = parse_published(html, url="https://example.org/d/p")
+    assert post.images[0]["src"] == "https://example.org/d/a.png"
+
+
+def test_the_fetch_follows_redirects_and_decodes_the_final_page(monkeypatch):
+    import httpx
+
+    from article import published
+
+    def serve(request):
+        if request.url.path == "/old":
+            return httpx.Response(301, headers={"location": "/new/post/"})
+        return httpx.Response(
+            200,
+            headers={"content-type": "text/html; charset=koi8-r"},
+            content="<article><p>\u043f\u0440\u0438\u0432\u0435\u0442</p><img src=a.png></article>".encode("koi8-r"),
+        )
+
+    client = httpx.Client(transport=httpx.MockTransport(serve))
+    monkeypatch.setattr(httpx, "stream", client.stream)
+    monkeypatch.setattr(published, "_check_public_http", lambda url: None)
+    post = fetch_published("https://example.org/old")
+    assert post.items[0]["text"] == "\u043f\u0440\u0438\u0432\u0435\u0442"
+    assert post.images[0]["src"] == "https://example.org/new/post/a.png"
+
+
+def test_a_line_break_in_a_cell_or_caption_is_a_space_and_hash_is_no_photo():
+    html = (
+        "<article><table><tr><td>foo<br>bar</td></tr></table>"
+        '<div data-component-name="DigestPostEmbed"><p>Card</p><img src="#"><img src="?"></div></article>'
+    )
+    table, card = parse_published(html, url="https://example.org/p").items
+    assert table["rows"] == [["foo bar"]] and "photos" not in card

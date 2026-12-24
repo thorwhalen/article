@@ -112,6 +112,12 @@ MAX_IMAGE_BYTES = 25 * 1024 * 1024
 MAX_PAGE_BYTES = 10 * 1024 * 1024
 MAX_REDIRECTS = 5
 META_SCAN_BYTES = 4096  # where a page's <meta charset> is looked for
+#: Codec names (as ``codecs.lookup`` gives them) of the encodings the web uses.
+_WEB_CODECS = re.compile(
+    r"utf-8|utf-16(-le|-be)?|cp125[0-8]|cp874|cp866|iso8859-([2-9]|1[0-6])|koi8-[ru]"
+    r"|mac-(roman|cyrillic)|gbk|gb2312|gb18030|big5(hkscs)?|euc_jp|iso2022_jp|shift_jis"
+    r"|cp932|euc_kr|cp949"
+)
 MAX_NAME_CHARS = 100
 #: Class fragments of Substack's widgets (subscribe boxes, share buttons) inside a post body.
 _WIDGET_CLASSES = (
@@ -422,7 +428,10 @@ def _photo_src(src: str, base: str) -> Optional[str]:
     """A card cover's or tweet photo's address; ``None`` for no source (which would
     otherwise resolve to the page's own URL)."""
     src = original_image_url(src.strip()).strip()
-    return _safe_href(src, base) if src else None
+    safe = _safe_href(src, base) if src else None
+    if safe and safe.rstrip("#?") == base.split("#")[0].rstrip("#?"):
+        return None
+    return safe
 
 
 def _md_href(href: str) -> str:
@@ -498,7 +507,9 @@ def _footnote_id(anchor: _Node) -> str:
 
 def _text_of(node: _Node) -> str:
     return "".join(
-        c if isinstance(c, str) else ("" if _is_hidden(c) else _text_of(c))
+        c
+        if isinstance(c, str)
+        else ("" if _is_hidden(c) else "\n" if c.tag == "br" else _text_of(c))
         for c in node.children
     )
 
@@ -958,11 +969,31 @@ def _base_url(root: _Node, page: str, url: str) -> str:
     """What the page's relative addresses resolve against: its ``<base href>``, on the
     address it was served from (``page.final_url``), else on the one asked for."""
     served = getattr(page, "final_url", url)
-    tag = root.find(lambda n: n.tag == "base" and n.attrs.get("href", "").strip())
+    hidden = _SKIP - {"head"}
+    tag = next(
+        (
+            n
+            for n in _outside(root, hidden)
+            if n.tag == "base" and n.attrs.get("href", "").strip()
+        ),
+        None,
+    )
     if tag is None:
         return served
-    base = urljoin(served, tag.attrs["href"].strip())
-    return base if urlparse(base).scheme in ("http", "https") else served
+    try:
+        base = urljoin(served, tag.attrs["href"].strip())
+        parts = urlparse(base)
+    except ValueError:  # an address no URL can be, such as "http://["
+        return served
+    return base if parts.scheme in ("http", "https") and parts.netloc else served
+
+
+def _outside(node: _Node, tags: set) -> Iterator[_Node]:
+    """``node``'s descendants, skipping the subtrees of ``tags``."""
+    for child in node.children:
+        if isinstance(child, _Node) and child.tag not in tags:
+            yield child
+            yield from _outside(child, tags)
 
 
 def parse_published(
@@ -975,7 +1006,7 @@ def parse_published(
 ) -> PublishedPost:
     """Read a published post's HTML into a :class:`PublishedPost` (no network unless asked).
 
-    ``reader(root, url) -> items`` replaces the HTML-to-items step (the default reads
+    ``reader(root, base_url) -> items`` replaces the HTML-to-items step (the default reads
     Substack's markup, or any ``<article>``/``<body>``).
 
     With ``assets_dir``, each image's original is downloaded there (``download(url) ->
@@ -1060,10 +1091,41 @@ def _http_bytes(url: str) -> bytes:
     return _http_get(url, max_bytes=MAX_IMAGE_BYTES, image_only=True)[0]
 
 
-_META_CHARSET = re.compile(
-    rb"""<meta\s[^>]*?charset\s*=\s*["']?\s*([A-Za-z0-9_.:-]+)""", re.IGNORECASE
-)
-_HTML_COMMENT = re.compile(rb"<!--.*?(?:-->|$)", re.DOTALL)
+class _CharsetFinder(HTMLParser):
+    """The first charset a ``<meta>`` declares (comments and scripts are not tags)."""
+
+    def __init__(self):
+        super().__init__()
+        self.charset = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "meta" or self.charset:
+            return
+        attrs = {k: v or "" for k, v in attrs}
+        declared = attrs.get("charset", "")
+        if not declared and attrs.get("http-equiv", "").lower() == "content-type":
+            found = re.search(r"charset\s*=\s*[\"']?([^\s\"';]+)", attrs.get("content", ""), re.I)
+            declared = found.group(1) if found else ""
+        self.charset = declared.strip() or None
+
+
+def _meta_charset(head: bytes) -> Optional[str]:
+    finder = _CharsetFinder()
+    finder.feed(head.decode("latin-1"))
+    return finder.charset
+
+
+def _web_codec(name: Optional[str]) -> Optional[str]:
+    """The codec for a charset label a page or server gives, ``None`` unless it is one
+    the web uses: Python also has codecs (``punycode``, ``idna``, ``unicode_escape``)
+    that no page is written in and that untrusted text must not choose."""
+    try:
+        codec = codecs.lookup((name or "").strip()).name
+    except (LookupError, ValueError):
+        return None
+    if codec in ("iso8859-1", "ascii"):
+        return "cp1252"  # what browsers read under these labels
+    return codec if _WEB_CODECS.fullmatch(codec) else None
 
 
 def _decode_page(body: bytes, header_charset: Optional[str]) -> str:
@@ -1077,28 +1139,12 @@ def _decode_page(body: bytes, header_charset: Optional[str]) -> str:
         return body.decode("utf-8-sig", errors="replace")
     if body.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
         return body.decode("utf-16", errors="replace")
-    declared = header_charset
-    if not _is_text_codec(declared):
-        found = _META_CHARSET.search(_HTML_COMMENT.sub(b"", body[:META_SCAN_BYTES]))
-        declared = found.group(1).decode("ascii") if found else None
-        if _is_text_codec(declared):
-            name = codecs.lookup(declared).name
-            if name.startswith(("utf-16", "utf-32")):
-                declared = "utf-8"  # a meta readable as bytes cannot be UTF-16
-    if not _is_text_codec(declared):
-        declared = "utf-8"
-    elif codecs.lookup(declared).name in ("iso8859-1", "ascii"):
-        declared = "cp1252"  # what browsers read under these labels
-    return body.decode(declared, errors="replace")
-
-
-def _is_text_codec(name: Optional[str]) -> bool:
-    try:
-        b"".decode(name)
-        "".encode(name)
-    except (LookupError, TypeError, ValueError):
-        return False
-    return True
+    codec = _web_codec(header_charset)
+    if codec is None:
+        codec = _web_codec(_meta_charset(body[:META_SCAN_BYTES]))
+        if codec and codec.startswith("utf-16"):
+            codec = None  # a meta readable as bytes cannot be UTF-16
+    return body.decode(codec or "utf-8", errors="replace")
 
 
 def _http_html(url: str) -> str:
