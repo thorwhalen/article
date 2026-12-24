@@ -1104,7 +1104,9 @@ class _CharsetFinder(HTMLParser):
         attrs = {k: v or "" for k, v in attrs}
         declared = attrs.get("charset", "")
         if not declared and attrs.get("http-equiv", "").lower() == "content-type":
-            found = re.search(r"charset\s*=\s*[\"']?([^\s\"';]+)", attrs.get("content", ""), re.I)
+            found = re.search(
+                r"charset\s*=\s*[\"']?([^\s\"';]+)", attrs.get("content", ""), re.I
+            )
             declared = found.group(1) if found else ""
         self.charset = declared.strip() or None
 
