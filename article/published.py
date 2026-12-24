@@ -47,6 +47,7 @@ an ``error`` field and the rest carry on. Links with a scheme other than ``http`
 
 from __future__ import annotations
 
+import codecs
 import ipaddress
 import html
 import json
@@ -110,6 +111,7 @@ MAX_DEPTH = 100
 MAX_IMAGE_BYTES = 25 * 1024 * 1024
 MAX_PAGE_BYTES = 10 * 1024 * 1024
 MAX_REDIRECTS = 5
+META_SCAN_BYTES = 4096  # where a page's <meta charset> is looked for
 MAX_NAME_CHARS = 100
 #: Class fragments of Substack's widgets (subscribe boxes, share buttons) inside a post body.
 _WIDGET_CLASSES = (
@@ -318,7 +320,7 @@ def _component_embed(node: _Node, base: str) -> Optional[dict]:
         covers = [
             {"src": safe, "alt": (img.attrs.get("alt") or "").strip()}
             for img, _ in _visible_images(node)
-            for safe in [_safe_href(original_image_url(_image_source(img, {})), base)]
+            for safe in [_photo_src(_image_source(img, {}), base)]
             if safe
         ]
         if covers:
@@ -373,7 +375,7 @@ def _post_fields(attrs: dict, base: str) -> dict:
             if isinstance(p, dict)
             for url in [p.get("img_url") or p.get("url") or p.get("src")]
             if isinstance(url, str)
-            for safe in [_safe_href(original_image_url(url), base)]
+            for safe in [_photo_src(url, base)]
             if safe
         ],
     }
@@ -414,6 +416,13 @@ def _safe_href(href: str, base: str) -> Optional[str]:
     full = urljoin(base, href.strip())
     scheme = urlparse(full).scheme.lower()
     return full if scheme in _ALLOWED_SCHEMES or (not scheme and full) else None
+
+
+def _photo_src(src: str, base: str) -> Optional[str]:
+    """A card cover's or tweet photo's address; ``None`` for no source (which would
+    otherwise resolve to the page's own URL)."""
+    src = original_image_url(src.strip()).strip()
+    return _safe_href(src, base) if src else None
 
 
 def _md_href(href: str) -> str:
@@ -498,6 +507,11 @@ def _clean(text: str) -> str:
     return re.sub(r"[ \t]+", " ", re.sub(r"\s*\n\s*", "\n", text)).strip()
 
 
+def _one_line(text: str) -> str:
+    """``text`` with every run of whitespace, source line breaks included, as one space."""
+    return " ".join(text.split())
+
+
 def _paragraphs(text: str) -> str:
     """Like :func:`_clean`, but a blank line between paragraphs is kept."""
     return "\n\n".join(p for p in (_clean(b) for b in re.split(r"\n\s*\n", text)) if p)
@@ -571,7 +585,7 @@ def _image(
         "src": urljoin(base, src),
         "cdn_src": cdn_src or None,
         "alt": (img.attrs.get("alt") or alt or "").strip(),
-        "caption": _clean(_text_of(caption_node)) if caption_node else "",
+        "caption": _one_line(_text_of(caption_node)) if caption_node else "",
         "href": _safe_href(link.attrs["href"], base) if link else None,
         "width": _number(attrs.get("width") or img.attrs.get("width")),
         "height": _number(attrs.get("height") or img.attrs.get("height")),
@@ -663,7 +677,7 @@ def _list_items(lst: _Node) -> Iterator[_Node]:
 def _table(node: _Node) -> Optional[dict]:
     rows = [
         [
-            _clean(_text_of(c))
+            _one_line(_text_of(c))
             for c in tr.children
             if isinstance(c, _Node) and c.tag in ("td", "th")
         ]
@@ -931,6 +945,26 @@ def _line_start_safe(markdown: str) -> str:
     )
 
 
+class _Page(str):
+    """A fetched page's text that remembers where it really came from (after redirects)."""
+
+    def __new__(cls, text: str, final_url: str):
+        page = super().__new__(cls, text)
+        page.final_url = final_url
+        return page
+
+
+def _base_url(root: _Node, page: str, url: str) -> str:
+    """What the page's relative addresses resolve against: its ``<base href>``, on the
+    address it was served from (``page.final_url``), else on the one asked for."""
+    served = getattr(page, "final_url", url)
+    tag = root.find(lambda n: n.tag == "base" and n.attrs.get("href", "").strip())
+    if tag is None:
+        return served
+    base = urljoin(served, tag.attrs["href"].strip())
+    return base if urlparse(base).scheme in ("http", "https") else served
+
+
 def parse_published(
     html: str,
     *,
@@ -951,7 +985,7 @@ def parse_published(
     builder.feed(html)
     builder.close()
     root = builder.root
-    items = list((reader or _read_items)(root, url))
+    items = list((reader or _read_items)(root, _base_url(root, html, url)))
     for index, item in enumerate(items):
         item["index"] = index
         if item["kind"] == "image":
@@ -1018,7 +1052,7 @@ def _http_get(url: str, *, max_bytes: int, image_only: bool = False):
                 body += chunk
                 if len(body) > max_bytes:
                     raise ValueError(f"more than {max_bytes} bytes; not read further")
-            return bytes(body), reply.encoding or "utf-8"
+            return bytes(body), reply.charset_encoding, url
     raise ValueError("too many redirects")
 
 
@@ -1026,9 +1060,50 @@ def _http_bytes(url: str) -> bytes:
     return _http_get(url, max_bytes=MAX_IMAGE_BYTES, image_only=True)[0]
 
 
+_META_CHARSET = re.compile(
+    rb"""<meta\s[^>]*?charset\s*=\s*["']?\s*([A-Za-z0-9_.:-]+)""", re.IGNORECASE
+)
+_HTML_COMMENT = re.compile(rb"<!--.*?(?:-->|$)", re.DOTALL)
+
+
+def _decode_page(body: bytes, header_charset: Optional[str]) -> str:
+    """The page's text: by its byte order mark, else the header's charset, else the one
+    its ``<meta>`` declares, else UTF-8.
+
+    >>> _decode_page(b'<meta charset=iso-8859-1>\\xe9', None)[-1] == chr(0xE9)
+    True
+    """
+    if body.startswith(codecs.BOM_UTF8):
+        return body.decode("utf-8-sig", errors="replace")
+    if body.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+        return body.decode("utf-16", errors="replace")
+    declared = header_charset
+    if not _is_text_codec(declared):
+        found = _META_CHARSET.search(_HTML_COMMENT.sub(b"", body[:META_SCAN_BYTES]))
+        declared = found.group(1).decode("ascii") if found else None
+        if _is_text_codec(declared):
+            name = codecs.lookup(declared).name
+            if name.startswith(("utf-16", "utf-32")):
+                declared = "utf-8"  # a meta readable as bytes cannot be UTF-16
+    if not _is_text_codec(declared):
+        declared = "utf-8"
+    elif codecs.lookup(declared).name in ("iso8859-1", "ascii"):
+        declared = "cp1252"  # what browsers read under these labels
+    return body.decode(declared, errors="replace")
+
+
+def _is_text_codec(name: Optional[str]) -> bool:
+    try:
+        b"".decode(name)
+        "".encode(name)
+    except (LookupError, TypeError, ValueError):
+        return False
+    return True
+
+
 def _http_html(url: str) -> str:
-    body, encoding = _http_get(url, max_bytes=MAX_PAGE_BYTES)
-    return body.decode(encoding, errors="replace")
+    body, charset, final_url = _http_get(url, max_bytes=MAX_PAGE_BYTES)
+    return _Page(_decode_page(body, charset), final_url)
 
 
 def _download_images(post: PublishedPost, assets_dir: Path, download) -> None:

@@ -545,3 +545,61 @@ def test_alt_text_with_brackets_and_a_rule_line_stay_safe_markdown():
     assert "![Chart \\[source: CDC\\]](<https://pbs.twimg.com/media/P.jpg>)" in md
     assert "> \\---" in md  # not a heading underline
     assert post.items[1]["photos"][0]["src"] == "https://b.s3.amazonaws.com/cover.jpg"  # the original, not a thumbnail
+
+
+def test_addresses_resolve_against_where_the_page_was_served_from_and_its_base():
+    from article.published import _Page
+
+    html = '<article><p><a href="next">n</a></p><img src="img/a.png"></article>'
+    page = _Page(html, "https://example.org/blog/2026/post/")
+    post = fetch_published("https://example.org/old", get_html=lambda u: page)
+    assert post.url == "https://example.org/old"
+    assert post.images[0]["src"] == "https://example.org/blog/2026/post/img/a.png"
+    assert post.items[0]["links"][0]["href"] == "https://example.org/blog/2026/post/next"
+    based = fetch_published(
+        "https://example.org/old", get_html=lambda u: '<base href="/assets/">' + html
+    )
+    assert based.images[0]["src"] == "https://example.org/assets/img/a.png"
+    hostile = fetch_published(
+        "https://example.org/old", get_html=lambda u: '<base href="file:///etc/">' + html
+    )
+    assert hostile.images[0]["src"] == "https://example.org/img/a.png"
+
+
+@pytest.mark.parametrize(
+    "body, header",
+    [
+        (b'<meta charset=iso-8859-1><p>Caf\xe9 \x93x\x94</p>', None),
+        (b'<meta http-equiv="Content-Type" content="text/html; charset=windows-1252"><p>Caf\xe9 \x93x\x94</p>', None),
+        ("<p>Caf\xe9 “x”</p>".encode(), None),
+        ("<meta charset=nonsense><p>Caf\xe9 “x”</p>".encode(), "bogus"),
+        ('<!-- <meta charset="koi8-r"> --><p>Caf\xe9 “x”</p>'.encode(), None),
+        (b"<meta charset=koi8-r><p>Caf\xe9 \x93x\x94</p>", "cp1252"),  # the header wins
+        (b'\xef\xbb\xbf' + "<p>Caf\xe9 “x”</p>".encode(), "cp1252"),  # a BOM wins
+    ],
+)
+def test_a_page_is_decoded_by_the_charset_it_declares(body, header):
+    from article.published import _decode_page
+
+    assert "Caf\xe9 “x”" in _decode_page(body, header)
+
+
+def test_source_line_breaks_do_not_split_a_table_cell_or_a_caption():
+    html = (
+        "<article><table><tr><td>foo\n   bar</td></tr></table>"
+        '<figure><img src="https://example.org/a.png"><figcaption>two\n  lines</figcaption></figure></article>'
+    )
+    table, image = parse_published(html, url="https://example.org/p").items
+    assert table["rows"] == [["foo bar"]] and image["caption"] == "two lines"
+
+
+def test_a_card_cover_or_tweet_photo_without_a_source_is_not_the_post_itself():
+    html = (
+        '<article><div data-component-name="DigestPostEmbed"><p>Card</p><img>'
+        '<img src=""><img src="data:image/gif;base64,AA"></div>'
+        "<div data-component-name=\"Twitter2ToDOM\" data-attrs='"
+        '{"full_text": "t", "photos": [{"img_url": "   "}, {"img_url": "https://example.org/p.jpg"}]}\'></div></article>'
+    )
+    card, tweet = parse_published(html, url="https://example.org/p").items
+    assert "photos" not in card
+    assert [p["src"] for p in tweet["photos"]] == ["https://example.org/p.jpg"]
