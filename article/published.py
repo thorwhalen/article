@@ -47,6 +47,7 @@ an ``error`` field and the rest carry on. Links with a scheme other than ``http`
 
 from __future__ import annotations
 
+import codecs
 import ipaddress
 import html
 import json
@@ -110,6 +111,13 @@ MAX_DEPTH = 100
 MAX_IMAGE_BYTES = 25 * 1024 * 1024
 MAX_PAGE_BYTES = 10 * 1024 * 1024
 MAX_REDIRECTS = 5
+META_SCAN_BYTES = 4096  # where a page's <meta charset> is looked for
+#: Codec names (as ``codecs.lookup`` gives them) of the encodings the web uses.
+_WEB_CODECS = re.compile(
+    r"utf-8|utf-16(-le|-be)?|cp125[0-8]|cp874|cp866|iso8859-([2-9]|1[0-6])|koi8-[ru]"
+    r"|mac-(roman|cyrillic)|gbk|gb2312|gb18030|big5(hkscs)?|euc_jp|iso2022_jp|shift_jis"
+    r"|cp932|euc_kr|cp949"
+)
 MAX_NAME_CHARS = 100
 #: Class fragments of Substack's widgets (subscribe boxes, share buttons) inside a post body.
 _WIDGET_CLASSES = (
@@ -318,7 +326,7 @@ def _component_embed(node: _Node, base: str) -> Optional[dict]:
         covers = [
             {"src": safe, "alt": (img.attrs.get("alt") or "").strip()}
             for img, _ in _visible_images(node)
-            for safe in [_safe_href(original_image_url(_image_source(img, {})), base)]
+            for safe in [_photo_src(_image_source(img, {}), base)]
             if safe
         ]
         if covers:
@@ -373,7 +381,7 @@ def _post_fields(attrs: dict, base: str) -> dict:
             if isinstance(p, dict)
             for url in [p.get("img_url") or p.get("url") or p.get("src")]
             if isinstance(url, str)
-            for safe in [_safe_href(original_image_url(url), base)]
+            for safe in [_photo_src(url, base)]
             if safe
         ],
     }
@@ -414,6 +422,16 @@ def _safe_href(href: str, base: str) -> Optional[str]:
     full = urljoin(base, href.strip())
     scheme = urlparse(full).scheme.lower()
     return full if scheme in _ALLOWED_SCHEMES or (not scheme and full) else None
+
+
+def _photo_src(src: str, base: str) -> Optional[str]:
+    """A card cover's or tweet photo's address; ``None`` for no source (which would
+    otherwise resolve to the page's own URL)."""
+    src = original_image_url(src.strip()).strip()
+    safe = _safe_href(src, base) if src else None
+    if safe and safe.rstrip("#?") == base.split("#")[0].rstrip("#?"):
+        return None
+    return safe
 
 
 def _md_href(href: str) -> str:
@@ -489,13 +507,20 @@ def _footnote_id(anchor: _Node) -> str:
 
 def _text_of(node: _Node) -> str:
     return "".join(
-        c if isinstance(c, str) else ("" if _is_hidden(c) else _text_of(c))
+        c
+        if isinstance(c, str)
+        else ("" if _is_hidden(c) else "\n" if c.tag == "br" else _text_of(c))
         for c in node.children
     )
 
 
 def _clean(text: str) -> str:
     return re.sub(r"[ \t]+", " ", re.sub(r"\s*\n\s*", "\n", text)).strip()
+
+
+def _one_line(text: str) -> str:
+    """``text`` with every run of whitespace, source line breaks included, as one space."""
+    return " ".join(text.split())
 
 
 def _paragraphs(text: str) -> str:
@@ -571,7 +596,7 @@ def _image(
         "src": urljoin(base, src),
         "cdn_src": cdn_src or None,
         "alt": (img.attrs.get("alt") or alt or "").strip(),
-        "caption": _clean(_text_of(caption_node)) if caption_node else "",
+        "caption": _one_line(_text_of(caption_node)) if caption_node else "",
         "href": _safe_href(link.attrs["href"], base) if link else None,
         "width": _number(attrs.get("width") or img.attrs.get("width")),
         "height": _number(attrs.get("height") or img.attrs.get("height")),
@@ -663,7 +688,7 @@ def _list_items(lst: _Node) -> Iterator[_Node]:
 def _table(node: _Node) -> Optional[dict]:
     rows = [
         [
-            _clean(_text_of(c))
+            _one_line(_text_of(c))
             for c in tr.children
             if isinstance(c, _Node) and c.tag in ("td", "th")
         ]
@@ -931,6 +956,46 @@ def _line_start_safe(markdown: str) -> str:
     )
 
 
+class _Page(str):
+    """A fetched page's text that remembers where it really came from (after redirects)."""
+
+    def __new__(cls, text: str, final_url: str):
+        page = super().__new__(cls, text)
+        page.final_url = final_url
+        return page
+
+
+def _base_url(root: _Node, page: str, url: str) -> str:
+    """What the page's relative addresses resolve against: its ``<base href>``, on the
+    address it was served from (``page.final_url``), else on the one asked for."""
+    served = getattr(page, "final_url", url)
+    hidden = _SKIP - {"head"}
+    tag = next(
+        (
+            n
+            for n in _outside(root, hidden)
+            if n.tag == "base" and n.attrs.get("href", "").strip()
+        ),
+        None,
+    )
+    if tag is None:
+        return served
+    try:
+        base = urljoin(served, tag.attrs["href"].strip())
+        parts = urlparse(base)
+    except ValueError:  # an address no URL can be, such as "http://["
+        return served
+    return base if parts.scheme in ("http", "https") and parts.netloc else served
+
+
+def _outside(node: _Node, tags: set) -> Iterator[_Node]:
+    """``node``'s descendants, skipping the subtrees of ``tags``."""
+    for child in node.children:
+        if isinstance(child, _Node) and child.tag not in tags:
+            yield child
+            yield from _outside(child, tags)
+
+
 def parse_published(
     html: str,
     *,
@@ -941,7 +1006,7 @@ def parse_published(
 ) -> PublishedPost:
     """Read a published post's HTML into a :class:`PublishedPost` (no network unless asked).
 
-    ``reader(root, url) -> items`` replaces the HTML-to-items step (the default reads
+    ``reader(root, base_url) -> items`` replaces the HTML-to-items step (the default reads
     Substack's markup, or any ``<article>``/``<body>``).
 
     With ``assets_dir``, each image's original is downloaded there (``download(url) ->
@@ -951,7 +1016,7 @@ def parse_published(
     builder.feed(html)
     builder.close()
     root = builder.root
-    items = list((reader or _read_items)(root, url))
+    items = list((reader or _read_items)(root, _base_url(root, html, url)))
     for index, item in enumerate(items):
         item["index"] = index
         if item["kind"] == "image":
@@ -1018,7 +1083,7 @@ def _http_get(url: str, *, max_bytes: int, image_only: bool = False):
                 body += chunk
                 if len(body) > max_bytes:
                     raise ValueError(f"more than {max_bytes} bytes; not read further")
-            return bytes(body), reply.encoding or "utf-8"
+            return bytes(body), reply.charset_encoding, url
     raise ValueError("too many redirects")
 
 
@@ -1026,9 +1091,65 @@ def _http_bytes(url: str) -> bytes:
     return _http_get(url, max_bytes=MAX_IMAGE_BYTES, image_only=True)[0]
 
 
+class _CharsetFinder(HTMLParser):
+    """The first charset a ``<meta>`` declares (comments and scripts are not tags)."""
+
+    def __init__(self):
+        super().__init__()
+        self.charset = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "meta" or self.charset:
+            return
+        attrs = {k: v or "" for k, v in attrs}
+        declared = attrs.get("charset", "")
+        if not declared and attrs.get("http-equiv", "").lower() == "content-type":
+            found = re.search(r"charset\s*=\s*[\"']?([^\s\"';]+)", attrs.get("content", ""), re.I)
+            declared = found.group(1) if found else ""
+        self.charset = declared.strip() or None
+
+
+def _meta_charset(head: bytes) -> Optional[str]:
+    finder = _CharsetFinder()
+    finder.feed(head.decode("latin-1"))
+    return finder.charset
+
+
+def _web_codec(name: Optional[str]) -> Optional[str]:
+    """The codec for a charset label a page or server gives, ``None`` unless it is one
+    the web uses: Python also has codecs (``punycode``, ``idna``, ``unicode_escape``)
+    that no page is written in and that untrusted text must not choose."""
+    try:
+        codec = codecs.lookup((name or "").strip()).name
+    except (LookupError, ValueError):
+        return None
+    if codec in ("iso8859-1", "ascii"):
+        return "cp1252"  # what browsers read under these labels
+    return codec if _WEB_CODECS.fullmatch(codec) else None
+
+
+def _decode_page(body: bytes, header_charset: Optional[str]) -> str:
+    """The page's text: by its byte order mark, else the header's charset, else the one
+    its ``<meta>`` declares, else UTF-8.
+
+    >>> _decode_page(b'<meta charset=iso-8859-1>\\xe9', None)[-1] == chr(0xE9)
+    True
+    """
+    if body.startswith(codecs.BOM_UTF8):
+        return body.decode("utf-8-sig", errors="replace")
+    if body.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+        return body.decode("utf-16", errors="replace")
+    codec = _web_codec(header_charset)
+    if codec is None:
+        codec = _web_codec(_meta_charset(body[:META_SCAN_BYTES]))
+        if codec and codec.startswith("utf-16"):
+            codec = None  # a meta readable as bytes cannot be UTF-16
+    return body.decode(codec or "utf-8", errors="replace")
+
+
 def _http_html(url: str) -> str:
-    body, encoding = _http_get(url, max_bytes=MAX_PAGE_BYTES)
-    return body.decode(encoding, errors="replace")
+    body, charset, final_url = _http_get(url, max_bytes=MAX_PAGE_BYTES)
+    return _Page(_decode_page(body, charset), final_url)
 
 
 def _download_images(post: PublishedPost, assets_dir: Path, download) -> None:

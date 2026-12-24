@@ -545,3 +545,119 @@ def test_alt_text_with_brackets_and_a_rule_line_stay_safe_markdown():
     assert "![Chart \\[source: CDC\\]](<https://pbs.twimg.com/media/P.jpg>)" in md
     assert "> \\---" in md  # not a heading underline
     assert post.items[1]["photos"][0]["src"] == "https://b.s3.amazonaws.com/cover.jpg"  # the original, not a thumbnail
+
+
+def test_addresses_resolve_against_where_the_page_was_served_from_and_its_base():
+    from article.published import _Page
+
+    html = '<article><p><a href="next">n</a></p><img src="img/a.png"></article>'
+    page = _Page(html, "https://example.org/blog/2026/post/")
+    post = fetch_published("https://example.org/old", get_html=lambda u: page)
+    assert post.url == "https://example.org/old"
+    assert post.images[0]["src"] == "https://example.org/blog/2026/post/img/a.png"
+    assert post.items[0]["links"][0]["href"] == "https://example.org/blog/2026/post/next"
+    based = fetch_published(
+        "https://example.org/old", get_html=lambda u: '<base href="/assets/">' + html
+    )
+    assert based.images[0]["src"] == "https://example.org/assets/img/a.png"
+    hostile = fetch_published(
+        "https://example.org/old", get_html=lambda u: '<base href="file:///etc/">' + html
+    )
+    assert hostile.images[0]["src"] == "https://example.org/img/a.png"
+
+
+@pytest.mark.parametrize(
+    "body, header",
+    [
+        (b'<meta charset=iso-8859-1><p>Caf\xe9 \x93x\x94</p>', None),
+        (b'<meta http-equiv="Content-Type" content="text/html; charset=windows-1252"><p>Caf\xe9 \x93x\x94</p>', None),
+        ("<p>Caf\xe9 “x”</p>".encode(), None),
+        ("<meta charset=nonsense><p>Caf\xe9 “x”</p>".encode(), "bogus"),
+        ('<!-- <meta charset="koi8-r"> --><p>Caf\xe9 “x”</p>'.encode(), None),
+        (b"<meta charset=koi8-r><p>Caf\xe9 \x93x\x94</p>", "cp1252"),  # the header wins
+        (b'\xef\xbb\xbf' + "<p>Caf\xe9 “x”</p>".encode(), "cp1252"),  # a BOM wins
+    ],
+)
+def test_a_page_is_decoded_by_the_charset_it_declares(body, header):
+    from article.published import _decode_page
+
+    assert "Caf\xe9 “x”" in _decode_page(body, header)
+
+
+def test_source_line_breaks_do_not_split_a_table_cell_or_a_caption():
+    html = (
+        "<article><table><tr><td>foo\n   bar</td></tr></table>"
+        '<figure><img src="https://example.org/a.png"><figcaption>two\n  lines</figcaption></figure></article>'
+    )
+    table, image = parse_published(html, url="https://example.org/p").items
+    assert table["rows"] == [["foo bar"]] and image["caption"] == "two lines"
+
+
+def test_a_card_cover_or_tweet_photo_without_a_source_is_not_the_post_itself():
+    html = (
+        '<article><div data-component-name="DigestPostEmbed"><p>Card</p><img>'
+        '<img src=""><img src="data:image/gif;base64,AA"></div>'
+        "<div data-component-name=\"Twitter2ToDOM\" data-attrs='"
+        '{"full_text": "t", "photos": [{"img_url": "   "}, {"img_url": "https://example.org/p.jpg"}]}\'></div></article>'
+    )
+    card, tweet = parse_published(html, url="https://example.org/p").items
+    assert "photos" not in card
+    assert [p["src"] for p in tweet["photos"]] == ["https://example.org/p.jpg"]
+
+
+def test_a_page_cannot_choose_a_codec_the_web_does_not_use():
+    from article.published import _decode_page
+
+    for label in ("punycode", "idna", "unicode_escape", "utf-7", "rot13", "base64"):
+        body = f"<meta charset={label}><p>Caf\xe9 \\x41 +AEE-</p>".encode()
+        assert "Caf\xe9 \\x41 +AEE-" in _decode_page(body, None), label
+        assert "Caf\xe9" in _decode_page(body, label), label
+
+
+def test_only_a_meta_declaration_sets_the_charset():
+    from article.published import _decode_page
+
+    body = (
+        '<meta name="description" content="How charset=koi8-r works">'
+        '<script>"<!--"; "<meta charset=koi8-r>"</script><div data-charset="koi8-r"></div>'
+        '<meta charset="utf-8"><p>Caf\xe9</p>'
+    ).encode()
+    assert "Caf\xe9" in _decode_page(body, None)
+
+
+@pytest.mark.parametrize("href", ["http://[", "http:", "javascript:alert(1)"])
+def test_a_useless_base_is_ignored(href):
+    html = f'<base href="{href}"><article><img src="a.png"></article>'
+    post = parse_published(html, url="https://example.org/d/p")
+    assert post.images[0]["src"] == "https://example.org/d/a.png"
+
+
+def test_the_fetch_follows_redirects_and_decodes_the_final_page(monkeypatch):
+    import httpx
+
+    from article import published
+
+    def serve(request):
+        if request.url.path == "/old":
+            return httpx.Response(301, headers={"location": "/new/post/"})
+        return httpx.Response(
+            200,
+            headers={"content-type": "text/html; charset=koi8-r"},
+            content="<article><p>\u043f\u0440\u0438\u0432\u0435\u0442</p><img src=a.png></article>".encode("koi8-r"),
+        )
+
+    client = httpx.Client(transport=httpx.MockTransport(serve))
+    monkeypatch.setattr(httpx, "stream", client.stream)
+    monkeypatch.setattr(published, "_check_public_http", lambda url: None)
+    post = fetch_published("https://example.org/old")
+    assert post.items[0]["text"] == "\u043f\u0440\u0438\u0432\u0435\u0442"
+    assert post.images[0]["src"] == "https://example.org/new/post/a.png"
+
+
+def test_a_line_break_in_a_cell_or_caption_is_a_space_and_hash_is_no_photo():
+    html = (
+        "<article><table><tr><td>foo<br>bar</td></tr></table>"
+        '<div data-component-name="DigestPostEmbed"><p>Card</p><img src="#"><img src="?"></div></article>'
+    )
+    table, card = parse_published(html, url="https://example.org/p").items
+    assert table["rows"] == [["foo bar"]] and "photos" not in card
