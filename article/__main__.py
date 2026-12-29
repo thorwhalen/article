@@ -75,8 +75,8 @@ def syndicate_secondary(
 ):
     """Phase 2 — syndicate to secondary platforms, injecting canonical_url for SEO.
 
-    Refused while the Substack post is still a draft (its URL would be a 404), unless
-    ``allow_unpublished``.
+    Refused when the Substack post is not recorded as published and its URL is not live
+    (other platforms would point at a 404), unless ``allow_unpublished``.
     """
     settings, article, store = _prepare(
         article_path, env_file=env_file, state_path=state_path
@@ -178,7 +178,7 @@ _dispatch_config = {
     for command in ("publish-primary", "syndicate-secondary")
 }
 _dispatch_config["syndicate-secondary"]["allow_unpublished"] = {
-    "help": "Syndicate even though the Substack post is still a draft (its URL is a 404)"
+    "help": "Syndicate even though the Substack post is not recorded as published and its URL is not live"
 }
 _dispatch_config["draft-substack"] = {
     "article_path": {"help": "Path to the essay Markdown file (or article JSON)"},

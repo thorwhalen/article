@@ -133,6 +133,14 @@ def test_a_first_run_that_fails_is_recorded_and_replaced_by_the_next(tmp_path):
     article = load_article(ARTICLE)
     asyncio.run(engine.publish_primary(article))
     assert engine.store["hello"]["primary"]["state"] == "failed"
+
+    async def refuse_again(article, **_):
+        raise RuntimeError("another reason")
+
+    engine.resolve_adapter = lambda name: refuse_again
+    asyncio.run(engine.publish_primary(article))
+    assert "another reason" in engine.store["hello"]["primary"]["error"]
+    assert "primary_failure" not in engine.store["hello"]
     engine.resolve_adapter = lambda name: _draft
     asyncio.run(engine.publish_primary(article))
     assert engine.store["hello"]["primary"]["state"] == "success"

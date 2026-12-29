@@ -247,7 +247,7 @@ class PipelineEngine:
     def _record(self, article: Article, result: PublishResult, *, phase: Phase) -> None:
         """Persist a result into the per-slug state record (best-effort).
 
-        ``primary`` is the last run that succeeded: the next one needs
+        ``primary`` is the last run that succeeded (until one has, the latest): the next one needs
         its ``draft_id``, ``revision`` and ``status``. A run that did not succeed is
         kept beside it, under ``primary_failure``, until one does.
         """
