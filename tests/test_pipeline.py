@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import asyncio
 import functools
+import json
 import os
 
 import pytest
@@ -111,6 +112,21 @@ def test_load_article_valid():
         "medium",
         "substack",
     ]
+
+
+@pytest.mark.parametrize("length", [10, 300, 5000, 100_000])
+def test_load_article_reads_a_json_string_of_any_length(length):
+    fields = {"title": "T", "slug": "t", "content_markdown": "word" * length}
+    assert load_article(json.dumps(fields)).content_markdown == "word" * length
+
+
+def test_load_article_raises_a_real_file_error(monkeypatch):
+    def denied(self, **_):
+        raise PermissionError(13, "Permission denied")
+
+    monkeypatch.setattr("article.config.Path.exists", denied)
+    with pytest.raises(PermissionError):
+        load_article("locked/article.json")
 
 
 def test_load_article_friendly_error_names_fields():
