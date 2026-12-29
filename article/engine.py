@@ -39,6 +39,7 @@ from .base import (
     Phase,
     PlatformName,
     PublishResult,
+    PublishState,
     RunSummary,
 )
 from .config import Article, Settings, load_settings
@@ -238,12 +239,23 @@ class PipelineEngine:
             return PublishResult.failure(platform, error=f"{type(e).__name__}: {e}")
 
     def _record(self, article: Article, result: PublishResult, *, phase: Phase) -> None:
-        """Persist a result into the per-slug state record (best-effort)."""
+        """Persist a result into the per-slug state record (best-effort).
+
+        ``primary`` is the last run that made or updated the draft: the next one needs
+        its ``draft_id``, ``revision`` and ``status``. A run that did not succeed is
+        kept beside it, under ``primary_failure``, until one does.
+        """
         slot = "primary" if phase is Phase.PUBLISH_PRIMARY else "syndication"
         record = dict(self.store.get(article.slug, {}))
         record.setdefault("title", article.title)
         if phase is Phase.PUBLISH_PRIMARY:
-            record["primary"] = result.as_record()
+            earlier = record.get("primary") or {}
+            if result.ok or earlier.get("state") != PublishState.SUCCESS.value:
+                record["primary"] = result.as_record()
+                if "primary_failure" in record:
+                    record["primary_failure"] = None
+            else:
+                record["primary_failure"] = result.as_record()
         else:
             syndication = dict(record.get("syndication", {}))
             syndication[result.platform] = result.as_record()
