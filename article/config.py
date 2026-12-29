@@ -213,6 +213,18 @@ def _format_validation_error(exc: ValidationError, *, source: str) -> str:
     return "\n".join(lines)
 
 
+def _exists(path: Path) -> bool:
+    """Whether ``path`` exists; ``False`` for a text that cannot be a path at all.
+
+    >>> _exists(Path("x" * 5000)), _exists(Path("a\\0b"))
+    (False, False)
+    """
+    try:
+        return path.exists()
+    except (OSError, ValueError):  # too long for a file name, or a null character
+        return False
+
+
 def load_article(source: ArticleSource) -> Article:
     """Load and validate an :class:`Article` from a file, a JSON string, or a mapping.
 
@@ -248,7 +260,7 @@ def load_article(source: ArticleSource) -> Article:
         text = str(source)
         # Heuristic: a path that exists is a file; otherwise treat as inline JSON.
         path = Path(text).expanduser()
-        if path.exists():
+        if _exists(path):
             origin = text
             raw = path.read_text(encoding="utf-8")
             if path.suffix.lower() in MARKDOWN_SUFFIXES:
