@@ -11,7 +11,8 @@ mapping interface — the JSON file can later be swapped for SQLite, Redis, S3
         "slug": "hello-world",
         "title": "Hello World",
         "canonical_url": "https://me.substack.com/p/hello-world",
-        "primary": {...},          # phase-1 result record
+        "primary": {...},          # the last phase-1 run that succeeded (until one has, the latest)
+        "primary_failure": {...},  # a later phase-1 run that did not (null once one does)
         "syndication": {"medium": {...}, "dev_to": {...}},
         "updated_at": "2026-06-21T...",
     }

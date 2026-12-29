@@ -235,11 +235,11 @@ def test_one_platform_failure_does_not_abort(tmp_path):
 
     assert not summary.ok  # there was a failure ...
     assert [r.platform for r in summary.failures] == [MEDIUM]
-    # ... but the other platforms still ran and succeeded.
-    assert {r.platform for r in summary.successes} == {DEV_TO, HASHNODE}
+    # ... but the other platforms still ran (they are stubs: a step to do by hand).
+    assert {r.platform for r in summary.manual_steps} == {DEV_TO, HASHNODE}
     # Partial progress was persisted for the survivors.
     record = engine.store[art.slug]
-    assert record["syndication"][DEV_TO]["state"] == "success"
+    assert record["syndication"][DEV_TO]["state"] == "manual"
     assert record["syndication"][MEDIUM]["state"] == "failed"
 
 

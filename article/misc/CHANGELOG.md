@@ -2,6 +2,11 @@
 
 AI-assisted change log (major changes only).
 
+## 2026-12-29 — Honest results for stubs; a failed run keeps the draft's record
+
+- Dev.to and Hashnode send nothing yet: their result is now `manual` (`[todo]`) with the step to do by hand, not `success`.
+- State file: `primary` stays the last phase-1 run that succeeded (until one has, it is the latest run); a later one that did not is recorded under `primary_failure`. Phase 2 checks that the primary address is live unless the post is recorded as published.
+
 ## 2026-12-06 — Image widths for Substack drafts
 
 - A paragraph holding only one `<img src alt title width>` is read like `![alt](src "title")` (same upload, alt, caption); `width` (pixels or a percentage of the 728 px column, capped there) becomes the image node's `resizeWidth`. `SubstackConfig.image_width` sets a default. `preflight` takes `widths=` (an out-dict) and `default_width=`. Not applied when updating a draft in place. Any other raw HTML is still refused.

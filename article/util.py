@@ -98,6 +98,20 @@ async def human_delay(
     return delay
 
 
+def post_by_hand_step(
+    platform_name: str, new_post_url: str, canonical_url: Optional[str]
+) -> str:
+    """What a person must do on a platform this package cannot post to yet.
+
+    >>> post_by_hand_step("Dev.to", "https://dev.to/new", "https://me.substack.com/p/t")
+    'nothing was sent, posting to Dev.to is not implemented yet: create the post by hand at https://dev.to/new and set its canonical URL to https://me.substack.com/p/t'
+    """
+    return (
+        f"nothing was sent, posting to {platform_name} is not implemented yet: create "
+        f"the post by hand at {new_post_url} and set its canonical URL to {canonical_url}"
+    )
+
+
 def require_canonical_url(platform: str, canonical_url: Optional[str]) -> str:
     """Return ``canonical_url`` or raise — the SSOT link is never optional.
 

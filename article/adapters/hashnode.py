@@ -30,11 +30,12 @@ from typing import Any, Mapping, Optional
 from ..base import HASHNODE, AdapterError, PublishResult
 from ..config import Article, HashnodeConfig
 from ..registry import register_adapter
-from ..util import coalesce, get_logger, require_canonical_url
+from ..util import coalesce, get_logger, post_by_hand_step, require_canonical_url
 
 _log = get_logger()
 
 _ENDPOINT = "https://gql.hashnode.com"
+_NEW_POST_URL = "https://hashnode.com"
 
 _PUBLISH_MUTATION = (
     "mutation PublishPost($input: PublishPostInput!) "
@@ -80,7 +81,9 @@ async def publish(
     config: HashnodeConfig,
     secrets: Mapping[str, Any],
 ) -> PublishResult:
-    """Syndicate ``article`` to Hashnode with ``originalArticleURL`` set to the SSOT.
+    """Build the Hashnode request for ``article``, ``originalArticleURL`` set to the SSOT.
+
+    A stub: it sends nothing, and its result says so (:meth:`PublishResult.manual`).
 
     >>> import asyncio
     >>> from article.config import Article, HashnodeConfig
@@ -137,10 +140,9 @@ async def publish(
 
     status = "draft" if config.publish_as_draft else "published"
     _log.info("[hashnode] STUB: would POST %s (%s)", _ENDPOINT, status)
-    return PublishResult.success(
+    return PublishResult.manual(
         HASHNODE,
-        url=None,
-        status=status,
+        next_step=post_by_hand_step("Hashnode", _NEW_POST_URL, canonical_url),
         canonical_url=canonical_url,
         detail={
             "stub": True,

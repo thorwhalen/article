@@ -27,11 +27,12 @@ from typing import Any, Mapping, Optional
 from ..base import DEV_TO, PublishResult
 from ..config import Article, DevToConfig
 from ..registry import register_adapter
-from ..util import coalesce, get_logger, require_canonical_url
+from ..util import coalesce, get_logger, post_by_hand_step, require_canonical_url
 
 _log = get_logger()
 
 _ENDPOINT = "https://dev.to/api/articles"
+_NEW_POST_URL = "https://dev.to/new"
 _DEVTO_MAX_TAGS = 4
 
 
@@ -66,7 +67,9 @@ async def publish(
     config: DevToConfig,
     secrets: Mapping[str, Any],
 ) -> PublishResult:
-    """Syndicate ``article`` to Dev.to with ``canonical_url`` pointing at the SSOT.
+    """Build the Dev.to payload of ``article``, ``canonical_url`` pointing at the SSOT.
+
+    A stub: it sends nothing, and its result says so (:meth:`PublishResult.manual`).
 
     >>> import asyncio
     >>> from article.config import Article, DevToConfig
@@ -108,10 +111,9 @@ async def publish(
 
     status = "published" if payload["article"]["published"] else "draft"
     _log.info("[dev_to] STUB: would POST %s (%s)", _ENDPOINT, status)
-    return PublishResult.success(
+    return PublishResult.manual(
         DEV_TO,
-        url=None,
-        status=status,
+        next_step=post_by_hand_step("Dev.to", _NEW_POST_URL, canonical_url),
         canonical_url=canonical_url,
         detail={
             "stub": True,
