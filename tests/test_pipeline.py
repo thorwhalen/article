@@ -120,6 +120,15 @@ def test_load_article_reads_a_json_string_of_any_length(length):
     assert load_article(json.dumps(fields)).content_markdown == "word" * length
 
 
+def test_load_article_raises_a_real_file_error(monkeypatch):
+    def denied(self, **_):
+        raise PermissionError(13, "Permission denied")
+
+    monkeypatch.setattr("article.config.Path.exists", denied)
+    with pytest.raises(PermissionError):
+        load_article("locked/article.json")
+
+
 def test_load_article_friendly_error_names_fields():
     with pytest.raises(ArticleValidationError) as ei:
         load_article({"title": "x", "slug": "Bad Slug", "content_markdown": ""})

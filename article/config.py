@@ -18,6 +18,7 @@ Per-platform presence is the on/off switch: a platform absent from
 
 from __future__ import annotations
 
+import errno
 import json
 import os
 from pathlib import Path
@@ -216,12 +217,18 @@ def _format_validation_error(exc: ValidationError, *, source: str) -> str:
 def _exists(path: Path) -> bool:
     """Whether ``path`` exists; ``False`` for a text that cannot be a path at all.
 
+    Any other error (a folder one may not read) is raised, as it is about a real path.
+
     >>> _exists(Path("x" * 5000)), _exists(Path("a\\0b"))
     (False, False)
     """
     try:
         return path.exists()
-    except (OSError, ValueError):  # too long for a file name, or a null character
+    except ValueError:  # a null character
+        return False
+    except OSError as e:
+        if e.errno != errno.ENAMETOOLONG:
+            raise
         return False
 
 
