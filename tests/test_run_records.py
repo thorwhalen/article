@@ -66,7 +66,9 @@ async def _refuse(article, *, canonical_url, config, secrets):
 
 
 @pytest.mark.parametrize("platform", [DEV_TO, HASHNODE])
-def test_a_platform_that_was_sent_nothing_is_not_reported_as_done(tmp_path, platform):
+def test_a_platform_that_was_sent_nothing_is_not_reported_as_done(
+    tmp_path, platform, caplog
+):
     engine = _engine(tmp_path, _draft)
     article = load_article(ARTICLE)
     asyncio.run(engine.publish_primary(article))
@@ -77,7 +79,9 @@ def test_a_platform_that_was_sent_nothing_is_not_reported_as_done(tmp_path, plat
     )
     assert summary.successes == () and summary.ok
     assert f"[todo] {platform}: nothing was sent" in summary.render()
-    assert f"{PUBLICATION_URL}/p/hello" in summary.render()
+    step = summary.by_platform[platform].detail["next_step"]
+    assert f"{PUBLICATION_URL}/p/hello" in step
+    assert not [r for r in caplog.records if r.levelname == "ERROR"]
     assert engine.store["hello"]["syndication"][platform]["state"] == "manual"
 
 
@@ -94,9 +98,34 @@ def test_a_failed_run_keeps_the_record_of_the_draft(tmp_path):
     # still known to be a draft, so phase 2 still checks its address
     with pytest.raises(CanonicalUrlNotLive):
         asyncio.run(engine.syndicate_secondary(article))
+    no_substack = load_article({**ARTICLE, "platforms": {"dev_to": {}}})
+    asyncio.run(engine.publish_primary(no_substack))
+    assert engine.store["hello"]["primary"] == good
     engine.resolve_adapter = lambda name: _draft
     asyncio.run(engine.publish_primary(article))
     assert engine.store["hello"]["primary_failure"] is None
+
+
+@pytest.mark.parametrize("primary", [{"state": "failed", "status": None}, None])
+def test_an_address_not_known_to_be_published_is_checked(tmp_path, primary):
+    engine = _engine(tmp_path, _draft)
+    engine.store["hello"] = {
+        "canonical_url": f"{PUBLICATION_URL}/p/hello",
+        **({"primary": primary} if primary else {}),
+    }
+    with pytest.raises(CanonicalUrlNotLive, match="not known to be published"):
+        asyncio.run(engine.syndicate_secondary(load_article(ARTICLE)))
+    engine.is_live = lambda url: True
+    assert asyncio.run(engine.syndicate_secondary(load_article(ARTICLE))).ok
+
+
+def test_the_address_of_a_published_post_is_not_checked(tmp_path):
+    engine = _engine(tmp_path, _draft)
+    engine.store["hello"] = {
+        "canonical_url": f"{PUBLICATION_URL}/p/hello",
+        "primary": {"state": "success", "status": "published"},
+    }
+    assert asyncio.run(engine.syndicate_secondary(load_article(ARTICLE))).ok
 
 
 def test_a_first_run_that_fails_is_recorded_and_replaced_by_the_next(tmp_path):

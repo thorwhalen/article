@@ -77,8 +77,8 @@ class PipelineEngine:
     settings: Settings
     store: MutableMapping
     resolve_adapter: AdapterResolver = field(default=get_adapter)
-    #: ``url -> bool``: is the canonical URL live? Asked in phase 2 only while the
-    #: primary post is still a draft. Defaults to one HTTP GET (:func:`url_is_live`).
+    #: ``url -> bool``: is the canonical URL live? Asked in phase 2 unless the
+    #: primary post is recorded as published. Defaults to one HTTP GET (:func:`url_is_live`).
     is_live: Callable[[str], bool] = field(default=url_is_live)
 
     def __post_init__(self) -> None:
@@ -144,8 +144,8 @@ class PipelineEngine:
 
         Raises :class:`~article.base.CanonicalUrlMissing` if phase 1 hasn't
         recorded a canonical URL for this slug yet, and
-        :class:`~article.base.CanonicalUrlNotLive` if the primary post is still a
-        draft whose URL does not resolve (``allow_unpublished=True`` skips the check).
+        :class:`~article.base.CanonicalUrlNotLive` if the primary post is not recorded
+        as published and its URL does not resolve (``allow_unpublished=True`` skips the check).
         """
         canonical_url = self.store.get_canonical_url(article.slug)
         if not canonical_url:
@@ -155,10 +155,13 @@ class PipelineEngine:
             )
 
         primary = self.store.get(article.slug, {}).get("primary", {})
-        if primary.get("status") == "draft" and not allow_unpublished:
+        is_draft = primary.get("status") == "draft"
+        succeeded = primary.get("state") == PublishState.SUCCESS.value
+        if (is_draft or not succeeded) and not allow_unpublished:
             if not self.is_live(canonical_url):
+                standing = "still a draft" if is_draft else "not known to be published"
                 raise CanonicalUrlNotLive(
-                    f"The primary post for {article.slug!r} is still a draft: "
+                    f"The primary post for {article.slug!r} is {standing}: "
                     f"{canonical_url} does not resolve yet, so syndicating now would "
                     f"point other platforms at a 404. Publish it from the Substack "
                     f"editor first (or pass allow_unpublished to override)."
@@ -228,6 +231,9 @@ class PipelineEngine:
             )
             if result.ok:
                 self._log.info("[%s] ok: %s", platform, result.url or "(no url)")
+            elif result.state is PublishState.MANUAL:
+                step = result.detail.get("next_step")
+                self._log.info("[%s] to do by hand: %s", platform, step)
             else:
                 self._log.error("[%s] failed: %s", platform, result.error)
             return result
@@ -241,7 +247,7 @@ class PipelineEngine:
     def _record(self, article: Article, result: PublishResult, *, phase: Phase) -> None:
         """Persist a result into the per-slug state record (best-effort).
 
-        ``primary`` is the last run that made or updated the draft: the next one needs
+        ``primary`` is the last run that succeeded: the next one needs
         its ``draft_id``, ``revision`` and ``status``. A run that did not succeed is
         kept beside it, under ``primary_failure``, until one does.
         """

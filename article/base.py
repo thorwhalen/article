@@ -56,7 +56,7 @@ class PublishState(str, Enum):
     SUCCESS = "success"
     FAILED = "failed"
     SKIPPED = "skipped"
-    #: Nothing was sent: the platform has no usable API, so the result carries
+    #: Nothing was sent (no usable API, or no adapter for it yet): the result carries
     #: the steps for a person to do by hand (``detail["next_step"]``).
     MANUAL = "manual"
 
