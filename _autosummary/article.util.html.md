@@ -18,6 +18,7 @@ keyword-only parameters so the helpers stay deterministic under test.
 | [`coalesce`](#article.util.coalesce)(\*values)                               | First non-`None` value, else `None` (SQL `COALESCE`).                   |
 | [`get_logger`](#article.util.get_logger)([name])                               | Return the package logger, attaching a single stderr handler once.      |
 | [`human_delay`](#article.util.human_delay)(min_seconds, max_seconds, \*[, ...]) | Sleep a randomized, human-like interval; return the delay used.         |
+| [`post_by_hand_step`](#article.util.post_by_hand_step)(platform_name, ...)            | What a person must do on a platform this package cannot post to yet.    |
 | [`read_json`](#article.util.read_json)(path, \*[, default])                   | Read and parse a JSON file, returning `default` if it doesn't exist.    |
 | [`require_canonical_url`](#article.util.require_canonical_url)(platform, canonical_url)   | Return `canonical_url` or raise — the SSOT link is never optional.      |
 | [`run_sync`](#article.util.run_sync)(coro)                                   | Run an async coroutine to completion from sync code (CLI entry points). |
@@ -86,6 +87,18 @@ tests:
 
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
+
+### article.util.post_by_hand_step(platform_name, new_post_url, canonical_url)
+
+What a person must do on a platform this package cannot post to yet.
+
+```pycon
+>>> post_by_hand_step("Dev.to", "https://dev.to/new", "https://me.substack.com/p/t")
+'nothing was sent, posting to Dev.to is not implemented yet: create the post by hand at https://dev.to/new and set its canonical URL to https://me.substack.com/p/t'
+```
+
+* **Return type:**
+  [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 ### article.util.read_json(path, `*`, default=None)
 

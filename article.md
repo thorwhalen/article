@@ -1,4 +1,4 @@
-> built 2026-12-24 04:52 UTC from 6c4efb6 (main) · article 0.1.9. Details: build_info.json
+> built 2026-12-29 20:58 UTC from e54aceb (main) · article 0.1.10. Details: build_info.json
 
 # index.html.md
 
@@ -108,7 +108,7 @@ After `pip install`, the `article` console script is equivalent
 
 Instead of a Markdown file, an article can be one JSON file. One standardized file is the single source of truth for content **and** which
 platforms to publish to — a platform is published only if it appears under
-`platforms` (see [`examples/article.example.json`]()):
+`platforms` (see [`examples/article.example.json`](examples/article.example.json)):
 
 ```json
 {
@@ -128,7 +128,7 @@ platforms to publish to — a platform is published only if it appears under
 ## Configuration
 
 Secrets and settings load from `.env` (see
-[`.env.example`]()) — copy it and fill in what you use:
+[`.env.example`](.env.example)) — copy it and fill in what you use:
 
 ```bash
 cp .env.example .env
@@ -184,7 +184,7 @@ async def publish(article, *, canonical_url, config, secrets):
 
 > - **Substack**: real. Creates unpublished drafts through python-substack; never publishes.
 > - **Medium**: honest manual step. Its API is closed to new integrations, so the adapter sends nothing and reports a `[todo]` result: open Medium’s *Import a story* page (https://medium.com/p/import) and paste the published Substack URL, which sets the canonical link.
-> - **Dev.to, Hashnode**: still stubs; they build the payload (with the canonical field) but make no network call.
+> - **Dev.to, Hashnode**: still stubs; they build the payload (with the canonical field), send nothing, and report a `[todo]` result with what to do by hand.
 
 
 # api.html.md
@@ -475,8 +475,8 @@ Coordinates the publishing phases over an injected store + settings.
 
 #### is_live(`*`, timeout=10.0)
 
-`url -> bool`: is the canonical URL live? Asked in phase 2 only while the
-primary post is still a draft. Defaults to one HTTP GET (`url_is_live()`).
+`url -> bool`: is the canonical URL live? Asked in phase 2 unless the
+primary post is recorded as published. Defaults to one HTTP GET (`url_is_live()`).
 
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
@@ -508,8 +508,8 @@ Syndicate to each configured secondary, injecting the canonical URL.
 
 Raises [`CanonicalUrlMissing`](_autosummary/article.base.html.md#article.base.CanonicalUrlMissing) if phase 1 hasn’t
 recorded a canonical URL for this slug yet, and
-[`CanonicalUrlNotLive`](_autosummary/article.base.html.md#article.base.CanonicalUrlNotLive) if the primary post is still a
-draft whose URL does not resolve (`allow_unpublished=True` skips the check).
+[`CanonicalUrlNotLive`](_autosummary/article.base.html.md#article.base.CanonicalUrlNotLive) if the primary post is not recorded
+as published and its URL does not resolve (`allow_unpublished=True` skips the check).
 
 * **Return type:**
   [`RunSummary`](_autosummary/article.base.html.md#article.base.RunSummary)
@@ -620,11 +620,11 @@ Outcome state of a single platform publish attempt.
 
 #### MANUAL *= 'manual'*
 
-the platform has no usable API, so the result carries
+the result carries
 the steps for a person to do by hand (`detail["next_step"]`).
 
 * **Type:**
-  Nothing was sent
+  Nothing was sent (no usable API, or no adapter for it yet)
 
 ### *class* article.PublishedPost(url, title, items, author=None, published=None, subtitle=None, truncated=False)
 
@@ -1023,12 +1023,14 @@ Quirks encoded here (these *drift* — verified live):
 
 ### Functions
 
-| [`publish`](_autosummary/article.adapters.dev_to.html.md#article.adapters.dev_to.publish)(article, \*, canonical_url, config, ...)   | Syndicate `article` to Dev.to with `canonical_url` pointing at the SSOT.   |
-|-----------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------|
+| [`publish`](_autosummary/article.adapters.dev_to.html.md#article.adapters.dev_to.publish)(article, \*, canonical_url, config, ...)   | Build the Dev.to payload of `article`, `canonical_url` pointing at the SSOT.   |
+|-----------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
 
 ### *async* article.adapters.dev_to.publish(article, `*`, canonical_url, config, secrets)
 
-Syndicate `article` to Dev.to with `canonical_url` pointing at the SSOT.
+Build the Dev.to payload of `article`, `canonical_url` pointing at the SSOT.
+
+A stub: it sends nothing, and its result says so (`PublishResult.manual()`).
 
 ```pycon
 >>> import asyncio
@@ -1084,12 +1086,14 @@ removed — don’t use them.
 
 ### Functions
 
-| [`publish`](_autosummary/article.adapters.hashnode.html.md#article.adapters.hashnode.publish)(article, \*, canonical_url, config, ...)   | Syndicate `article` to Hashnode with `originalArticleURL` set to the SSOT.   |
-|-----------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| [`publish`](_autosummary/article.adapters.hashnode.html.md#article.adapters.hashnode.publish)(article, \*, canonical_url, config, ...)   | Build the Hashnode request for `article`, `originalArticleURL` set to the SSOT.   |
+|-----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
 
 ### *async* article.adapters.hashnode.publish(article, `*`, canonical_url, config, secrets)
 
-Syndicate `article` to Hashnode with `originalArticleURL` set to the SSOT.
+Build the Hashnode request for `article`, `originalArticleURL` set to the SSOT.
+
+A stub: it sends nothing, and its result says so (`PublishResult.manual()`).
 
 ```pycon
 >>> import asyncio
@@ -1542,11 +1546,11 @@ Outcome state of a single platform publish attempt.
 
 #### MANUAL *= 'manual'*
 
-the platform has no usable API, so the result carries
+the result carries
 the steps for a person to do by hand (`detail["next_step"]`).
 
 * **Type:**
-  Nothing was sent
+  Nothing was sent (no usable API, or no adapter for it yet)
 
 ### *class* article.base.RunSummary(phase, results, canonical_url=None)
 
@@ -1958,8 +1962,8 @@ Coordinates the publishing phases over an injected store + settings.
 
 #### is_live(`*`, timeout=10.0)
 
-`url -> bool`: is the canonical URL live? Asked in phase 2 only while the
-primary post is still a draft. Defaults to one HTTP GET ([`url_is_live()`](_autosummary/article.engine.html.md#article.engine.url_is_live)).
+`url -> bool`: is the canonical URL live? Asked in phase 2 unless the
+primary post is recorded as published. Defaults to one HTTP GET ([`url_is_live()`](_autosummary/article.engine.html.md#article.engine.url_is_live)).
 
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
@@ -1991,8 +1995,8 @@ Syndicate to each configured secondary, injecting the canonical URL.
 
 Raises [`CanonicalUrlMissing`](_autosummary/article.base.html.md#article.base.CanonicalUrlMissing) if phase 1 hasn’t
 recorded a canonical URL for this slug yet, and
-[`CanonicalUrlNotLive`](_autosummary/article.base.html.md#article.base.CanonicalUrlNotLive) if the primary post is still a
-draft whose URL does not resolve (`allow_unpublished=True` skips the check).
+[`CanonicalUrlNotLive`](_autosummary/article.base.html.md#article.base.CanonicalUrlNotLive) if the primary post is not recorded
+as published and its URL does not resolve (`allow_unpublished=True` skips the check).
 
 * **Return type:**
   [`RunSummary`](_autosummary/article.base.html.md#article.base.RunSummary)
@@ -2321,7 +2325,8 @@ mapping interface — the JSON file can later be swapped for SQLite, Redis, S3
     "slug": "hello-world",
     "title": "Hello World",
     "canonical_url": "https://me.substack.com/p/hello-world",
-    "primary": {...},          # phase-1 result record
+    "primary": {...},          # the last phase-1 run that succeeded (until one has, the latest)
+    "primary_failure": {...},  # a later phase-1 run that did not (null once one does)
     "syndication": {"medium": {...}, "dev_to": {...}},
     "updated_at": "2026-06-21T...",
 }
@@ -2438,6 +2443,7 @@ keyword-only parameters so the helpers stay deterministic under test.
 | [`coalesce`](_autosummary/article.util.html.md#article.util.coalesce)(\*values)                               | First non-`None` value, else `None` (SQL `COALESCE`).                   |
 | [`get_logger`](_autosummary/article.util.html.md#article.util.get_logger)([name])                               | Return the package logger, attaching a single stderr handler once.      |
 | [`human_delay`](_autosummary/article.util.html.md#article.util.human_delay)(min_seconds, max_seconds, \*[, ...]) | Sleep a randomized, human-like interval; return the delay used.         |
+| [`post_by_hand_step`](_autosummary/article.util.html.md#article.util.post_by_hand_step)(platform_name, ...)            | What a person must do on a platform this package cannot post to yet.    |
 | [`read_json`](_autosummary/article.util.html.md#article.util.read_json)(path, \*[, default])                   | Read and parse a JSON file, returning `default` if it doesn't exist.    |
 | [`require_canonical_url`](_autosummary/article.util.html.md#article.util.require_canonical_url)(platform, canonical_url)   | Return `canonical_url` or raise — the SSOT link is never optional.      |
 | [`run_sync`](_autosummary/article.util.html.md#article.util.run_sync)(coro)                                   | Run an async coroutine to completion from sync code (CLI entry points). |
@@ -2507,6 +2513,18 @@ tests:
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
+### article.util.post_by_hand_step(platform_name, new_post_url, canonical_url)
+
+What a person must do on a platform this package cannot post to yet.
+
+```pycon
+>>> post_by_hand_step("Dev.to", "https://dev.to/new", "https://me.substack.com/p/t")
+'nothing was sent, posting to Dev.to is not implemented yet: create the post by hand at https://dev.to/new and set its canonical URL to https://me.substack.com/p/t'
+```
+
+* **Return type:**
+  [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
+
 ### article.util.read_json(path, `*`, default=None)
 
 Read and parse a JSON file, returning `default` if it doesn’t exist.
@@ -2567,18 +2585,16 @@ Current UTC time as an ISO-8601 string (clock injectable for tests).
 
 # About this build
 
-This documentation was built on **2026-12-24 04:52 UTC** from commit 6c4efb6 on branch main, for **article 0.1.9** (from pyproject.toml).
+This documentation was built on **2026-12-29 20:58 UTC** from commit e54aceb on branch main, for **article 0.1.10** (from pyproject.toml).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.9) is behind the latest release on PyPI (0.1.10): `pip install article` gives newer code than these docs describe.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 6c4efb62b2c5ed6aed4a0934efd5d55536f0e3a6 |
+| Commit              | e54acebbbb7ae0d60920577ae20cf25ed175443f |
 | Branch              | main                                     |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -2589,15 +2605,15 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | thorwhalen/article                                                            |
-| Run          | 51512495971                                                                   |
+| Run          | 52612218858                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 6c4efb62b2c5ed6aed4a0934efd5d55536f0e3a6 (in the history of the built commit) |
+| Event commit | e54acebbbb7ae0d60920577ae20cf25ed175443f (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.32  |
+| epythet  | 0.2.36  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -2616,14 +2632,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.1.10, newer than the documented version (0.1.9).
+Latest release: 0.1.10, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/article && cd article
-git checkout 6c4efb62b2c5ed6aed4a0934efd5d55536f0e3a6
-pip install "epythet==0.2.32"
+git checkout e54acebbbb7ae0d60920577ae20cf25ed175443f
+pip install "epythet==0.2.36"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

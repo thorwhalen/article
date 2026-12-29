@@ -276,8 +276,8 @@ Coordinates the publishing phases over an injected store + settings.
 
 #### is_live(`*`, timeout=10.0)
 
-`url -> bool`: is the canonical URL live? Asked in phase 2 only while the
-primary post is still a draft. Defaults to one HTTP GET (`url_is_live()`).
+`url -> bool`: is the canonical URL live? Asked in phase 2 unless the
+primary post is recorded as published. Defaults to one HTTP GET (`url_is_live()`).
 
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
@@ -309,8 +309,8 @@ Syndicate to each configured secondary, injecting the canonical URL.
 
 Raises [`CanonicalUrlMissing`](article.base.html.md#article.base.CanonicalUrlMissing) if phase 1 hasn’t
 recorded a canonical URL for this slug yet, and
-[`CanonicalUrlNotLive`](article.base.html.md#article.base.CanonicalUrlNotLive) if the primary post is still a
-draft whose URL does not resolve (`allow_unpublished=True` skips the check).
+[`CanonicalUrlNotLive`](article.base.html.md#article.base.CanonicalUrlNotLive) if the primary post is not recorded
+as published and its URL does not resolve (`allow_unpublished=True` skips the check).
 
 * **Return type:**
   [`RunSummary`](article.base.html.md#article.base.RunSummary)
@@ -421,11 +421,11 @@ Outcome state of a single platform publish attempt.
 
 #### MANUAL *= 'manual'*
 
-the platform has no usable API, so the result carries
+the result carries
 the steps for a person to do by hand (`detail["next_step"]`).
 
 * **Type:**
-  Nothing was sent
+  Nothing was sent (no usable API, or no adapter for it yet)
 
 ### *class* article.PublishedPost(url, title, items, author=None, published=None, subtitle=None, truncated=False)
 

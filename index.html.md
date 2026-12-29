@@ -104,7 +104,7 @@ After `pip install`, the `article` console script is equivalent
 
 Instead of a Markdown file, an article can be one JSON file. One standardized file is the single source of truth for content **and** which
 platforms to publish to — a platform is published only if it appears under
-`platforms` (see [`examples/article.example.json`]()):
+`platforms` (see [`examples/article.example.json`](examples/article.example.json)):
 
 ```json
 {
@@ -124,7 +124,7 @@ platforms to publish to — a platform is published only if it appears under
 ## Configuration
 
 Secrets and settings load from `.env` (see
-[`.env.example`]()) — copy it and fill in what you use:
+[`.env.example`](.env.example)) — copy it and fill in what you use:
 
 ```bash
 cp .env.example .env
@@ -180,4 +180,4 @@ async def publish(article, *, canonical_url, config, secrets):
 
 > - **Substack**: real. Creates unpublished drafts through python-substack; never publishes.
 > - **Medium**: honest manual step. Its API is closed to new integrations, so the adapter sends nothing and reports a `[todo]` result: open Medium’s *Import a story* page (https://medium.com/p/import) and paste the published Substack URL, which sets the canonical link.
-> - **Dev.to, Hashnode**: still stubs; they build the payload (with the canonical field) but make no network call.
+> - **Dev.to, Hashnode**: still stubs; they build the payload (with the canonical field), send nothing, and report a `[todo]` result with what to do by hand.

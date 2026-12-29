@@ -1,17 +1,15 @@
 # About this build
 
-This documentation was built on **2026-12-24 04:52 UTC** from commit 6c4efb6 on branch main, for **article 0.1.9** (from pyproject.toml).
+This documentation was built on **2026-12-29 20:58 UTC** from commit e54aceb on branch main, for **article 0.1.10** (from pyproject.toml).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.9) is behind the latest release on PyPI (0.1.10): `pip install article` gives newer code than these docs describe.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 6c4efb62b2c5ed6aed4a0934efd5d55536f0e3a6 |
+| Commit              | e54acebbbb7ae0d60920577ae20cf25ed175443f |
 | Branch              | main                                     |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -22,15 +20,15 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | thorwhalen/article                                                            |
-| Run          | 51512495971                                                                   |
+| Run          | 52612218858                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 6c4efb62b2c5ed6aed4a0934efd5d55536f0e3a6 (in the history of the built commit) |
+| Event commit | e54acebbbb7ae0d60920577ae20cf25ed175443f (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.32  |
+| epythet  | 0.2.36  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -49,14 +47,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.1.10, newer than the documented version (0.1.9).
+Latest release: 0.1.10, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/article && cd article
-git checkout 6c4efb62b2c5ed6aed4a0934efd5d55536f0e3a6
-pip install "epythet==0.2.32"
+git checkout e54acebbbb7ae0d60920577ae20cf25ed175443f
+pip install "epythet==0.2.36"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

@@ -156,10 +156,11 @@ mapping interface — the JSON file can later be swapped for SQLite, Redis, S3
 </span><span data-line="2">    <span class="s2">"slug"</span><span class="p">:</span> <span class="s2">"hello-world"</span><span class="p">,</span>
 </span><span data-line="3">    <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Hello World"</span><span class="p">,</span>
 </span><span data-line="4">    <span class="s2">"canonical_url"</span><span class="p">:</span> <span class="s2">"https://me.substack.com/p/hello-world"</span><span class="p">,</span>
-</span><span data-line="5">    <span class="s2">"primary"</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span>          <span class="c1"># phase-1 result record</span>
-</span><span data-line="6">    <span class="s2">"syndication"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"medium"</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span> <span class="s2">"dev_to"</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">}},</span>
-</span><span data-line="7">    <span class="s2">"updated_at"</span><span class="p">:</span> <span class="s2">"2026-06-21T..."</span><span class="p">,</span>
-</span><span data-line="8"><span class="p">}</span>
+</span><span data-line="5">    <span class="s2">"primary"</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span>          <span class="c1"># the last phase-1 run that succeeded (until one has, the latest)</span>
+</span><span data-line="6">    <span class="s2">"primary_failure"</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span>  <span class="c1"># a later phase-1 run that did not (null once one does)</span>
+</span><span data-line="7">    <span class="s2">"syndication"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"medium"</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span> <span class="s2">"dev_to"</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">}},</span>
+</span><span data-line="8">    <span class="s2">"updated_at"</span><span class="p">:</span> <span class="s2">"2026-06-21T..."</span><span class="p">,</span>
+</span><span data-line="9"><span class="p">}</span>
 </span></pre></div>
 </div>
 <p class="rubric">Module Attributes</p>
@@ -323,7 +324,7 @@ merged record.</p>
     </div>
   </div>
 </footer>
-      <script src="../_static/documentation_options.js?v=8618f531"></script>
+      <script src="../_static/documentation_options.js?v=bafade30"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

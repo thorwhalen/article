@@ -156,101 +156,103 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="27"><span class="kn">from</span><span class="w"> </span><span class="nn">..base</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEV_TO</span><span class="p">,</span> <span class="n">PublishResult</span>
 </span><span data-line="28"><span class="kn">from</span><span class="w"> </span><span class="nn">..config</span><span class="w"> </span><span class="kn">import</span> <span class="n">Article</span><span class="p">,</span> <span class="n">DevToConfig</span>
 </span><span data-line="29"><span class="kn">from</span><span class="w"> </span><span class="nn">..registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">register_adapter</span>
-</span><span data-line="30"><span class="kn">from</span><span class="w"> </span><span class="nn">..util</span><span class="w"> </span><span class="kn">import</span> <span class="n">coalesce</span><span class="p">,</span> <span class="n">get_logger</span><span class="p">,</span> <span class="n">require_canonical_url</span>
+</span><span data-line="30"><span class="kn">from</span><span class="w"> </span><span class="nn">..util</span><span class="w"> </span><span class="kn">import</span> <span class="n">coalesce</span><span class="p">,</span> <span class="n">get_logger</span><span class="p">,</span> <span class="n">post_by_hand_step</span><span class="p">,</span> <span class="n">require_canonical_url</span>
 </span><span data-line="31">
 </span><span data-line="32"><span class="n">_log</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">()</span>
 </span><span data-line="33">
 </span><span data-line="34"><span class="n">_ENDPOINT</span> <span class="o">=</span> <span class="s2">"https://dev.to/api/articles"</span>
-</span><span data-line="35"><span class="n">_DEVTO_MAX_TAGS</span> <span class="o">=</span> <span class="mi">4</span>
-</span><span data-line="36">
+</span><span data-line="35"><span class="n">_NEW_POST_URL</span> <span class="o">=</span> <span class="s2">"https://dev.to/new"</span>
+</span><span data-line="36"><span class="n">_DEVTO_MAX_TAGS</span> <span class="o">=</span> <span class="mi">4</span>
 </span><span data-line="37">
-</span><span data-line="38"><span class="k">def</span><span class="w"> </span><span class="nf">_tags_csv</span><span class="p">(</span><span class="n">article</span><span class="p">:</span> <span class="n">Article</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">DevToConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span data-line="39"><span class="w">    </span><span class="sd">"""Dev.to V1 wants tags as a comma-separated string (max 4)."""</span>
-</span><span data-line="40">    <span class="n">tags</span> <span class="o">=</span> <span class="n">coalesce</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">tags</span><span class="p">,</span> <span class="n">article</span><span class="o">.</span><span class="n">tags</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
-</span><span data-line="41">    <span class="k">return</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tags</span><span class="p">[:</span><span class="n">_DEVTO_MAX_TAGS</span><span class="p">])</span>
-</span><span data-line="42">
+</span><span data-line="38">
+</span><span data-line="39"><span class="k">def</span><span class="w"> </span><span class="nf">_tags_csv</span><span class="p">(</span><span class="n">article</span><span class="p">:</span> <span class="n">Article</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">DevToConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="40"><span class="w">    </span><span class="sd">"""Dev.to V1 wants tags as a comma-separated string (max 4)."""</span>
+</span><span data-line="41">    <span class="n">tags</span> <span class="o">=</span> <span class="n">coalesce</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">tags</span><span class="p">,</span> <span class="n">article</span><span class="o">.</span><span class="n">tags</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
+</span><span data-line="42">    <span class="k">return</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tags</span><span class="p">[:</span><span class="n">_DEVTO_MAX_TAGS</span><span class="p">])</span>
 </span><span data-line="43">
-</span><span data-line="44"><span class="k">def</span><span class="w"> </span><span class="nf">_build_payload</span><span class="p">(</span><span class="n">article</span><span class="p">:</span> <span class="n">Article</span><span class="p">,</span> <span class="n">canonical_url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">DevToConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-</span><span data-line="45"><span class="w">    </span><span class="sd">"""Forem create-article body — wrapped under ``article``, canonical injected."""</span>
-</span><span data-line="46">    <span class="k">return</span> <span class="p">{</span>
-</span><span data-line="47">        <span class="s2">"article"</span><span class="p">:</span> <span class="p">{</span>
-</span><span data-line="48">            <span class="s2">"title"</span><span class="p">:</span> <span class="n">coalesce</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">title</span><span class="p">,</span> <span class="n">article</span><span class="o">.</span><span class="n">title</span><span class="p">),</span>
-</span><span data-line="49">            <span class="s2">"body_markdown"</span><span class="p">:</span> <span class="n">article</span><span class="o">.</span><span class="n">content_markdown</span><span class="p">,</span>
-</span><span data-line="50">            <span class="s2">"published"</span><span class="p">:</span> <span class="ow">not</span> <span class="n">config</span><span class="o">.</span><span class="n">publish_as_draft</span><span class="p">,</span>  <span class="c1"># draft =&gt; published: false</span>
-</span><span data-line="51">            <span class="s2">"canonical_url"</span><span class="p">:</span> <span class="n">canonical_url</span><span class="p">,</span>  <span class="c1"># &lt;-- SEO canonical back to the SSOT</span>
-</span><span data-line="52">            <span class="s2">"tags"</span><span class="p">:</span> <span class="n">_tags_csv</span><span class="p">(</span><span class="n">article</span><span class="p">,</span> <span class="n">config</span><span class="p">),</span>  <span class="c1"># comma-separated STRING (V1)</span>
-</span><span data-line="53">            <span class="s2">"series"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">series</span><span class="p">,</span>
-</span><span data-line="54">            <span class="s2">"main_image"</span><span class="p">:</span> <span class="n">article</span><span class="o">.</span><span class="n">cover_image_url</span><span class="p">,</span>
-</span><span data-line="55">            <span class="s2">"description"</span><span class="p">:</span> <span class="n">article</span><span class="o">.</span><span class="n">description</span><span class="p">,</span>
-</span><span data-line="56">            <span class="s2">"organization_id"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">organization_id</span><span class="p">,</span>
-</span><span data-line="57">        <span class="p">}</span>
-</span><span data-line="58">    <span class="p">}</span>
-</span><span data-line="59">
+</span><span data-line="44">
+</span><span data-line="45"><span class="k">def</span><span class="w"> </span><span class="nf">_build_payload</span><span class="p">(</span><span class="n">article</span><span class="p">:</span> <span class="n">Article</span><span class="p">,</span> <span class="n">canonical_url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">DevToConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+</span><span data-line="46"><span class="w">    </span><span class="sd">"""Forem create-article body — wrapped under ``article``, canonical injected."""</span>
+</span><span data-line="47">    <span class="k">return</span> <span class="p">{</span>
+</span><span data-line="48">        <span class="s2">"article"</span><span class="p">:</span> <span class="p">{</span>
+</span><span data-line="49">            <span class="s2">"title"</span><span class="p">:</span> <span class="n">coalesce</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">title</span><span class="p">,</span> <span class="n">article</span><span class="o">.</span><span class="n">title</span><span class="p">),</span>
+</span><span data-line="50">            <span class="s2">"body_markdown"</span><span class="p">:</span> <span class="n">article</span><span class="o">.</span><span class="n">content_markdown</span><span class="p">,</span>
+</span><span data-line="51">            <span class="s2">"published"</span><span class="p">:</span> <span class="ow">not</span> <span class="n">config</span><span class="o">.</span><span class="n">publish_as_draft</span><span class="p">,</span>  <span class="c1"># draft =&gt; published: false</span>
+</span><span data-line="52">            <span class="s2">"canonical_url"</span><span class="p">:</span> <span class="n">canonical_url</span><span class="p">,</span>  <span class="c1"># &lt;-- SEO canonical back to the SSOT</span>
+</span><span data-line="53">            <span class="s2">"tags"</span><span class="p">:</span> <span class="n">_tags_csv</span><span class="p">(</span><span class="n">article</span><span class="p">,</span> <span class="n">config</span><span class="p">),</span>  <span class="c1"># comma-separated STRING (V1)</span>
+</span><span data-line="54">            <span class="s2">"series"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">series</span><span class="p">,</span>
+</span><span data-line="55">            <span class="s2">"main_image"</span><span class="p">:</span> <span class="n">article</span><span class="o">.</span><span class="n">cover_image_url</span><span class="p">,</span>
+</span><span data-line="56">            <span class="s2">"description"</span><span class="p">:</span> <span class="n">article</span><span class="o">.</span><span class="n">description</span><span class="p">,</span>
+</span><span data-line="57">            <span class="s2">"organization_id"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">organization_id</span><span class="p">,</span>
+</span><span data-line="58">        <span class="p">}</span>
+</span><span data-line="59">    <span class="p">}</span>
 </span><span data-line="60">
+</span><span data-line="61">
 <div class="viewcode-block" id="publish">
 <a class="viewcode-back" href="../../../_autosummary/article.adapters.dev_to.html#article.adapters.dev_to.publish">[docs]</a>
-</span><span data-line="61"><span class="nd">@register_adapter</span><span class="p">(</span><span class="n">DEV_TO</span><span class="p">)</span>
-</span><span data-line="62"><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span>
-</span><span data-line="63">    <span class="n">article</span><span class="p">:</span> <span class="n">Article</span><span class="p">,</span>
-</span><span data-line="64">    <span class="o">*</span><span class="p">,</span>
-</span><span data-line="65">    <span class="n">canonical_url</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
-</span><span data-line="66">    <span class="n">config</span><span class="p">:</span> <span class="n">DevToConfig</span><span class="p">,</span>
-</span><span data-line="67">    <span class="n">secrets</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
-</span><span data-line="68"><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PublishResult</span><span class="p">:</span>
-</span><span data-line="69"><span class="w">    </span><span class="sd">"""Syndicate ``article`` to Dev.to with ``canonical_url`` pointing at the SSOT.</span>
-</span><span data-line="70">
-</span><span data-line="71"><span class="sd">    &gt;&gt;&gt; import asyncio</span>
-</span><span data-line="72"><span class="sd">    &gt;&gt;&gt; from article.config import Article, DevToConfig</span>
-</span><span data-line="73"><span class="sd">    &gt;&gt;&gt; art = Article(title="T", slug="t", content_markdown="x", tags=["py", "web"])</span>
-</span><span data-line="74"><span class="sd">    &gt;&gt;&gt; res = asyncio.run(publish(</span>
-</span><span data-line="75"><span class="sd">    ...     art, canonical_url="https://me.substack.com/p/t",</span>
-</span><span data-line="76"><span class="sd">    ...     config=DevToConfig(), secrets={"api_key": "k"},</span>
-</span><span data-line="77"><span class="sd">    ... ))</span>
-</span><span data-line="78"><span class="sd">    &gt;&gt;&gt; res.detail["payload"]["article"]["canonical_url"]</span>
-</span><span data-line="79"><span class="sd">    'https://me.substack.com/p/t'</span>
-</span><span data-line="80"><span class="sd">    &gt;&gt;&gt; res.detail["payload"]["article"]["tags"]  # comma-separated string, not a list</span>
-</span><span data-line="81"><span class="sd">    'py,web'</span>
-</span><span data-line="82"><span class="sd">    &gt;&gt;&gt; res.detail["payload"]["article"]["published"]  # draft default =&gt; False</span>
-</span><span data-line="83"><span class="sd">    False</span>
-</span><span data-line="84"><span class="sd">    """</span>
-</span><span data-line="85">    <span class="n">require_canonical_url</span><span class="p">(</span><span class="n">DEV_TO</span><span class="p">,</span> <span class="n">canonical_url</span><span class="p">)</span>
-</span><span data-line="86">    <span class="n">api_key</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"api_key"</span><span class="p">)</span>
-</span><span data-line="87">    <span class="n">payload</span> <span class="o">=</span> <span class="n">_build_payload</span><span class="p">(</span><span class="n">article</span><span class="p">,</span> <span class="n">canonical_url</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
-</span><span data-line="88">    <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
-</span><span data-line="89">        <span class="s2">"api-key"</span><span class="p">:</span> <span class="n">api_key</span> <span class="ow">or</span> <span class="s2">"&lt;DEVTO_API_KEY&gt;"</span><span class="p">,</span>
-</span><span data-line="90">        <span class="s2">"Accept"</span><span class="p">:</span> <span class="s2">"application/vnd.forem.api-v1+json"</span><span class="p">,</span>
-</span><span data-line="91">        <span class="s2">"Content-Type"</span><span class="p">:</span> <span class="s2">"application/json"</span><span class="p">,</span>
-</span><span data-line="92">    <span class="p">}</span>
-</span><span data-line="93">
-</span><span data-line="94">    <span class="c1"># ----------------------------------------------------------------- #</span>
-</span><span data-line="95">    <span class="c1"># TODO(network): replace this stub with the real httpx call.         #</span>
-</span><span data-line="96">    <span class="c1">#                                                                    #</span>
-</span><span data-line="97">    <span class="c1"># import httpx                                                       #</span>
-</span><span data-line="98">    <span class="c1"># async with httpx.AsyncClient(timeout=30) as client:               #</span>
-</span><span data-line="99">    <span class="c1">#     resp = await client.post(_ENDPOINT, json=payload, headers=headers)</span>
-</span><span data-line="100">    <span class="c1">#     resp.raise_for_status()                                       #</span>
-</span><span data-line="101">    <span class="c1">#     data = resp.json()                                            #</span>
-</span><span data-line="102">    <span class="c1">#     return PublishResult.success(                                 #</span>
-</span><span data-line="103">    <span class="c1">#         DEV_TO, url=data["url"],                                  #</span>
-</span><span data-line="104">    <span class="c1">#         status="published" if data["published"] else "draft",    #</span>
-</span><span data-line="105">    <span class="c1">#         canonical_url=canonical_url, detail={"id": data["id"]},   #</span>
-</span><span data-line="106">    <span class="c1">#     )                                                             #</span>
-</span><span data-line="107">    <span class="c1"># ----------------------------------------------------------------- #</span>
-</span><span data-line="108">
-</span><span data-line="109">    <span class="n">status</span> <span class="o">=</span> <span class="s2">"published"</span> <span class="k">if</span> <span class="n">payload</span><span class="p">[</span><span class="s2">"article"</span><span class="p">][</span><span class="s2">"published"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"draft"</span>
-</span><span data-line="110">    <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"[dev_to] STUB: would POST </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2">)"</span><span class="p">,</span> <span class="n">_ENDPOINT</span><span class="p">,</span> <span class="n">status</span><span class="p">)</span>
-</span><span data-line="111">    <span class="k">return</span> <span class="n">PublishResult</span><span class="o">.</span><span class="n">success</span><span class="p">(</span>
-</span><span data-line="112">        <span class="n">DEV_TO</span><span class="p">,</span>
-</span><span data-line="113">        <span class="n">url</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-</span><span data-line="114">        <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="p">,</span>
-</span><span data-line="115">        <span class="n">canonical_url</span><span class="o">=</span><span class="n">canonical_url</span><span class="p">,</span>
-</span><span data-line="116">        <span class="n">detail</span><span class="o">=</span><span class="p">{</span>
-</span><span data-line="117">            <span class="s2">"stub"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-</span><span data-line="118">            <span class="s2">"endpoint"</span><span class="p">:</span> <span class="n">_ENDPOINT</span><span class="p">,</span>
-</span><span data-line="119">            <span class="s2">"credentialed"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">api_key</span><span class="p">),</span>
-</span><span data-line="120">            <span class="s2">"payload"</span><span class="p">:</span> <span class="n">payload</span><span class="p">,</span>
-</span><span data-line="121">        <span class="p">},</span>
-</span><span data-line="122">    <span class="p">)</span></div>
+</span><span data-line="62"><span class="nd">@register_adapter</span><span class="p">(</span><span class="n">DEV_TO</span><span class="p">)</span>
+</span><span data-line="63"><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span>
+</span><span data-line="64">    <span class="n">article</span><span class="p">:</span> <span class="n">Article</span><span class="p">,</span>
+</span><span data-line="65">    <span class="o">*</span><span class="p">,</span>
+</span><span data-line="66">    <span class="n">canonical_url</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+</span><span data-line="67">    <span class="n">config</span><span class="p">:</span> <span class="n">DevToConfig</span><span class="p">,</span>
+</span><span data-line="68">    <span class="n">secrets</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+</span><span data-line="69"><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PublishResult</span><span class="p">:</span>
+</span><span data-line="70"><span class="w">    </span><span class="sd">"""Build the Dev.to payload of ``article``, ``canonical_url`` pointing at the SSOT.</span>
+</span><span data-line="71">
+</span><span data-line="72"><span class="sd">    A stub: it sends nothing, and its result says so (:meth:`PublishResult.manual`).</span>
+</span><span data-line="73">
+</span><span data-line="74"><span class="sd">    &gt;&gt;&gt; import asyncio</span>
+</span><span data-line="75"><span class="sd">    &gt;&gt;&gt; from article.config import Article, DevToConfig</span>
+</span><span data-line="76"><span class="sd">    &gt;&gt;&gt; art = Article(title="T", slug="t", content_markdown="x", tags=["py", "web"])</span>
+</span><span data-line="77"><span class="sd">    &gt;&gt;&gt; res = asyncio.run(publish(</span>
+</span><span data-line="78"><span class="sd">    ...     art, canonical_url="https://me.substack.com/p/t",</span>
+</span><span data-line="79"><span class="sd">    ...     config=DevToConfig(), secrets={"api_key": "k"},</span>
+</span><span data-line="80"><span class="sd">    ... ))</span>
+</span><span data-line="81"><span class="sd">    &gt;&gt;&gt; res.detail["payload"]["article"]["canonical_url"]</span>
+</span><span data-line="82"><span class="sd">    'https://me.substack.com/p/t'</span>
+</span><span data-line="83"><span class="sd">    &gt;&gt;&gt; res.detail["payload"]["article"]["tags"]  # comma-separated string, not a list</span>
+</span><span data-line="84"><span class="sd">    'py,web'</span>
+</span><span data-line="85"><span class="sd">    &gt;&gt;&gt; res.detail["payload"]["article"]["published"]  # draft default =&gt; False</span>
+</span><span data-line="86"><span class="sd">    False</span>
+</span><span data-line="87"><span class="sd">    """</span>
+</span><span data-line="88">    <span class="n">require_canonical_url</span><span class="p">(</span><span class="n">DEV_TO</span><span class="p">,</span> <span class="n">canonical_url</span><span class="p">)</span>
+</span><span data-line="89">    <span class="n">api_key</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"api_key"</span><span class="p">)</span>
+</span><span data-line="90">    <span class="n">payload</span> <span class="o">=</span> <span class="n">_build_payload</span><span class="p">(</span><span class="n">article</span><span class="p">,</span> <span class="n">canonical_url</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
+</span><span data-line="91">    <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
+</span><span data-line="92">        <span class="s2">"api-key"</span><span class="p">:</span> <span class="n">api_key</span> <span class="ow">or</span> <span class="s2">"&lt;DEVTO_API_KEY&gt;"</span><span class="p">,</span>
+</span><span data-line="93">        <span class="s2">"Accept"</span><span class="p">:</span> <span class="s2">"application/vnd.forem.api-v1+json"</span><span class="p">,</span>
+</span><span data-line="94">        <span class="s2">"Content-Type"</span><span class="p">:</span> <span class="s2">"application/json"</span><span class="p">,</span>
+</span><span data-line="95">    <span class="p">}</span>
+</span><span data-line="96">
+</span><span data-line="97">    <span class="c1"># ----------------------------------------------------------------- #</span>
+</span><span data-line="98">    <span class="c1"># TODO(network): replace this stub with the real httpx call.         #</span>
+</span><span data-line="99">    <span class="c1">#                                                                    #</span>
+</span><span data-line="100">    <span class="c1"># import httpx                                                       #</span>
+</span><span data-line="101">    <span class="c1"># async with httpx.AsyncClient(timeout=30) as client:               #</span>
+</span><span data-line="102">    <span class="c1">#     resp = await client.post(_ENDPOINT, json=payload, headers=headers)</span>
+</span><span data-line="103">    <span class="c1">#     resp.raise_for_status()                                       #</span>
+</span><span data-line="104">    <span class="c1">#     data = resp.json()                                            #</span>
+</span><span data-line="105">    <span class="c1">#     return PublishResult.success(                                 #</span>
+</span><span data-line="106">    <span class="c1">#         DEV_TO, url=data["url"],                                  #</span>
+</span><span data-line="107">    <span class="c1">#         status="published" if data["published"] else "draft",    #</span>
+</span><span data-line="108">    <span class="c1">#         canonical_url=canonical_url, detail={"id": data["id"]},   #</span>
+</span><span data-line="109">    <span class="c1">#     )                                                             #</span>
+</span><span data-line="110">    <span class="c1"># ----------------------------------------------------------------- #</span>
+</span><span data-line="111">
+</span><span data-line="112">    <span class="n">status</span> <span class="o">=</span> <span class="s2">"published"</span> <span class="k">if</span> <span class="n">payload</span><span class="p">[</span><span class="s2">"article"</span><span class="p">][</span><span class="s2">"published"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"draft"</span>
+</span><span data-line="113">    <span class="n">_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"[dev_to] STUB: would POST </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2">)"</span><span class="p">,</span> <span class="n">_ENDPOINT</span><span class="p">,</span> <span class="n">status</span><span class="p">)</span>
+</span><span data-line="114">    <span class="k">return</span> <span class="n">PublishResult</span><span class="o">.</span><span class="n">manual</span><span class="p">(</span>
+</span><span data-line="115">        <span class="n">DEV_TO</span><span class="p">,</span>
+</span><span data-line="116">        <span class="n">next_step</span><span class="o">=</span><span class="n">post_by_hand_step</span><span class="p">(</span><span class="s2">"Dev.to"</span><span class="p">,</span> <span class="n">_NEW_POST_URL</span><span class="p">,</span> <span class="n">canonical_url</span><span class="p">),</span>
+</span><span data-line="117">        <span class="n">canonical_url</span><span class="o">=</span><span class="n">canonical_url</span><span class="p">,</span>
+</span><span data-line="118">        <span class="n">detail</span><span class="o">=</span><span class="p">{</span>
+</span><span data-line="119">            <span class="s2">"stub"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span><span data-line="120">            <span class="s2">"endpoint"</span><span class="p">:</span> <span class="n">_ENDPOINT</span><span class="p">,</span>
+</span><span data-line="121">            <span class="s2">"credentialed"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">api_key</span><span class="p">),</span>
+</span><span data-line="122">            <span class="s2">"payload"</span><span class="p">:</span> <span class="n">payload</span><span class="p">,</span>
+</span><span data-line="123">        <span class="p">},</span>
+</span><span data-line="124">    <span class="p">)</span></div>
 
 </span></pre></div>
         </article><button class="back-to-top" type="button">
@@ -279,7 +281,7 @@ data-aria-dark="Switch to auto color mode">
     </div>
   </div>
 </footer>
-      <script src="../../../_static/documentation_options.js?v=8618f531"></script>
+      <script src="../../../_static/documentation_options.js?v=bafade30"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>

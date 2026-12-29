@@ -20,7 +20,7 @@
 - [article.registry](_autosummary/article.registry.html.md): Adapter Protocol + an open-closed registry keyed by platform name.
 - [article.state](_autosummary/article.state.html.md): Pipeline state store — a MutableMapping facade over a JSON backend.
 - [article.util](_autosummary/article.util.html.md): Thin, dependency-light utilities shared across the package.
-- [About this build](about-this-build.html.md): This documentation was built on 2026-12-24 04:52 UTC from commit 6c4efb6 on branch main, for article...
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-29 20:58 UTC from commit e54aceb on branch main, for article...
 
 ## Optional
 

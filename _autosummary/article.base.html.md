@@ -164,11 +164,11 @@ Outcome state of a single platform publish attempt.
 
 #### MANUAL *= 'manual'*
 
-the platform has no usable API, so the result carries
+the result carries
 the steps for a person to do by hand (`detail["next_step"]`).
 
 * **Type:**
-  Nothing was sent
+  Nothing was sent (no usable API, or no adapter for it yet)
 
 ### *class* article.base.RunSummary(phase, results, canonical_url=None)
 

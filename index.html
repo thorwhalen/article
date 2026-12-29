@@ -359,7 +359,7 @@ no core changes:</p>
 <ul class="simple">
 <li><p><strong>Substack</strong>: real. Creates unpublished drafts through python-substack; never publishes.</p></li>
 <li><p><strong>Medium</strong>: honest manual step. Its API is closed to new integrations, so the adapter sends nothing and reports a <code class="docutils literal notranslate"><span class="pre">[todo]</span></code> result: open Medium’s <em>Import a story</em> page (https://medium.com/p/import) and paste the published Substack URL, which sets the canonical link.</p></li>
-<li><p><strong>Dev.to, Hashnode</strong>: still stubs; they build the payload (with the canonical field) but make no network call.</p></li>
+<li><p><strong>Dev.to, Hashnode</strong>: still stubs; they build the payload (with the canonical field), send nothing, and report a <code class="docutils literal notranslate"><span class="pre">[todo]</span></code> result with what to do by hand.</p></li>
 </ul>
 </div></blockquote>
 <p class="epythet-aggregates">This documentation as a single file: <a href="article.md">article.md</a> (Markdown, for agents).</p>
@@ -368,7 +368,7 @@ no core changes:</p>
 </section>
 </section>
 
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-24 04:52 UTC from <a href="https://github.com/thorwhalen/article/commit/6c4efb62b2c5ed6aed4a0934efd5d55536f0e3a6">6c4efb6</a> (main) · article 0.1.9 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-29 20:58 UTC from <a href="https://github.com/thorwhalen/article/commit/e54acebbbb7ae0d60920577ae20cf25ed175443f">e54aceb</a> (main) · article 0.1.10 · <a href="about-this-build.html">about this build</a></p>
         </article><button class="back-to-top" type="button">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
     <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
@@ -403,7 +403,7 @@ no core changes:</p>
     </div>
   </div>
 </footer>
-      <script src="_static/documentation_options.js?v=8618f531"></script>
+      <script src="_static/documentation_options.js?v=bafade30"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>

@@ -30,12 +30,14 @@ removed — don’t use them.
 
 ### Functions
 
-| [`publish`](#article.adapters.hashnode.publish)(article, \*, canonical_url, config, ...)   | Syndicate `article` to Hashnode with `originalArticleURL` set to the SSOT.   |
-|-----------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| [`publish`](#article.adapters.hashnode.publish)(article, \*, canonical_url, config, ...)   | Build the Hashnode request for `article`, `originalArticleURL` set to the SSOT.   |
+|-----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
 
 ### *async* article.adapters.hashnode.publish(article, `*`, canonical_url, config, secrets)
 
-Syndicate `article` to Hashnode with `originalArticleURL` set to the SSOT.
+Build the Hashnode request for `article`, `originalArticleURL` set to the SSOT.
+
+A stub: it sends nothing, and its result says so (`PublishResult.manual()`).
 
 ```pycon
 >>> import asyncio

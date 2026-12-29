@@ -166,7 +166,7 @@ object) carries the Substack SSOT URL.</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#article.adapters.dev_to.publish" title="article.adapters.dev_to.publish"><code class="xref py py-obj docutils literal notranslate"><span class="pre">publish</span></code></a>(article, *, canonical_url, config, ...)</p></td>
-<td><p>Syndicate <code class="docutils literal notranslate"><span class="pre">article</span></code> to Dev.to with <code class="docutils literal notranslate"><span class="pre">canonical_url</span></code> pointing at the SSOT.</p></td>
+<td><p>Build the Dev.to payload of <code class="docutils literal notranslate"><span class="pre">article</span></code>, <code class="docutils literal notranslate"><span class="pre">canonical_url</span></code> pointing at the SSOT.</p></td>
 </tr>
 </tbody>
 </table>
@@ -174,7 +174,8 @@ object) carries the Substack SSOT URL.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="article.adapters.dev_to.publish">
 <span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">article.adapters.dev_to.</span></span><span class="sig-name descname"><span class="pre">publish</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">article</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">canonical_url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secrets</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/article/adapters/dev_to.html#publish"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#article.adapters.dev_to.publish" title="Link to this definition">#</a></dt>
-<dd><p>Syndicate <code class="docutils literal notranslate"><span class="pre">article</span></code> to Dev.to with <code class="docutils literal notranslate"><span class="pre">canonical_url</span></code> pointing at the SSOT.</p>
+<dd><p>Build the Dev.to payload of <code class="docutils literal notranslate"><span class="pre">article</span></code>, <code class="docutils literal notranslate"><span class="pre">canonical_url</span></code> pointing at the SSOT.</p>
+<p>A stub: it sends nothing, and its result says so (<code class="xref py py-meth docutils literal notranslate"><span class="pre">PublishResult.manual()</span></code>).</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 </span><span data-line="2"><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">article.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">Article</span><span class="p">,</span> <span class="n">DevToConfig</span>
 </span><span data-line="3"><span class="gp">&gt;&gt;&gt; </span><span class="n">art</span> <span class="o">=</span> <span class="n">Article</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"T"</span><span class="p">,</span> <span class="n">slug</span><span class="o">=</span><span class="s2">"t"</span><span class="p">,</span> <span class="n">content_markdown</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">"py"</span><span class="p">,</span> <span class="s2">"web"</span><span class="p">])</span>
@@ -239,7 +240,7 @@ object) carries the Substack SSOT URL.</p>
     </div>
   </div>
 </footer>
-      <script src="../_static/documentation_options.js?v=8618f531"></script>
+      <script src="../_static/documentation_options.js?v=bafade30"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

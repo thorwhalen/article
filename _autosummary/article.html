@@ -624,8 +624,8 @@ fields below are kept so existing article files still validate.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="article.PipelineEngine.is_live">
 <span class="sig-name descname"><span class="pre">is_live</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#article.PipelineEngine.is_live" title="Link to this definition">#</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">url</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code>: is the canonical URL live? Asked in phase 2 only while the
-primary post is still a draft. Defaults to one HTTP GET (<code class="xref py py-func docutils literal notranslate"><span class="pre">url_is_live()</span></code>).</p>
+<dd><p><code class="docutils literal notranslate"><span class="pre">url</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code>: is the canonical URL live? Asked in phase 2 unless the
+primary post is recorded as published. Defaults to one HTTP GET (<code class="xref py py-func docutils literal notranslate"><span class="pre">url_is_live()</span></code>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span></p>
@@ -667,8 +667,8 @@ primary post is still a draft. Defaults to one HTTP GET (<code class="xref py py
 <dd><p>Syndicate to each configured secondary, injecting the canonical URL.</p>
 <p>Raises <a class="reference internal" href="article.base.html#article.base.CanonicalUrlMissing" title="article.base.CanonicalUrlMissing"><code class="xref py py-class docutils literal notranslate"><span class="pre">CanonicalUrlMissing</span></code></a> if phase 1 hasn’t
 recorded a canonical URL for this slug yet, and
-<a class="reference internal" href="article.base.html#article.base.CanonicalUrlNotLive" title="article.base.CanonicalUrlNotLive"><code class="xref py py-class docutils literal notranslate"><span class="pre">CanonicalUrlNotLive</span></code></a> if the primary post is still a
-draft whose URL does not resolve (<code class="docutils literal notranslate"><span class="pre">allow_unpublished=True</span></code> skips the check).</p>
+<a class="reference internal" href="article.base.html#article.base.CanonicalUrlNotLive" title="article.base.CanonicalUrlNotLive"><code class="xref py py-class docutils literal notranslate"><span class="pre">CanonicalUrlNotLive</span></code></a> if the primary post is not recorded
+as published and its URL does not resolve (<code class="docutils literal notranslate"><span class="pre">allow_unpublished=True</span></code> skips the check).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="article.base.html#article.base.RunSummary" title="article.base.RunSummary"><code class="xref py py-class docutils literal notranslate"><span class="pre">RunSummary</span></code></a></span></p>
@@ -815,11 +815,11 @@ explicit at the call site:</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="article.PublishState.MANUAL">
 <span class="sig-name descname"><span class="pre">MANUAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'manual'</span></span><a class="headerlink" href="#article.PublishState.MANUAL" title="Link to this definition">#</a></dt>
-<dd><p>the platform has no usable API, so the result carries
+<dd><p>the result carries
 the steps for a person to do by hand (<code class="docutils literal notranslate"><span class="pre">detail[&quot;next_step&quot;]</span></code>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Nothing was sent</p>
+<dd class="field-odd"><p>Nothing was sent (no usable API, or no adapter for it yet)</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1331,7 +1331,7 @@ Substack’s markup, or any <code class="docutils literal notranslate"><span cla
     </div>
   </div>
 </footer>
-      <script src="../_static/documentation_options.js?v=8618f531"></script>
+      <script src="../_static/documentation_options.js?v=bafade30"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

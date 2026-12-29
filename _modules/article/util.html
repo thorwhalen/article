@@ -239,86 +239,103 @@ data-aria-dark="Switch to auto color mode">
 
 </span><span data-line="99">
 </span><span data-line="100">
+<div class="viewcode-block" id="post_by_hand_step">
+<a class="viewcode-back" href="../../_autosummary/article.util.html#article.util.post_by_hand_step">[docs]</a>
+</span><span data-line="101"><span class="k">def</span><span class="w"> </span><span class="nf">post_by_hand_step</span><span class="p">(</span>
+</span><span data-line="102">    <span class="n">platform_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">new_post_url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">canonical_url</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+</span><span data-line="103"><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="104"><span class="w">    </span><span class="sd">"""What a person must do on a platform this package cannot post to yet.</span>
+</span><span data-line="105">
+</span><span data-line="106"><span class="sd">    &gt;&gt;&gt; post_by_hand_step("Dev.to", "https://dev.to/new", "https://me.substack.com/p/t")</span>
+</span><span data-line="107"><span class="sd">    'nothing was sent, posting to Dev.to is not implemented yet: create the post by hand at https://dev.to/new and set its canonical URL to https://me.substack.com/p/t'</span>
+</span><span data-line="108"><span class="sd">    """</span>
+</span><span data-line="109">    <span class="k">return</span> <span class="p">(</span>
+</span><span data-line="110">        <span class="sa">f</span><span class="s2">"nothing was sent, posting to </span><span class="si">{</span><span class="n">platform_name</span><span class="si">}</span><span class="s2"> is not implemented yet: create "</span>
+</span><span data-line="111">        <span class="sa">f</span><span class="s2">"the post by hand at </span><span class="si">{</span><span class="n">new_post_url</span><span class="si">}</span><span class="s2"> and set its canonical URL to </span><span class="si">{</span><span class="n">canonical_url</span><span class="si">}</span><span class="s2">"</span>
+</span><span data-line="112">    <span class="p">)</span></div>
+
+</span><span data-line="113">
+</span><span data-line="114">
 <div class="viewcode-block" id="require_canonical_url">
 <a class="viewcode-back" href="../../_autosummary/article.util.html#article.util.require_canonical_url">[docs]</a>
-</span><span data-line="101"><span class="k">def</span><span class="w"> </span><span class="nf">require_canonical_url</span><span class="p">(</span><span class="n">platform</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">canonical_url</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span data-line="102"><span class="w">    </span><span class="sd">"""Return ``canonical_url`` or raise — the SSOT link is never optional.</span>
-</span><span data-line="103">
-</span><span data-line="104"><span class="sd">    Every *secondary* adapter calls this first so a missing canonical link</span>
-</span><span data-line="105"><span class="sd">    fails loudly instead of silently emitting a self-canonical post.</span>
-</span><span data-line="106">
-</span><span data-line="107"><span class="sd">    &gt;&gt;&gt; require_canonical_url("medium", "https://x.substack.com/p/y")</span>
-</span><span data-line="108"><span class="sd">    'https://x.substack.com/p/y'</span>
-</span><span data-line="109"><span class="sd">    &gt;&gt;&gt; require_canonical_url("medium", None)</span>
-</span><span data-line="110"><span class="sd">    Traceback (most recent call last):</span>
-</span><span data-line="111"><span class="sd">    ...</span>
-</span><span data-line="112"><span class="sd">    article.base.AdapterError: medium: canonical_url is required for syndication but was missing</span>
-</span><span data-line="113"><span class="sd">    """</span>
-</span><span data-line="114">    <span class="k">if</span> <span class="ow">not</span> <span class="n">canonical_url</span><span class="p">:</span>
-</span><span data-line="115">        <span class="k">raise</span> <span class="n">AdapterError</span><span class="p">(</span>
-</span><span data-line="116">            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">platform</span><span class="si">}</span><span class="s2">: canonical_url is required for syndication but was missing"</span>
-</span><span data-line="117">        <span class="p">)</span>
-</span><span data-line="118">    <span class="k">return</span> <span class="n">canonical_url</span></div>
-
-</span><span data-line="119">
+</span><span data-line="115"><span class="k">def</span><span class="w"> </span><span class="nf">require_canonical_url</span><span class="p">(</span><span class="n">platform</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">canonical_url</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="116"><span class="w">    </span><span class="sd">"""Return ``canonical_url`` or raise — the SSOT link is never optional.</span>
+</span><span data-line="117">
+</span><span data-line="118"><span class="sd">    Every *secondary* adapter calls this first so a missing canonical link</span>
+</span><span data-line="119"><span class="sd">    fails loudly instead of silently emitting a self-canonical post.</span>
 </span><span data-line="120">
+</span><span data-line="121"><span class="sd">    &gt;&gt;&gt; require_canonical_url("medium", "https://x.substack.com/p/y")</span>
+</span><span data-line="122"><span class="sd">    'https://x.substack.com/p/y'</span>
+</span><span data-line="123"><span class="sd">    &gt;&gt;&gt; require_canonical_url("medium", None)</span>
+</span><span data-line="124"><span class="sd">    Traceback (most recent call last):</span>
+</span><span data-line="125"><span class="sd">    ...</span>
+</span><span data-line="126"><span class="sd">    article.base.AdapterError: medium: canonical_url is required for syndication but was missing</span>
+</span><span data-line="127"><span class="sd">    """</span>
+</span><span data-line="128">    <span class="k">if</span> <span class="ow">not</span> <span class="n">canonical_url</span><span class="p">:</span>
+</span><span data-line="129">        <span class="k">raise</span> <span class="n">AdapterError</span><span class="p">(</span>
+</span><span data-line="130">            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">platform</span><span class="si">}</span><span class="s2">: canonical_url is required for syndication but was missing"</span>
+</span><span data-line="131">        <span class="p">)</span>
+</span><span data-line="132">    <span class="k">return</span> <span class="n">canonical_url</span></div>
+
+</span><span data-line="133">
+</span><span data-line="134">
 <div class="viewcode-block" id="read_json">
 <a class="viewcode-back" href="../../_autosummary/article.util.html#article.util.read_json">[docs]</a>
-</span><span data-line="121"><span class="k">def</span><span class="w"> </span><span class="nf">read_json</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-</span><span data-line="122"><span class="w">    </span><span class="sd">"""Read and parse a JSON file, returning ``default`` if it doesn't exist."""</span>
-</span><span data-line="123">    <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-</span><span data-line="124">    <span class="k">if</span> <span class="ow">not</span> <span class="n">p</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-</span><span data-line="125">        <span class="k">return</span> <span class="n">default</span>
-</span><span data-line="126">    <span class="k">with</span> <span class="n">p</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-</span><span data-line="127">        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span></div>
+</span><span data-line="135"><span class="k">def</span><span class="w"> </span><span class="nf">read_json</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+</span><span data-line="136"><span class="w">    </span><span class="sd">"""Read and parse a JSON file, returning ``default`` if it doesn't exist."""</span>
+</span><span data-line="137">    <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</span><span data-line="138">    <span class="k">if</span> <span class="ow">not</span> <span class="n">p</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+</span><span data-line="139">        <span class="k">return</span> <span class="n">default</span>
+</span><span data-line="140">    <span class="k">with</span> <span class="n">p</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+</span><span data-line="141">        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span></div>
 
-</span><span data-line="128">
-</span><span data-line="129">
+</span><span data-line="142">
+</span><span data-line="143">
 <div class="viewcode-block" id="atomic_write_json">
 <a class="viewcode-back" href="../../_autosummary/article.util.html#article.util.atomic_write_json">[docs]</a>
-</span><span data-line="130"><span class="k">def</span><span class="w"> </span><span class="nf">atomic_write_json</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">indent</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="131"><span class="w">    </span><span class="sd">"""Write ``data`` as JSON atomically (temp file + ``os.replace``).</span>
-</span><span data-line="132">
-</span><span data-line="133"><span class="sd">    Creates parent directories as needed. The temp-then-replace dance means a</span>
-</span><span data-line="134"><span class="sd">    crashed write never leaves a half-written state file behind.</span>
-</span><span data-line="135"><span class="sd">    """</span>
-</span><span data-line="136">    <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-</span><span data-line="137">    <span class="n">p</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span><span data-line="138">    <span class="n">fd</span><span class="p">,</span> <span class="n">tmp</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkstemp</span><span class="p">(</span><span class="nb">dir</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">parent</span><span class="p">),</span> <span class="n">prefix</span><span class="o">=</span><span class="sa">f</span><span class="s2">".</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s2">".tmp"</span><span class="p">)</span>
-</span><span data-line="139">    <span class="k">try</span><span class="p">:</span>
-</span><span data-line="140">        <span class="k">with</span> <span class="n">os</span><span class="o">.</span><span class="n">fdopen</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-</span><span data-line="141">            <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="n">indent</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span><span data-line="142">            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
-</span><span data-line="143">        <span class="n">os</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
-</span><span data-line="144">    <span class="k">except</span> <span class="ne">BaseException</span><span class="p">:</span>
-</span><span data-line="145">        <span class="k">with</span> <span class="n">suppress_errors</span><span class="p">():</span>
-</span><span data-line="146">            <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span>
-</span><span data-line="147">        <span class="k">raise</span></div>
+</span><span data-line="144"><span class="k">def</span><span class="w"> </span><span class="nf">atomic_write_json</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">indent</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="145"><span class="w">    </span><span class="sd">"""Write ``data`` as JSON atomically (temp file + ``os.replace``).</span>
+</span><span data-line="146">
+</span><span data-line="147"><span class="sd">    Creates parent directories as needed. The temp-then-replace dance means a</span>
+</span><span data-line="148"><span class="sd">    crashed write never leaves a half-written state file behind.</span>
+</span><span data-line="149"><span class="sd">    """</span>
+</span><span data-line="150">    <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</span><span data-line="151">    <span class="n">p</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span data-line="152">    <span class="n">fd</span><span class="p">,</span> <span class="n">tmp</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkstemp</span><span class="p">(</span><span class="nb">dir</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">parent</span><span class="p">),</span> <span class="n">prefix</span><span class="o">=</span><span class="sa">f</span><span class="s2">".</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s2">".tmp"</span><span class="p">)</span>
+</span><span data-line="153">    <span class="k">try</span><span class="p">:</span>
+</span><span data-line="154">        <span class="k">with</span> <span class="n">os</span><span class="o">.</span><span class="n">fdopen</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+</span><span data-line="155">            <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="n">indent</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span data-line="156">            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="157">        <span class="n">os</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+</span><span data-line="158">    <span class="k">except</span> <span class="ne">BaseException</span><span class="p">:</span>
+</span><span data-line="159">        <span class="k">with</span> <span class="n">suppress_errors</span><span class="p">():</span>
+</span><span data-line="160">            <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span>
+</span><span data-line="161">        <span class="k">raise</span></div>
 
-</span><span data-line="148">
-</span><span data-line="149">
+</span><span data-line="162">
+</span><span data-line="163">
 <div class="viewcode-block" id="suppress_errors">
 <a class="viewcode-back" href="../../_autosummary/article.util.html#article.util.suppress_errors">[docs]</a>
-</span><span data-line="150"><span class="k">class</span><span class="w"> </span><span class="nc">suppress_errors</span><span class="p">:</span>
-</span><span data-line="151"><span class="w">    </span><span class="sd">"""A tiny ``contextlib.suppress(Exception)`` without the import churn."""</span>
-</span><span data-line="152">
-</span><span data-line="153">    <span class="k">def</span><span class="w"> </span><span class="fm">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"suppress_errors"</span><span class="p">:</span>
-</span><span data-line="154">        <span class="k">return</span> <span class="bp">self</span>
-</span><span data-line="155">
-</span><span data-line="156">    <span class="k">def</span><span class="w"> </span><span class="fm">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exc_type</span><span class="p">,</span> <span class="n">exc</span><span class="p">,</span> <span class="n">tb</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-</span><span data-line="157">        <span class="k">return</span> <span class="n">exc_type</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">exc_type</span><span class="p">,</span> <span class="ne">Exception</span><span class="p">)</span></div>
+</span><span data-line="164"><span class="k">class</span><span class="w"> </span><span class="nc">suppress_errors</span><span class="p">:</span>
+</span><span data-line="165"><span class="w">    </span><span class="sd">"""A tiny ``contextlib.suppress(Exception)`` without the import churn."""</span>
+</span><span data-line="166">
+</span><span data-line="167">    <span class="k">def</span><span class="w"> </span><span class="fm">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"suppress_errors"</span><span class="p">:</span>
+</span><span data-line="168">        <span class="k">return</span> <span class="bp">self</span>
+</span><span data-line="169">
+</span><span data-line="170">    <span class="k">def</span><span class="w"> </span><span class="fm">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exc_type</span><span class="p">,</span> <span class="n">exc</span><span class="p">,</span> <span class="n">tb</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span data-line="171">        <span class="k">return</span> <span class="n">exc_type</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">exc_type</span><span class="p">,</span> <span class="ne">Exception</span><span class="p">)</span></div>
 
-</span><span data-line="158">
-</span><span data-line="159">
+</span><span data-line="172">
+</span><span data-line="173">
 <div class="viewcode-block" id="run_sync">
 <a class="viewcode-back" href="../../_autosummary/article.util.html#article.util.run_sync">[docs]</a>
-</span><span data-line="160"><span class="k">def</span><span class="w"> </span><span class="nf">run_sync</span><span class="p">(</span><span class="n">coro</span><span class="p">:</span> <span class="n">Awaitable</span><span class="p">[</span><span class="n">T</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="p">:</span>
-</span><span data-line="161"><span class="w">    </span><span class="sd">"""Run an async coroutine to completion from sync code (CLI entry points).</span>
-</span><span data-line="162">
-</span><span data-line="163"><span class="sd">    A thin, named wrapper over :func:`asyncio.run` so the dispatch-to-interface</span>
-</span><span data-line="164"><span class="sd">    seam is obvious and easy to swap (e.g. for an existing event loop later).</span>
-</span><span data-line="165"><span class="sd">    """</span>
-</span><span data-line="166">    <span class="k">return</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">coro</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span></div>
+</span><span data-line="174"><span class="k">def</span><span class="w"> </span><span class="nf">run_sync</span><span class="p">(</span><span class="n">coro</span><span class="p">:</span> <span class="n">Awaitable</span><span class="p">[</span><span class="n">T</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="p">:</span>
+</span><span data-line="175"><span class="w">    </span><span class="sd">"""Run an async coroutine to completion from sync code (CLI entry points).</span>
+</span><span data-line="176">
+</span><span data-line="177"><span class="sd">    A thin, named wrapper over :func:`asyncio.run` so the dispatch-to-interface</span>
+</span><span data-line="178"><span class="sd">    seam is obvious and easy to swap (e.g. for an existing event loop later).</span>
+</span><span data-line="179"><span class="sd">    """</span>
+</span><span data-line="180">    <span class="k">return</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">coro</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span></div>
 
 </span></pre></div>
         </article><button class="back-to-top" type="button">
@@ -347,7 +364,7 @@ data-aria-dark="Switch to auto color mode">
     </div>
   </div>
 </footer>
-      <script src="../../_static/documentation_options.js?v=8618f531"></script>
+      <script src="../../_static/documentation_options.js?v=bafade30"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
