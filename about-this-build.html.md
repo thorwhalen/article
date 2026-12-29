@@ -1,6 +1,6 @@
 # About this build
 
-This documentation was built on **2026-12-29 20:58 UTC** from commit e54aceb on branch main, for **article 0.1.10** (from pyproject.toml).
+This documentation was built on **2026-12-29 21:01 UTC** from commit cbffae5 on branch main, for **article 0.1.11** (from pyproject.toml).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -9,7 +9,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | e54acebbbb7ae0d60920577ae20cf25ed175443f |
+| Commit              | cbffae5f133f64145371c4aaa365e5f94def6a90 |
 | Branch              | main                                     |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -20,9 +20,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | thorwhalen/article                                                            |
-| Run          | 52612218858                                                                   |
+| Run          | 52612693868                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | e54acebbbb7ae0d60920577ae20cf25ed175443f (in the history of the built commit) |
+| Event commit | cbffae5f133f64145371c4aaa365e5f94def6a90 (in the history of the built commit) |
 
 ## Tools
 
@@ -47,13 +47,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.1.10, the same as the documented version.
+Latest release: 0.1.11, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/article && cd article
-git checkout e54acebbbb7ae0d60920577ae20cf25ed175443f
+git checkout cbffae5f133f64145371c4aaa365e5f94def6a90
 pip install "epythet==0.2.36"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

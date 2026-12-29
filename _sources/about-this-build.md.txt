@@ -5,7 +5,7 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-12-29 20:58 UTC** from commit <a href="https://github.com/thorwhalen/article/commit/e54acebbbb7ae0d60920577ae20cf25ed175443f"><code>e54aceb</code></a> on branch <code>main</code>, for **article 0.1.10** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-29 21:01 UTC** from commit <a href="https://github.com/thorwhalen/article/commit/cbffae5f133f64145371c4aaa365e5f94def6a90"><code>cbffae5</code></a> on branch <code>main</code>, for **article 0.1.11** (from <code>pyproject.toml</code>).
 
 :::{note}
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -15,7 +15,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/thorwhalen/article/commit/e54acebbbb7ae0d60920577ae20cf25ed175443f"><code>e54acebbbb7ae0d60920577ae20cf25ed175443f</code></a> |
+| Commit | <a href="https://github.com/thorwhalen/article/commit/cbffae5f133f64145371c4aaa365e5f94def6a90"><code>cbffae5f133f64145371c4aaa365e5f94def6a90</code></a> |
 | Branch | <code>main</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -26,9 +26,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 | | |
 |---|---|
 | Repository | <code>thorwhalen/article</code> |
-| Run | <a href="https://github.com/thorwhalen/article/actions/runs/52612218858">52612218858</a> |
+| Run | <a href="https://github.com/thorwhalen/article/actions/runs/52612693868">52612693868</a> |
 | Ref | <code>refs/heads/main</code> |
-| Event commit | <code>e54acebbbb7ae0d60920577ae20cf25ed175443f</code> (in the history of the built commit) |
+| Event commit | <code>cbffae5f133f64145371c4aaa365e5f94def6a90</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -53,13 +53,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/article/0.1.10/">0.1.10</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/article/0.1.11/">0.1.11</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/article && cd article
-git checkout e54acebbbb7ae0d60920577ae20cf25ed175443f
+git checkout cbffae5f133f64145371c4aaa365e5f94def6a90
 pip install "epythet==0.2.36"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
